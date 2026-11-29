@@ -123,6 +123,27 @@
   .panel-head { padding: 10px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
   .spark { width: 100%; height: 42px; display: block; }
   .preview-banner { max-width: 1240px; margin: 12px auto 0; padding: 10px 14px; border-radius: 8px; background: rgba(232,163,61,.12); border: 1px solid rgba(232,163,61,.45); color: var(--amber); font-size: 13px; line-height: 1.5; }
+  /* experimental strategy chooser */
+  .chooser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
+  .chooser-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .chooser-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); }
+  .chooser-head .sym { font-size: 16px; font-weight: 700; }
+  .chooser-head .px { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chooser-status { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; white-space: nowrap; }
+  .cs-wait { background: rgba(141,153,168,.14); color: var(--muted); }
+  .cs-nosig { background: rgba(232,163,61,.15); color: var(--amber); }
+  .cs-pending { background: rgba(74,158,218,.14); color: var(--blue); }
+  .cs-filled { background: rgba(47,180,87,.12); color: var(--green); }
+  .cs-blocked { background: rgba(239,83,80,.14); color: var(--red); }
+  .cs-stale { background: rgba(239,83,80,.16); color: var(--red); }
+  .chooser-body { padding: 10px 14px 12px; }
+  .chooser-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 1.6; padding: 2px 0; border-bottom: 1px dashed rgba(36,44,56,.55); }
+  .chooser-row:last-child { border-bottom: none; }
+  .chooser-row span { color: var(--faint); flex: none; }
+  .chooser-row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .chooser-reason { font-size: 11.5px; color: var(--muted); line-height: 1.5; padding: 5px 0 6px; }
+  .chooser-sub { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin: 10px 0 3px; }
+  .chooser-tag { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; background: rgba(232,163,61,.15); color: var(--amber); }
   /* signals-first engine strip */
   .engine-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .engine-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -277,6 +298,23 @@
     <div class="acct-grid" id="accountCards"><div class="empty">Loading accounts…</div></div>
   </section>
 
+  <section id="chooserSection">
+    <div class="sec-head">
+      <h2>Experimental Strategy Chooser — Paper Only</h2>
+      <span class="note" id="chooserNote">rules-based · unvalidated · separate paper account · chooser v1</span>
+    </div>
+    <div class="flat" id="chooserBanner" hidden></div>
+    <div class="chooser-grid" id="chooserCards"><div class="empty">Loading chooser…</div></div>
+    <div class="review" id="chooserHistory">
+      <div class="review-head">
+        <h3>Recent Chooser Decisions</h3>
+        <span class="review-sub">choice + reason recorded before the chosen strategy's entry check</span>
+      </div>
+      <div class="table-card table-scroll" id="chooserHistoryTable"><div class="empty">No chooser decisions yet.</div></div>
+      <div class="review-foot">A selected strategy can still return NO_SIGNAL; the other strategy is never tried as a fallback. STALE_DATA means no decision was made, not NO_TRADE. Catch-up rows were reconstructed from closed candles after their close and are simulations, not live fills. Nothing here can place, change or cancel an order.</div>
+    </div>
+  </section>
+
   <details class="collapsible" id="performanceSection">
     <summary><span>Strategy Performance &amp; Research <span class="collapsible-note">paper results · no edge conclusion below 10 closed trades</span></span></summary>
     <div class="collapsible-body">
@@ -326,8 +364,9 @@ const holdTxt = (h) => {
   return d ? `${d}d ${r}h` : `${Math.max(1, Math.round(h))}h`;
 };
 const when = (iso) => iso ? new Date(iso).toLocaleString('en-AU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+const whenUTC = (iso) => iso ? new Date(iso).toLocaleString('en-AU', { timeZone: 'UTC', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' UTC' : '—';
 
-let D1 = null, H4 = null, SIG = null, EV = null;
+let D1 = null, H4 = null, SIG = null, EV = null, CH = null;
 const LIVE = {}; // symbol -> browser-fetched price (display only)
 let FEED = null;
 
@@ -857,7 +896,11 @@ function cardHtml(c, f) {
   const livePx = (c.series1h && c.series1h.length) ? c.series1h[c.series1h.length - 1] : x.price;
   const closeT = f.close, nextT = f.next, expectedT = f.expected;
   const due = expectedT - Date.now();
-  const expectedTxt = due > 0 ? 'in ' + timeUntil(due) : 'overdue by ' + timeUntil(-due);
+  const expectedTxt = state === 'CURRENT'
+    ? 'published'
+    : state === 'AWAITING'
+      ? 'awaiting publication'
+      : 'overdue by ' + timeUntil(-due);
   const feedTxt = stampHM(expectedT) + ' (' + expectedTxt + ')';
 
   let verdict, vcls;
@@ -1390,14 +1433,118 @@ function renderHeaderStatus() {
   $('feedStatus').className = 'pill ' + (PREVIEW ? 'pill-paper' : ((noSig || (!D1 && !H4) || stale) ? 'pill-stale' : 'pill-live'));
 }
 
+/* ---------- experimental strategy chooser ---------- */
+function chooserStatusLabel(status) {
+  return {
+    WAIT: 'Wait (NO_TRADE)',
+    NO_SIGNAL: 'Selected — no signal',
+    PENDING: 'Signal — pending fill',
+    FILLED: 'Signal — filled',
+    BLOCKED: 'Signal — blocked',
+    STALE: 'Stale data',
+    NO_DATA: 'No data',
+  }[status] || status || '—';
+}
+function chooserBadge(status) {
+  const k = {
+    WAIT: 'cs-wait', NO_SIGNAL: 'cs-nosig', PENDING: 'cs-pending',
+    FILLED: 'cs-filled', BLOCKED: 'cs-blocked', STALE: 'cs-stale', NO_DATA: 'cs-wait',
+  }[status] || 'cs-wait';
+  return `<span class="chooser-status ${k}">${esc(chooserStatusLabel(status))}</span>`;
+}
+function renderChooser() {
+  const cards = $('chooserCards');
+  const banner = $('chooserBanner');
+  const table = $('chooserHistoryTable');
+  if (!cards) return;
+  if (!CH) {
+    cards.innerHTML = '<div class="empty">Chooser data unavailable. The isolated chooser job has not published <code>data/chooser.json</code>. This is not a NO_TRADE.</div>';
+    if (table) table.innerHTML = '<div class="empty">No chooser data.</div>';
+    if (banner) banner.hidden = true;
+    return;
+  }
+  const stale = CH.status === 'STALE_DATA';
+  if (banner) {
+    if (stale) {
+      banner.hidden = false;
+      banner.innerHTML = `<b>STALE_DATA — no chooser decision was made.</b> ${esc((CH.reasons || []).join(' · ') || 'the closed candle feed is stale or missing')}. Last good snapshot ${whenUTC(CH.lastGoodAt)}. This is not &ldquo;no trade.&rdquo;`;
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  cards.innerHTML = ['BTC', 'ETH'].map((sym) => {
+    const s = (CH.symbols || {})[sym];
+    if (!s) {
+      return `<div class="chooser-card"><div class="chooser-head"><span class="sym">${sym}</span>${chooserBadge('NO_DATA')}</div><div class="chooser-body"><div class="chooser-reason">No symbol snapshot published.</div></div></div>`;
+    }
+    const lc = s.lastCandle || {};
+    const ctx = s.context || {};
+    const d = s.decision || {};
+    const pos = s.position;
+    const pend = s.pending;
+    const status = stale ? 'STALE' : s.status;
+    const rows = [];
+    rows.push(`<div class="chooser-row"><span>Last completed 4H</span><b>${lc.closeT ? whenUTC(lc.closeT) : '—'}${lc.close != null ? ' · ' + fmt$(lc.close, 2) : ''}</b></div>`);
+    rows.push(`<div class="chooser-row"><span>Freshness</span><b>${lc.h4Stale || lc.dailyStale ? '<span class="neg">STALE</span>' : '4H ' + (lc.h4AgeHours ?? '—') + 'h · daily ' + (lc.d1AgeHours ?? '—') + 'h'}</b></div>`);
+    rows.push(`<div class="chooser-row"><span>4H context</span><b>ATR ${fmtPct(ctx.atrPct == null ? null : ctx.atrPct * 100, 2)} · rank ${ctx.atrRank100 == null ? '—' : (ctx.atrRank100 * 100).toFixed(0) + '%'}</b></div>`);
+    rows.push(`<div class="chooser-row"><span>Direction / slope</span><b>dir ${ctx.directionality20 == null ? '—' : ctx.directionality20.toFixed(2)} · slope ${fmtPct(ctx.sma200Slope24Pct == null ? null : ctx.sma200Slope24Pct * 100, 2)}</b></div>`);
+    rows.push(`<div class="chooser-row"><span>Daily context</span><b>close/SMA200 ${fmtPct(ctx.dailyCloseOverSma200Pct == null ? null : ctx.dailyCloseOverSma200Pct * 100, 1)} · SMA50/200 ${fmtPct(ctx.dailySma50OverSma200Pct == null ? null : ctx.dailySma50OverSma200Pct * 100, 1)}</b></div>`);
+
+    let decisionHtml = '<div class="chooser-sub">Choice</div>';
+    if (d.strategy) {
+      decisionHtml += `<div class="chooser-row"><span>Strategy</span><b>${esc(d.strategy)}</b></div>`;
+      decisionHtml += `<div class="chooser-row"><span>Reason</span><b>${esc(d.reason_code || '—')}${d.catchUp ? ' · <span class="chooser-tag">catch-up</span>' : ''}</b></div>`;
+      decisionHtml += `<div class="chooser-row"><span>Entry check</span><b>${esc(d.entryResult || '—')}${d.side ? ' ' + esc(d.side) : ''}</b></div>`;
+      decisionHtml += `<div class="chooser-row"><span>Signal state</span><b>${chooserBadge(d.signalState)}</b></div>`;
+      decisionHtml += `<div class="chooser-reason">${esc(d.reason || '')}</div>`;
+      decisionHtml += `<div class="chooser-row"><span>Decided at close</span><b>${whenUTC(d.at)}</b></div>`;
+    } else {
+      decisionHtml += `<div class="chooser-reason">${stale ? 'No current decision — data is stale.' : 'No decision published for this symbol yet.'}</div>`;
+    }
+
+    let posHtml = '<div class="chooser-sub">Separate paper position</div>';
+    if (pos) {
+      posHtml += `<div class="chooser-row"><span>Open</span><b class="${pos.side === 'LONG' ? 'side-long' : 'side-short'}">${esc(pos.side)} ${fmt$(pos.entry, 2)}</b></div>`;
+      posHtml += `<div class="chooser-row"><span>Stop / mark</span><b>${fmt$(pos.stop, 2)} / ${fmt$(pos.mark, 2)}</b></div>`;
+      posHtml += `<div class="chooser-row"><span>Unrealised</span><b class="${cls(pos.unrealR)}">${fmtR(pos.unrealR)} · ${fmt$(pos.unrealUsd, 2)}</b></div>`;
+      posHtml += `<div class="chooser-row"><span>Opened</span><b>${whenUTC(pos.openedAt)}${pos.catchUpSimulation ? ' · <span class="chooser-tag">catch-up sim</span>' : ''}</b></div>`;
+    } else if (pend) {
+      posHtml += `<div class="chooser-row"><span>Pending fill</span><b class="${pend.side === 'LONG' ? 'side-long' : 'side-short'}">${esc(pend.side)} · ${whenUTC(pend.fillsAt)}</b></div>`;
+    } else {
+      posHtml += '<div class="chooser-row"><span>Position</span><b>flat</b></div>';
+    }
+
+    return `<div class="chooser-card">
+      <div class="chooser-head"><div><span class="sym">${sym}</span>${lc.close != null ? ` <span class="px">${fmt$(lc.close, 2)}</span>` : ''}</div>${chooserBadge(status)}</div>
+      <div class="chooser-body">${rows.join('')}${decisionHtml}${posHtml}</div>
+    </div>`;
+  }).join('');
+
+  if (table) {
+    const rows = (CH.decisions || []).slice(-40).reverse();
+    if (!rows.length) table.innerHTML = '<div class="empty">No chooser decisions yet.</div>';
+    else table.innerHTML = `<table><thead><tr><th>Close (UTC)</th><th>Asset</th><th>Strategy</th><th>Reason</th><th class="r">Entry</th><th>State</th><th>Catch-up</th></tr></thead><tbody>${rows.map((r) => `<tr>
+      <td>${whenUTC(r.at)}</td>
+      <td><b>${esc(r.sym)}</b></td>
+      <td>${esc(r.strategy)}</td>
+      <td>${esc(r.reason_code || '—')}</td>
+      <td class="r ${r.side === 'LONG' ? 'side-long' : r.side === 'SHORT' ? 'side-short' : ''}">${esc(r.entryResult || '—')}${r.side ? ' ' + esc(r.side) : ''}</td>
+      <td>${chooserBadge(r.signalState)}</td>
+      <td>${r.catchUp ? '<span class="chooser-tag">catch-up</span>' : '—'}</td>
+    </tr>`).join('')}</tbody></table>`;
+  }
+}
+
 /* ---------- boot ---------- */
 Promise.all([
   fetch('data/v2.json').then((r) => r.json()).catch(() => null),
   fetch(PREVIEW ? 'data/preview_4h.json' : 'data/v2_4h.json').then((r) => r.json()).catch(() => null),
   fetch('data/signals.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
   fetch('data/events.json').then((r) => r.json()).catch(() => null),
-]).then(([d1, h4, sig, ev]) => {
-  D1 = d1; H4 = h4; SIG = sig; EV = ev;
+  fetch('data/chooser.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+]).then(([d1, h4, sig, ev, ch]) => {
+  D1 = d1; H4 = h4; SIG = sig; EV = ev; CH = ch;
   if (PREVIEW) {
     document.body.classList.add('preview');
     const banner = $('previewBanner');
@@ -1421,6 +1568,7 @@ Promise.all([
   renderJournal();
   renderCoins();
   renderDecisionReview();
+  renderChooser();
   renderMarket(ev);
   drawSparks();
   refreshLive();
