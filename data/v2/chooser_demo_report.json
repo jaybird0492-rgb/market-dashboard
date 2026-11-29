@@ -1,0 +1,131 @@
+{
+  "demo": true,
+  "label": "DEMO FIXTURES — NOT CURRENT SIGNALS — NOT FORWARD RESULTS",
+  "generatedAt": "2026-11-29T12:54:16.800Z",
+  "cases": {
+    "donchianSignal": {
+      "expected": "DONCHIAN_4H selected, LONG signal, simulated fill",
+      "status": "OK",
+      "decision": {
+        "strategy": "DONCHIAN_4H",
+        "reason_code": "TREND_ALIGNED",
+        "entryResult": "LONG",
+        "signalState": "FILLED"
+      },
+      "donchianEntryCalls": 2,
+      "reversalEntryCalls": 0,
+      "fill": {
+        "sym": "BTC",
+        "side": "LONG",
+        "openedAt": "2026-02-23T04:00:00.000Z",
+        "entry": 161.34,
+        "catchUpSimulation": true
+      },
+      "verify": [],
+      "_fixtureNow": "2026-02-23T09:00:00.000Z"
+    },
+    "reversalSignal": {
+      "expected": "FAILED_BREAKOUT_REVERSAL selected, SHORT signal, simulated fill",
+      "status": "OK",
+      "decision": {
+        "strategy": "FAILED_BREAKOUT_REVERSAL",
+        "reason_code": "RANGE_CHOP",
+        "entryResult": "SHORT",
+        "signalState": "FILLED"
+      },
+      "donchianEntryCalls": 0,
+      "reversalEntryCalls": 2,
+      "fill": {
+        "sym": "BTC",
+        "side": "SHORT",
+        "openedAt": "2026-02-23T04:00:00.000Z",
+        "entry": 102.45,
+        "catchUpSimulation": true
+      },
+      "verify": [],
+      "_fixtureNow": "2026-02-23T09:00:00.000Z"
+    },
+    "selectedNoSignal": {
+      "expected": "DONCHIAN_4H selected, NO_SIGNAL, reversal never called",
+      "status": "OK",
+      "decision": {
+        "strategy": "DONCHIAN_4H",
+        "reason_code": "TREND_ALIGNED",
+        "entryResult": "NO_SIGNAL",
+        "signalState": "NO_SIGNAL"
+      },
+      "donchianEntryCalls": 4,
+      "reversalEntryCalls": 0,
+      "fallbackUsed": false,
+      "verify": []
+    },
+    "noTrade": {
+      "expected": "NO_TRADE, neither entry detector called",
+      "status": "OK",
+      "decision": {
+        "strategy": "NO_TRADE",
+        "reason_code": "MIXED_CONTEXT",
+        "entryResult": "NO_SIGNAL",
+        "signalState": "WAIT"
+      },
+      "donchianEntryCalls": 0,
+      "reversalEntryCalls": 0,
+      "verify": []
+    },
+    "staleVsNoTrade": {
+      "expected": "NO_TRADE (OK, a market decision) is distinct from STALE_DATA (no decision)",
+      "noTrade": {
+        "status": "OK",
+        "strategy": "NO_TRADE",
+        "reason_code": "MIXED_CONTEXT"
+      },
+      "stale": {
+        "status": "STALE_DATA",
+        "reasons": [
+          "DEMO: latest closed candle is older than the clock expects"
+        ],
+        "symbolStatus": "STALE",
+        "note": "STALE_DATA is not NO_TRADE. No chooser decision was made this run because the closed candle feed is stale, missing, or gapped. The last good snapshot is shown read-only and must not be read as current."
+      },
+      "distinct": true,
+      "verifyStale": []
+    },
+    "rerunNoDuplicate": {
+      "expected": "same closes reprocessed, zero new decisions, unique keys",
+      "firstRunDecisions": 2,
+      "secondRunDecisions": 2,
+      "addedOnRerun": 0,
+      "uniqueKeys": true,
+      "verify": []
+    }
+  },
+  "summary": {
+    "donchianSignal": {
+      "strategy": "DONCHIAN_4H",
+      "reason_code": "TREND_ALIGNED",
+      "entryResult": "LONG",
+      "signalState": "FILLED"
+    },
+    "reversalSignal": {
+      "strategy": "FAILED_BREAKOUT_REVERSAL",
+      "reason_code": "RANGE_CHOP",
+      "entryResult": "SHORT",
+      "signalState": "FILLED"
+    },
+    "selectedNoSignal": {
+      "strategy": "DONCHIAN_4H",
+      "reason_code": "TREND_ALIGNED",
+      "entryResult": "NO_SIGNAL",
+      "signalState": "NO_SIGNAL"
+    },
+    "noTrade": {
+      "strategy": "NO_TRADE",
+      "reason_code": "MIXED_CONTEXT",
+      "entryResult": "NO_SIGNAL",
+      "signalState": "WAIT"
+    },
+    "staleVsNoTrade": true,
+    "rerunNoDuplicate": true
+  },
+  "allPassed": true
+}
