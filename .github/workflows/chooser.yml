@@ -25,7 +25,7 @@ permissions:
 
 concurrency:
   group: chooser-paper
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   chooser:
@@ -61,13 +61,34 @@ jobs:
         run: |
           git config user.name "chooser-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Step A: refresh from remote main first, to see any competing chooser
+          # decision that may have been committed by update.yml or another chooser run.
+          git pull --rebase origin "${GITHUB_REF_NAME}" 2>/dev/null || true
+          # Step B: stage and commit only our chooser files
           git add data/v2/chooser_state.json data/v2/chooser_runs.jsonl web/data/chooser.json
           if git diff --cached --quiet; then
             echo "no chooser changes"
           else
-            git commit -m "chooser paper update $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+            # Step C: attempt push with bounded retry (max 2 attempts total).
+            # Never force-push or overwrite a newer chooser decision.
+            attempt=0
+            success=false
+            while [ "$attempt" -lt 2 ] && [ "$success" = false ]; do
+              attempt=$((attempt + 1))
+              if git push origin "HEAD:${GITHUB_REF_NAME}" 2>/dev/null; then
+                success=true
+              else
+                # Push failed (likely competing commit). Refresh from remote main
+                # and retry once more.
+                echo "Push attempt $attempt failed; refreshing from remote main..."
+                git pull --rebase origin "${GITHUB_REF_NAME}" 2>/dev/null || true
+              fi
+            done
+            if [ "$success" = false ]; then
+              echo "ERROR: chooser push failed after 2 attempts; leaving state unchanged"
+              exit 1
+            fi
+            echo "chooser paper update $(date -u +%Y-%m-%dT%H:%MZ)"
           fi
 
       # No Pages deploy here. The existing dashboard-update workflow publishes

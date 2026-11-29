@@ -49,8 +49,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "no paper changes"
           else
-            git commit -m "v2 update $(date -u +%Y-%m-%dT%H:%MZ)" || true
-            git push origin main || true
+            git commit -m "v2 update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin main
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
