@@ -33,6 +33,37 @@ jobs:
         run: |
           node scripts/fetch_history.js --intervals 1d
           node scripts/fetch_history.js --live
+      - name: Run and verify isolated chooser paper account
+        run: |
+          set +e
+          node scripts/v2_chooser_paper.js
+          code=$?
+          set -e
+          # A stale feed (exit 2) is verified and may publish a stale banner, but
+          # the chooser never advances decisions or account state on stale data.
+          # A crash or failed verification must not stop the dashboard: drop any
+          # partial chooser writes so the last good state keeps publishing.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "ERROR: chooser crashed (exit $code). Discarding partial chooser writes; publishing last good chooser data."
+            for f in data/v2/chooser_state.json data/v2/chooser_runs.jsonl web/data/chooser.json; do
+              git restore --source=HEAD --worktree -- "$f" 2>/dev/null || true
+              git clean -f -- "$f" 2>/dev/null || true
+            done
+            exit 0
+          fi
+          if ! node scripts/v2_chooser_paper.js --verify; then
+            echo "ERROR: chooser output failed verification. Discarding chooser writes; publishing last good chooser data."
+            for f in data/v2/chooser_state.json data/v2/chooser_runs.jsonl web/data/chooser.json; do
+              git restore --source=HEAD --worktree -- "$f" 2>/dev/null || true
+              git clean -f -- "$f" 2>/dev/null || true
+            done
+            exit 0
+          fi
+          if [ "$code" -eq 2 ]; then
+            echo "STALE_DATA verified: publishing stale banner only; chooser decisions and account state unchanged."
+          else
+            echo "chooser run OK and verified."
+          fi
       - name: Advance paper accounts + signals
         run: |
           node scripts/v2_paper.js
