@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart preview — BTC/ETH</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#121722; --panel2:#0f141d; --line:#232b3a; --line2:#2e3950;
+    --text:#dbe3f0; --faint:#8894a8; --dim:#5f6b80;
+    --green:#3fd68f; --red:#ff6b6b; --amber:#ffb454; --blue:#7aa2ff; --purple:#c084fc;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--blue)}
+  header{padding:20px 24px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111827,#0b0e13)}
+  h1{font-size:20px;margin:6px 0 4px}
+  h2{font-size:15px;margin:0 0 10px;letter-spacing:.02em}
+  h3{font-size:13px;margin:14px 0 6px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+  .sub{color:var(--faint);font-size:12px}
+  .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .badge.local{background:#3a2a10;color:var(--amber);border:1px solid #6b4a17}
+  .badge.replay{background:#2a1d0c;color:var(--amber);border:1px solid #6b4a17}
+  .badge.paper{background:#12233f;color:var(--blue);border:1px solid #27436e}
+  main{max-width:1360px;margin:0 auto;padding:18px 24px 60px}
+  .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:12.5px;color:#c7d0df}
+  .note b{color:var(--text)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:980px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .sym{font-size:20px;font-weight:800;letter-spacing:.02em}
+  .px{font:600 22px var(--mono);margin-top:2px}
+  .status{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:6px;white-space:nowrap}
+  .status.WAIT{background:#1b2230;color:var(--faint);border:1px solid var(--line2)}
+  .status.FILLED{background:#102a1e;color:var(--green);border:1px solid #1f5a3d}
+  .strip{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0 10px}
+  .strip div{background:var(--panel2);padding:8px 8px;min-width:0}
+  .strip .k{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  .strip .v{font:600 10.5px var(--mono);margin-top:3px;overflow-wrap:anywhere;line-height:1.25}
+  .reason{font-size:12px;color:var(--faint);margin:8px 0 0}
+  details{border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin-top:10px}
+  details>summary{cursor:pointer;padding:9px 11px;font-size:12px;font-weight:700;color:#b9c4d6;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary:before{content:"▸";display:inline-block;margin-right:7px;color:var(--faint);transition:transform .12s}
+  details[open]>summary:before{transform:rotate(90deg)}
+  .body{padding:0 11px 11px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  td.n{font-family:var(--mono);white-space:nowrap}
+  .pass{color:var(--green);font-weight:700}
+  .fail{color:var(--red);font-weight:700}
+  .chartblock{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px}
+  .charthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .charthead .meta{color:var(--dim);font-size:11px}
+  svg{display:block;width:100%;height:auto;background:#0a0d12;border:1px solid var(--line);border-radius:8px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:11px;color:var(--faint)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .legend .l-entry{background:var(--blue)} .legend .l-exit{background:var(--purple)}
+  .legend .l-stop{background:var(--amber)} .legend .l-replay{background:var(--amber)}
+  .annlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin-top:9px;font-size:11px;color:var(--faint)}
+  .ann{display:flex;gap:7px;align-items:baseline;min-width:0}
+  .annnum{flex:0 0 auto;width:17px;height:17px;border:1px solid;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 9.5px var(--mono);transform:translateY(2px)}
+  .anntxt{min-width:0}
+  .anntxt b{color:#c7d0df;font-size:10px;letter-spacing:.04em}
+  .anntime{display:block;color:var(--dim);font-family:var(--mono);font-size:10px}
+  .split{display:grid;grid-template-columns:1fr;gap:0}
+  .fine{color:var(--dim);font-size:11px}
+  .warnbox{border-left-color:var(--red)}
+  .replay-note{border-left-color:var(--amber)}
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+  .kbd{font-family:var(--mono);background:#1a2130;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;font-size:10.5px}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge local">Snapshot preview · read-only</span>
+  <h1>BTC/ETH — chart-first preview</h1>
+  <div class="sub" id="built"></div>
+</header>
+<main>
+  <div class="note">
+    <b>Static snapshot.</b> This page embeds one published-data snapshot for chart review; it does not refresh itself,
+    place orders, or change strategy logic. For current decisions use the live dashboard.
+    Chart annotations are labelled by source:
+    <b>PAPER</b> (published account records) vs <b>REPLAY</b> (a local historical run of the real reversal strategy).
+  </div>
+
+  <div class="note" id="timingNote"></div>
+
+  <div class="cards" id="cards"></div>
+
+  <div id="charts"></div>
+
+  <section class="chartblock">
+    <div class="charthead">
+      <h2>Failed Breakout Reversal — labelled local replay</h2>
+      <span class="badge replay">Replay · real failedBreakoutStrat + runPortfolio</span>
+    </div>
+    <div class="meta fine" id="replayMeta" style="margin-bottom:8px"></div>
+    <div id="replayChart"></div>
+    <div class="legend" id="replayLegend"></div>
+    <details open style="margin-top:12px">
+      <summary>All replay trades (real logic, local candles)</summary>
+      <div class="body" id="replayTable"></div>
+    </details>
+  </section>
+
+  <details style="margin-top:18px">
+    <summary>Chooser rulebook — every selection threshold and branch (chooser@2026-11-29-v1)</summary>
+    <div class="body" id="rulebook"></div>
+  </details>
+
+  <details style="margin-top:14px">
+    <summary>Secondary view — paper journal &amp; accounts (daily + 4H layers)</summary>
+    <div class="body" id="accounts"></div>
+  </details>
+
+  <div class="foot" id="foot"></div>
+</main>
+
+<script id="payload" type="application/json">/*__PAYLOAD__*/null</script>
+<script>
+(() => {
+  const P = JSON.parse(document.getElementById('payload').textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
+  const money = (v) => (Number.isFinite(v) ? '$' + fmt(v, 2) : '—');
+  const shortTime = (t) => t ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '—';
+  const dayTime = (t) => t ? new Date(t).toISOString().replace('T', ' ').slice(5, 16) + 'Z' : '—';
+
+  $('built').textContent = 'Built ' + shortTime(P.builtAt) + ' · chooser data ' + shortTime(P.data.chooserUpdatedAt) +
+    ' · daily ' + shortTime(P.data.dailyUpdatedAt) + ' · 4H ' + shortTime(P.data.h4UpdatedAt) +
+    ' · candles: ' + P.data.candlesSource;
+
+  // timing explanation
+  const btc = P.symbols.BTC, eth = P.symbols.ETH;
+  $('timingNote').innerHTML =
+    '<b>Why the fixed-engine and chooser candle times differ.</b> ' +
+    'The fixed 4H paper engine processed the latest closed 4H bar for both symbols: ' +
+    '<b>BTC ' + esc(shortTime(btc.fixedEngineProcessedClose)) + '</b>, ' +
+    '<b>ETH ' + esc(shortTime(eth.fixedEngineProcessedClose)) + '</b>. ' +
+    'The chooser’s last <i>recorded</i> decision is <b>BTC ' + esc(shortTime(btc.chooserDecisionAt)) + '</b> and ' +
+    '<b>ETH ' + esc(shortTime(eth.chooserDecisionAt)) + '</b>. ' +
+    'The chooser only records a decision while a symbol is flat; ETH opened the chooser short at 2026-12-03 08:00Z and has been ' +
+    'filled since, so its decision timestamp is frozen at the entry while the fixed engine keeps advancing. ' +
+    'That is a state difference, not a stale or broken data feed.';
+
+  // cards
+  $('cards').innerHTML = ['BTC', 'ETH'].map((sym) => {
+    const s = P.symbols[sym];
+    const d = s.chooserDecision || {};
+    const rows = s.checks.rows.map((r) =>
+      '<tr><td>' + esc(r.label) + '</td><td class="n">' + esc(r.value) + '</td><td class="n">' + esc(r.threshold) +
+      '</td><td class="' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '</td></tr>').join('');
+    const pos = s.pos4h
+      ? '<div class="reason">Open 4H ' + esc(s.pos4h.side) + ' · entry ' + money(s.pos4h.entry) + ' · stop ' + money(s.pos4h.stop) +
+        ' · unreal ' + (s.pos4h.unrealR > 0 ? '+' : '') + s.pos4h.unrealR.toFixed(2) + 'R</div>'
+      : '<div class="reason">No open 4H position in the published account.</div>';
+    return '<div class="card">' +
+      '<div class="top"><div><div class="sym">' + sym + '</div><div class="px">' + money(s.price) + '</div>' +
+      '<div class="fine">last closed 4H ' + esc(shortTime(s.lastCandleClose)) + '</div></div>' +
+      '<div class="status ' + esc(s.chooserStatus) + '">' + esc(s.chooserStatus) + ' · ' + esc(d.strategy || '—') + '</div></div>' +
+      '<div class="strip">' +
+        '<div><div class="k">Chooser decision</div><div class="v">' + esc(shortTime(s.chooserDecisionAt)) + '</div></div>' +
+        '<div><div class="k">Reason</div><div class="v">' + esc(d.reason_code || '—') + '</div></div>' +
+        '<div><div class="k">Entry result</div><div class="v">' + esc(d.entryResult || '—') + '</div></div>' +
+        '<div><div class="k">Fixed engine close</div><div class="v">' + esc(shortTime(s.fixedEngineProcessedClose)) + '</div></div>' +
+      '</div>' +
+      '<div class="reason">' + esc(d.reason || 'No decision recorded yet.') + '</div>' + pos +
+      '<details><summary>Signal details — ' + sym + '</summary><div class="body">' +
+        '<div class="fine" style="margin-bottom:7px">Chooser context snapshot at ' + esc(shortTime((d.at))) + '. ' +
+        'Trend branch selected only if every trend row passes; chop branch only if signs are <i>not</i> aligned and every chop row passes; otherwise NO_TRADE.</div>' +
+        '<table><thead><tr><th>Condition</th><th>Value</th><th>Threshold</th><th>Result</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="fine" style="margin-top:8px">Context: close ' + fmt(s.price) + ' · ATR% ' + (s.checks.rows[4].value) +
+        ' · directionality ' + s.checks.rows[3].value + ' · 4H slope ' + s.checks.rows[1].value +
+        ' · daily distance ' + s.checks.rows[2].value + ' · ATR rank ' + s.checks.rows[5].value + '.</div>' +
+      '</div></details>' +
+    '</div>';
+  }).join('');
+
+  // ---- chart renderer ----
+  function chart(candles, annotations, opts) {
+    opts = opts || {};
+    const W = 1040, H = 360, padL = 68, padR = 168, padT = 18, padB = 30;
+    const n = candles.length;
+    const prices = candles.flatMap((c) => [c.low, c.high]).concat(annotations.map((a) => a.price).filter(Number.isFinite));
+    let lo = Math.min(...prices), hi = Math.max(...prices);
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    const X = (i) => padL + (i / Math.max(1, n - 1)) * (W - padL - padR);
+    const Y = (p) => padT + (hi - p) / (hi - lo) * (H - padT - padB);
+    const idxOf = (t) => {
+      let best = 0, bd = Infinity;
+      for (let i = 0; i < n; i++) { const d = Math.abs(Date.parse(candles[i].t) - Date.parse(t)); if (d < bd) { bd = d; best = i; } }
+      return best;
+    };
+    const bw = Math.max(2, Math.min(9, (W - padL - padR) / n * 0.62));
+    let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+    // grid + price labels
+    for (let g = 0; g <= 4; g++) {
+      const p = lo + (hi - lo) * g / 4, y = Y(p);
+      out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#1b2331"/>';
+      out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#5f6b80" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">' + Math.round(p).toLocaleString('en-US') + '</text>';
+    }
+    // candles
+    for (let i = 0; i < n; i++) {
+      const c = candles[i], x = X(i), up = c.close >= c.open;
+      const col = up ? '#3fd68f' : '#ff6b6b';
+      out += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + Y(c.high).toFixed(1) + '" y2="' + Y(c.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
+      const y1 = Y(Math.max(c.open, c.close)), y2 = Y(Math.min(c.open, c.close));
+      out += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"/>';
+    }
+    // time labels
+    for (let g = 0; g <= 4; g++) {
+      const i = Math.round((n - 1) * g / 4), x = X(i);
+      out += '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" fill="#5f6b80" font-size="10" text-anchor="' + (g === 0 ? 'start' : g === 4 ? 'end' : 'middle') + '" font-family="ui-monospace,monospace">' + dayTime(candles[i].t) + '</text>';
+    }
+    // annotations — numbered markers, key rendered below the chart
+    annotations.forEach((a, k) => {
+      const color = a.source === 'replay' ? '#ffb454' : a.source === 'paper1d' ? '#c084fc' : '#7aa2ff';
+      const i = idxOf(a.t);
+      const num = k + 1;
+      if (a.type === 'stop') {
+        const j = idxOf(a.endT || a.t);
+        out += '<line x1="' + X(Math.min(i, j)).toFixed(1) + '" x2="' + X(Math.max(i, j)).toFixed(1) + '" y1="' + Y(a.price).toFixed(1) + '" y2="' + Y(a.price).toFixed(1) + '" stroke="' + color + '" stroke-width="1.6" stroke-dasharray="6 4"/>';
+        const lx = Math.max(X(i), X(j)) + 5, ly = Y(a.price);
+        out += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
+        out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      } else if (a.type === 'entry') {
+        const y = Y(a.price), x = X(i);
+        out += '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 7) + ' ' + (y + 6) + ' L' + (x - 7) + ' ' + (y + 6) + ' Z" fill="' + color + '" stroke="#0b0e13"/>';
+        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      } else {
+        const y = Y(a.price), x = X(i);
+        out += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" fill="none" stroke="' + color + '" stroke-width="2"/>';
+        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      }
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  // annotation key
+  function annList(annotations) {
+    return '<div class="annlist">' + annotations.map((a, i) => {
+      const color = a.source === 'replay' ? '#ffb454' : a.source === 'paper1d' ? '#c084fc' : '#7aa2ff';
+      const when = a.type === 'stop' ? shortTime(a.t) + ' → ' + shortTime(a.endT) : shortTime(a.t);
+      return '<div class="ann"><span class="annnum" style="color:' + color + ';border-color:' + color + '">' + (i + 1) + '</span>' +
+        '<span class="anntxt"><b>' + a.type.toUpperCase() + '</b> ' + esc(a.label) + '<span class="anntime">' + esc(when) + '</span></span></div>';
+    }).join('') + '</div>';
+  }
+
+  // paper charts
+  $('charts').innerHTML = ['BTC', 'ETH'].map((sym) => {
+    const c = P.charts[sym];
+    const ann = c.annotations;
+    const legend = [
+      '<span><i class="l-entry"></i>PAPER entry</span>',
+      '<span><i class="l-exit"></i>PAPER exit</span>',
+      '<span><i class="l-stop"></i>PAPER stop (only where published)</span>',
+    ].join('');
+    const notes = ann.filter((a) => a.type !== 'stop').map((a) => esc(a.label) + ' @ ' + esc(shortTime(a.t))).join(' · ');
+    return '<section class="chartblock"><div class="charthead"><h2>' + sym + ' · 4H price</h2>' +
+      '<div class="meta">' + c.candles.length + ' closed 4H candles · ' + esc(dayTime(c.candles[0].t)) + ' → ' + esc(dayTime(c.candles[c.candles.length - 1].t)) + '</div></div>' +
+      chart(c.candles, ann, { sym }) +
+      '<div class="legend">' + legend + '</div>' + annList(ann) +
+      '<div class="fine">Closed trades show entry and exit only: the published closed-trade schema has no stop field. ' +
+      'A stop line is drawn only for open positions, where <span class="kbd">stop</span> is published.</div></section>';
+  }).join('');
+
+  // replay
+  const R = P.replay;
+  $('replayMeta').innerHTML = 'Local historical replay from <b>' + esc(shortTime(R.start)) + '</b> through <b>' + esc(shortTime(P.asOf)) +
+    '</b> on the same closed 4H candles. Real <span class="kbd">failedBreakoutStrat</span> + <span class="kbd">runPortfolio</span>; ' +
+    'futures costs; max hold 360 bars. <b>Not</b> the deployed paper account and <b>not</b> a forward result. ' +
+    'Closed trades: ' + R.tradeCount + '; open positions at replay end: ' + R.open.length + '.';
+  $('replayChart').innerHTML = chart(R.candles, R.annotations, { replay: true });
+  $('replayLegend').innerHTML = '<span><i class="l-replay"></i>REPLAY entry / stop / exit</span>' +
+    '<span>Highlighted: ' + esc(R.pick.sym) + ' ' + esc(R.pick.side) + ' entry ' + money(R.pick.entry) + ' → exit ' + money(R.pick.exit) +
+    ' · reason <b>' + esc(R.pick.reason) + '</b> · ' + (R.pick.r > 0 ? '+' : '') + R.pick.r + 'R</span>' +
+    annList(R.annotations);
+  const tr = R.trades.slice().sort((a, b) => Date.parse(b.entryT) - Date.parse(a.entryT));
+  $('replayTable').innerHTML = '<table><thead><tr><th>Entry (UTC)</th><th>Sym</th><th>Side</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Reason</th><th>R</th><th>Bars</th></tr></thead><tbody>' +
+    tr.map((t) => '<tr><td class="n">' + esc(shortTime(t.entryT)) + '</td><td>' + t.sym + '</td><td>' + t.side + '</td><td class="n">' + fmt(t.entry) + '</td><td class="n">' + fmt(t.stop) + '</td><td class="n">' + fmt(t.exit) + '</td><td class="' + (t.reason === 'STOP' ? 'fail' : '') + '">' + t.reason + '</td><td class="n ' + (t.r > 0 ? 'pass' : 'fail') + '">' + (t.r > 0 ? '+' : '') + t.r + '</td><td class="n">' + t.bars + '</td></tr>').join('') +
+    '</tbody></table><div class="fine" style="margin-top:8px">All closed trades exited on <b>SIGNAL</b> in this window: the real exit is a close back beyond the frozen failed-breakout level. ' +
+    'The 2.5×ATR disaster stop is recorded on every trade but did not trigger. Open positions are shown separately, never merged into closed stats.</div>';
+
+  // rulebook
+  $('rulebook').innerHTML =
+    '<div class="fine" style="margin-bottom:8px"><b>Data gate (all must hold, else NO_TRADE):</b> ≥225 closed 4H bars; ≥200 closed daily bars; ' +
+    '4H close age ≤4h; daily close age ≤24h. Insufficient → <span class="kbd">INSUFFICIENT_CONTEXT</span>; stale → <span class="kbd">STALE_CONTEXT</span>.</div>' +
+    '<div class="fine" style="margin-bottom:8px"><b>Feature definitions:</b> 4H SMA200 slope = SMA200 now / SMA200 24 bars ago − 1. ' +
+    'directionality20 = |close / close 20 bars ago − 1| ÷ ((prior20 high − prior20 low) / close). ' +
+    'ATR% = ATR14 / close. ATR rank100 = share of the trailing 100 ATR% values ≤ current ATR%.</div>' +
+    '<table><thead><tr><th>Branch</th><th>Condition</th><th>Threshold</th></tr></thead><tbody>' +
+    '<tr><td rowspan="6"><b>DONCHIAN_4H</b><br><span class="fine">TREND_ALIGNED</span></td><td>Signs all equal and non-zero</td><td class="n">daily px vs SMA200 = daily SMA50 vs SMA200 = 4H slope = 4H px vs SMA200</td></tr>' +
+    '<tr><td>|4H SMA200 24-bar slope|</td><td class="n">≥ 0.15%</td></tr>' +
+    '<tr><td>|daily close / daily SMA200 − 1|</td><td class="n">≥ 2%</td></tr>' +
+    '<tr><td>directionality20</td><td class="n">≥ 0.35</td></tr>' +
+    '<tr><td>ATR%</td><td class="n">0.6% … 6%</td></tr>' +
+    '<tr><td>ATR rank100</td><td class="n">≥ 15%</td></tr>' +
+    '<tr><td rowspan="6"><b>FAILED_BREAKOUT_REVERSAL</b><br><span class="fine">RANGE_CHOP</span></td><td>Signs <b>not</b> all aligned</td><td class="n">—</td></tr>' +
+    '<tr><td>|4H SMA200 24-bar slope|</td><td class="n">&lt; 1.0%</td></tr>' +
+    '<tr><td>directionality20</td><td class="n">≤ 0.45</td></tr>' +
+    '<tr><td>|4H close / 4H SMA200 − 1|</td><td class="n">≤ 6%</td></tr>' +
+    '<tr><td>ATR%</td><td class="n">0.8% … 6%</td></tr>' +
+    '<tr><td>ATR rank100</td><td class="n">5% … 85%</td></tr>' +
+    '<tr><td><b>NO_TRADE</b><br><span class="fine">MIXED_CONTEXT</span></td><td>Neither branch matches</td><td class="n">—</td></tr>' +
+    '</tbody></table>' +
+    '<div class="fine" style="margin-top:8px">Branch order: trend first, chop second, otherwise NO_TRADE. ' +
+    'The chooser never calls an entry detector; the selected strategy’s own gate/entry filter still runs and may return NO_SIGNAL. No fallback.</div>';
+
+  // accounts
+  const s1 = P.paper.statsDaily || {}, s4 = P.paper.stats4h || {};
+  const posRows = (P.paper.h4open || []).map((p) => '<tr><td>4H</td><td>' + p.sym + '</td><td>' + p.side + '</td><td class="n">' + fmt(p.entry) + '</td><td class="n">' + fmt(p.stop) + '</td><td class="n">' + fmt(p.mark) + '</td><td class="n">' + (p.unrealR > 0 ? '+' : '') + p.unrealR.toFixed(2) + 'R</td><td class="n">' + esc(shortTime(p.openedAt)) + '</td></tr>').join('') +
+    (P.paper.daily || []).map((p) => '<tr><td>daily</td><td>' + p.sym + '</td><td>' + p.side + '</td><td class="n">' + fmt(p.entry) + '</td><td class="n">' + fmt(p.stop) + '</td><td class="n">' + fmt(p.mark) + '</td><td class="n">' + (p.unrealR > 0 ? '+' : '') + p.unrealR.toFixed(2) + 'R</td><td class="n">' + esc(shortTime(p.openedAt)) + '</td></tr>').join('');
+  const closedRows = (P.paper.h4closed || []).slice().reverse().map((t) => '<tr><td>' + t.sym + '</td><td>' + t.side + '</td><td class="n">' + fmt(t.entry) + '</td><td class="n">' + fmt(t.exit) + '</td><td class="n">stop not published</td><td>' + t.reason + '</td><td class="n ' + (t.r > 0 ? 'pass' : 'fail') + '">' + (t.r > 0 ? '+' : '') + t.r + 'R</td><td class="n">' + esc(shortTime(t.openedAt)) + '</td><td class="n">' + esc(shortTime(t.closedAt)) + '</td></tr>').join('');
+  $('accounts').innerHTML =
+    '<table><thead><tr><th>Layer</th><th>Equity</th><th>Realized</th><th>Open</th><th>Closed</th><th>Total R</th><th>Net P&amp;L</th><th>Max DD</th></tr></thead><tbody>' +
+    '<tr><td>daily</td><td class="n">' + money(P.paper.dailyEquity) + '</td><td class="n">' + money(P.paper.dailyRealized) + '</td><td class="n">' + (s1.open || 0) + '</td><td class="n">' + (s1.closed || 0) + '</td><td class="n">' + (s1.totalR == null ? '—' : s1.totalR) + '</td><td class="n">' + money(s1.netPnlUsd) + '</td><td class="n">' + (s1.maxDDPct == null ? '—' : s1.maxDDPct + '%') + '</td></tr>' +
+    '<tr><td>4H</td><td class="n">' + money(P.paper.h4Equity) + '</td><td class="n">' + money(P.paper.h4Realized) + '</td><td class="n">' + (s4.open || 0) + '</td><td class="n">' + (s4.closed || 0) + '</td><td class="n">' + (s4.totalR == null ? '—' : s4.totalR) + '</td><td class="n">' + money(s4.netPnlUsd) + '</td><td class="n">' + (s4.maxDDPct == null ? '—' : s4.maxDDPct + '%') + '</td></tr>' +
+    '</tbody></table>' +
+    '<h3>Open paper positions (stop published)</h3>' +
+    '<table><thead><tr><th>Layer</th><th>Sym</th><th>Side</th><th>Entry</th><th>Stop</th><th>Mark</th><th>Unreal</th><th>Opened</th></tr></thead><tbody>' + posRows + '</tbody></table>' +
+    '<h3>Closed 4H journal (stop not published by the closed-trade schema)</h3>' +
+    '<table><thead><tr><th>Sym</th><th>Side</th><th>Entry</th><th>Exit</th><th>Stop</th><th>Reason</th><th>R</th><th>Opened</th><th>Closed</th></tr></thead><tbody>' + closedRows + '</tbody></table>' +
+    '<div class="fine" style="margin-top:8px">Daily layer has no closed trades yet. Daily positions are shown here but not annotated on the 4H chart to avoid mixing timeframe fills.</div>';
+
+  $('foot').textContent = 'Snapshot preview · generated ' + shortTime(P.builtAt) + ' · data chooser ' + P.data.chooserUpdatedAt +
+    ' · replay start ' + P.replay.start + ' · static page, does not refresh.';
+})();
+</script>
+</body>
+</html>
