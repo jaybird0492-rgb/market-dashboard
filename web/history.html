@@ -208,7 +208,8 @@
     renderFoot();
   }
 
-  render();
+  // Keep the LOADING badge until the first fetch resolves; rendering with an
+  // empty state would flash STALE / PARTIAL before any request completes.
   load();
   setInterval(load, 60000);
 })();
