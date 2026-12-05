@@ -1,20 +1,20 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-04T23:45:55.144Z",
+  "updatedAt": "2026-12-05T00:00:55.500Z",
   "strategy": "Experimental Strategy Chooser — DONCHIAN_4H vs FAILED_BREAKOUT_REVERSAL vs NO_TRADE (paper only)",
   "rules": "Chooser v1: closed 4H + completed daily context only; choose a regime before any entry check; run only the chosen strategy; no fallback. Trend-aligned -> 4H Donchian 20/10 + dual daily gate + native 4H SMA200. Range/chop -> failed-breakout reversal (close outside prior 20-bar range, close back inside within 3 bars) + dual daily gate + native 4H SMA200. Otherwise NO_TRADE. 2.5xATR stop; 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.",
   "paperStart": "2026-11-29T00:00:00.000Z",
   "startEquity": 10000,
-  "equity": 10023.54,
+  "equity": 10133.74,
   "realizedEquity": 10000,
   "openRiskUsd": 75,
-  "openRiskPct": 0.75,
+  "openRiskPct": 0.74,
   "openNotionalUsd": 1294.52,
   "drawdownFromPeak": -0.76,
   "losingStreak": 0,
   "halted": false,
   "killRule": "Experimental, unvalidated. Review at 30 closed trades; halt if drawdown > 25% or 15 consecutive losers. No retuning on forward results.",
-  "daysElapsed": 6,
+  "daysElapsed": 7,
   "daysTotal": 90,
   "open": [
     {
@@ -22,25 +22,32 @@
       "side": "SHORT",
       "entry": 1577.39,
       "stop": 1668.78,
-      "mark": 1548.71,
-      "markAt": "2026-12-04T16:00:00.000Z",
+      "mark": 1414.43,
+      "markAt": "2026-12-04T20:00:00.000Z",
       "qty": 0.82067254,
       "notionalUsd": 1294.52,
       "riskUsd": 75,
-      "riskPct": 0.75,
+      "riskPct": 0.74,
       "stopDistPct": 5.79,
-      "pctToStop": 7.75,
-      "unrealUsd": 23.54,
-      "unrealR": 0.31,
+      "pctToStop": 17.98,
+      "unrealUsd": 133.74,
+      "unrealR": 1.78,
       "openedAt": "2026-12-03T08:00:00.000Z",
-      "barsHeld": 8,
-      "holdHours": 39.77,
-      "mfeR": 1.07,
+      "barsHeld": 9,
+      "holdHours": 40.02,
+      "mfeR": 3.04,
       "maeR": -0.96,
       "catchUpSimulation": true
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "sym": "BTC",
+      "side": "SHORT",
+      "signalAt": "2026-12-04T20:00:00.000Z",
+      "fillsAt": "2026-12-05T00:00:00.000Z"
+    }
+  ],
   "closed": [],
   "stats": {
     "closed": 0,
@@ -54,7 +61,7 @@
     "profitFactor": null,
     "totalR": null,
     "totalPnlUsd": 0,
-    "netPnlUsd": 23.54,
+    "netPnlUsd": 133.74,
     "maxDDPct": -0.76,
     "currentStreak": 0,
     "bestR": null,
@@ -207,8 +214,12 @@
       "equity": 10023.54
     },
     {
-      "t": "2026-12-04T23:45:55.144Z",
-      "equity": 10023.54
+      "t": "2026-12-04T20:00:00.000Z",
+      "equity": 10133.74
+    },
+    {
+      "t": "2026-12-05T00:00:55.500Z",
+      "equity": 10133.74
     }
   ],
   "reference": {
@@ -271,10 +282,10 @@
   },
   "freshness": {
     "status": "OK",
-    "checkedAt": "2026-12-04T23:45:55.144Z",
+    "checkedAt": "2026-12-05T00:00:55.500Z",
     "expected": {
-      "h4": "2026-12-04T16:00:00.000Z",
-      "daily": "2026-12-03T00:00:00.000Z"
+      "h4": "2026-12-04T20:00:00.000Z",
+      "daily": "2026-12-04T00:00:00.000Z"
     },
     "symbols": {
       "BTC": {
@@ -283,10 +294,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2026-12-04T16:00:00.000Z",
-          "latestClose": "2026-12-04T20:00:00.000Z",
-          "expected": "2026-12-04T16:00:00.000Z",
-          "fileMtime": "2026-12-04T23:45:52.726Z",
+          "latest": "2026-12-04T20:00:00.000Z",
+          "latestClose": "2026-12-05T00:00:00.000Z",
+          "expected": "2026-12-04T20:00:00.000Z",
+          "fileMtime": "2026-12-05T00:00:53.069Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -297,10 +308,10 @@
           "tf": "1d",
           "rows": 1499,
           "minBars": 200,
-          "latest": "2026-12-03T00:00:00.000Z",
-          "latestClose": "2026-12-04T00:00:00.000Z",
-          "expected": "2026-12-03T00:00:00.000Z",
-          "fileMtime": "2026-12-04T23:45:53.284Z",
+          "latest": "2026-12-04T00:00:00.000Z",
+          "latestClose": "2026-12-05T00:00:00.000Z",
+          "expected": "2026-12-04T00:00:00.000Z",
+          "fileMtime": "2026-12-05T00:00:53.627Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -313,10 +324,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2026-12-04T16:00:00.000Z",
-          "latestClose": "2026-12-04T20:00:00.000Z",
-          "expected": "2026-12-04T16:00:00.000Z",
-          "fileMtime": "2026-12-04T23:45:54.397Z",
+          "latest": "2026-12-04T20:00:00.000Z",
+          "latestClose": "2026-12-05T00:00:00.000Z",
+          "expected": "2026-12-04T20:00:00.000Z",
+          "fileMtime": "2026-12-05T00:00:54.740Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -327,10 +338,10 @@
           "tf": "1d",
           "rows": 1499,
           "minBars": 200,
-          "latest": "2026-12-03T00:00:00.000Z",
-          "latestClose": "2026-12-04T00:00:00.000Z",
-          "expected": "2026-12-03T00:00:00.000Z",
-          "fileMtime": "2026-12-04T23:45:54.955Z",
+          "latest": "2026-12-04T00:00:00.000Z",
+          "latestClose": "2026-12-05T00:00:00.000Z",
+          "expected": "2026-12-04T00:00:00.000Z",
+          "fileMtime": "2026-12-05T00:00:55.296Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -341,10 +352,10 @@
     "reasons": []
   },
   "processedCloses": {
-    "BTC": "2026-12-04T20:00:00.000Z",
+    "BTC": "2026-12-05T00:00:00.000Z",
     "ETH": "2026-12-03T08:00:00.000Z"
   },
-  "decisionsAddedThisRun": 0,
+  "decisionsAddedThisRun": 1,
   "decisions": [
     {
       "i": 1478,
@@ -390,7 +401,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1478,
@@ -436,7 +447,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1479,
@@ -482,7 +493,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1479,
@@ -528,7 +539,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1480,
@@ -574,7 +585,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1480,
@@ -620,7 +631,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1481,
@@ -666,7 +677,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1481,
@@ -712,7 +723,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1482,
@@ -758,7 +769,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1482,
@@ -804,7 +815,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1483,
@@ -850,7 +861,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1483,
@@ -896,7 +907,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1484,
@@ -942,7 +953,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1484,
@@ -988,7 +999,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1485,
@@ -1034,7 +1045,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1485,
@@ -1080,7 +1091,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1486,
@@ -1126,7 +1137,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1486,
@@ -1172,7 +1183,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1487,
@@ -1218,7 +1229,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1487,
@@ -1264,7 +1275,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1488,
@@ -1310,7 +1321,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1488,
@@ -1356,7 +1367,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1489,
@@ -1402,7 +1413,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1489,
@@ -1448,7 +1459,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1490,
@@ -1494,7 +1505,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1490,
@@ -1540,7 +1551,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1491,
@@ -1586,7 +1597,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1491,
@@ -1632,7 +1643,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1492,
@@ -1678,7 +1689,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1492,
@@ -1724,7 +1735,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1493,
@@ -1770,7 +1781,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1493,
@@ -1816,7 +1827,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1494,
@@ -1862,7 +1873,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1494,
@@ -1908,7 +1919,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1495,
@@ -1954,7 +1965,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1495,
@@ -2000,7 +2011,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1496,
@@ -2046,7 +2057,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1496,
@@ -2092,7 +2103,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1497,
@@ -2138,7 +2149,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1497,
@@ -2184,7 +2195,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2230,7 +2241,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2276,7 +2287,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2322,7 +2333,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2368,7 +2379,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2414,7 +2425,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2460,7 +2471,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2506,7 +2517,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2552,7 +2563,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2598,7 +2609,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2644,7 +2655,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2690,7 +2701,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2736,7 +2747,7 @@
       "catchUp": true,
       "side": "SHORT",
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2782,7 +2793,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2828,7 +2839,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2874,7 +2885,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2920,7 +2931,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -2966,7 +2977,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -3012,7 +3023,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -3058,7 +3069,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -3104,7 +3115,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -3147,60 +3158,58 @@
       "firstSeenAt": "2026-12-04T20:00:56.299Z",
       "processedInRun": false,
       "signalState": "WAIT",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-05T00:00:00.000Z",
+      "barOpenT": "2026-12-04T20:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-05",
+      "utcHour": 0,
+      "context": {
+        "close": 45500,
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "atrPct": 0.05117433117209429,
+        "atrRank100": 1,
+        "range20Pct": 0.28113120879120884,
+        "directionality20": 0.9053931645944636,
+        "ret20Pct": -0.25453427479373947,
+        "sma200Slope24Pct": -0.039060761000569544,
+        "closeOverSma200Pct": -0.311518555657202,
+        "dailyCloseOverSma200Pct": -0.3599461560260262,
+        "dailySma50OverSma200Pct": -0.005488914673257628,
+        "utcDay": "2026-12-05",
+        "utcHour": 0,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z",
+        "trendAligned": true,
+        "trendUp": false,
+        "trendDown": true
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-11-29-v1",
+      "reason_code": "TREND_ALIGNED",
+      "reason": "daily, daily MAs and 4H trend agree (down); slope -3.91%, daily distance -36.0%, directionality 0.91, ATR rank 100% -> trend-following regime",
+      "entryResult": "SHORT",
+      "key": "BTC@2026-12-05T00:00:00.000Z",
+      "firstSeenAt": "2026-12-05T00:00:55.500Z",
+      "processedInRun": true,
+      "signalState": "PENDING",
+      "catchUp": false,
+      "side": "SHORT"
     }
   ],
   "recentDecisions": [
     {
-      "i": 1488,
-      "at": "2026-11-30T20:00:00.000Z",
-      "barOpenT": "2026-11-30T16:00:00.000Z",
-      "sym": "ETH",
-      "utcDay": "2026-11-30",
-      "utcHour": 20,
-      "context": {
-        "close": 1622.94,
-        "closeT": "2026-11-30T20:00:00.000Z",
-        "atrPct": 0.020111276022424993,
-        "atrRank100": 0.13,
-        "range20Pct": 0.08673764895806374,
-        "directionality20": 0.6760770153678373,
-        "ret20Pct": -0.05864133082759093,
-        "sma200Slope24Pct": -0.03937831343616782,
-        "closeOverSma200Pct": -0.1741729975626256,
-        "dailyCloseOverSma200Pct": -0.21198716253858696,
-        "dailySma50OverSma200Pct": 0.008600193238494924,
-        "utcDay": "2026-11-30",
-        "utcHour": 20,
-        "h4Bars": 1489,
-        "dailyBars": 1497,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-11-30T20:00:00.000Z",
-        "dailyAsOf": "2026-11-30T00:00:00.000Z",
-        "trendAligned": false,
-        "trendUp": false,
-        "trendDown": false
-      },
-      "strategy": "NO_TRADE",
-      "outcome": "NO_TRADE",
-      "chooserVersion": "chooser@2026-11-29-v1",
-      "reason_code": "MIXED_CONTEXT",
-      "reason": "no chooser regime matched (trend signs not aligned; 4H slope -3.94% >= 1.00%)",
-      "entryResult": "NO_SIGNAL",
-      "key": "ETH@2026-11-30T20:00:00.000Z",
-      "firstSeenAt": "2026-12-02T15:17:48.143Z",
-      "processedInRun": false,
-      "signalState": "WAIT",
-      "catchUp": true,
-      "side": null,
-      "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
-    },
-    {
       "i": 1489,
       "at": "2026-12-01T00:00:00.000Z",
       "barOpenT": "2026-11-30T20:00:00.000Z",
@@ -3244,7 +3253,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1489,
@@ -3290,7 +3299,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1490,
@@ -3336,7 +3345,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1490,
@@ -3382,7 +3391,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1491,
@@ -3428,7 +3437,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1491,
@@ -3474,7 +3483,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1492,
@@ -3520,7 +3529,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1492,
@@ -3566,7 +3575,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1493,
@@ -3612,7 +3621,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1493,
@@ -3658,7 +3667,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1494,
@@ -3704,7 +3713,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1494,
@@ -3750,7 +3759,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1495,
@@ -3796,7 +3805,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1495,
@@ -3842,7 +3851,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1496,
@@ -3888,7 +3897,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1496,
@@ -3934,7 +3943,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1497,
@@ -3980,7 +3989,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1497,
@@ -4026,7 +4035,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4072,7 +4081,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4118,7 +4127,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4164,7 +4173,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4210,7 +4219,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4256,7 +4265,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4302,7 +4311,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4348,7 +4357,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4394,7 +4403,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4440,7 +4449,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4486,7 +4495,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4532,7 +4541,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4578,7 +4587,7 @@
       "catchUp": true,
       "side": "SHORT",
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4624,7 +4633,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4670,7 +4679,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4716,7 +4725,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4762,7 +4771,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4808,7 +4817,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4854,7 +4863,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4900,7 +4909,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4946,7 +4955,7 @@
       "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
     },
     {
       "i": 1498,
@@ -4989,10 +4998,54 @@
       "firstSeenAt": "2026-12-04T20:00:56.299Z",
       "processedInRun": false,
       "signalState": "WAIT",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "conflict": false,
-      "lastSeenAt": "2026-12-04T23:45:55.144Z"
+      "lastSeenAt": "2026-12-05T00:00:55.500Z"
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-05T00:00:00.000Z",
+      "barOpenT": "2026-12-04T20:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-05",
+      "utcHour": 0,
+      "context": {
+        "close": 45500,
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "atrPct": 0.05117433117209429,
+        "atrRank100": 1,
+        "range20Pct": 0.28113120879120884,
+        "directionality20": 0.9053931645944636,
+        "ret20Pct": -0.25453427479373947,
+        "sma200Slope24Pct": -0.039060761000569544,
+        "closeOverSma200Pct": -0.311518555657202,
+        "dailyCloseOverSma200Pct": -0.3599461560260262,
+        "dailySma50OverSma200Pct": -0.005488914673257628,
+        "utcDay": "2026-12-05",
+        "utcHour": 0,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z",
+        "trendAligned": true,
+        "trendUp": false,
+        "trendDown": true
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-11-29-v1",
+      "reason_code": "TREND_ALIGNED",
+      "reason": "daily, daily MAs and 4H trend agree (down); slope -3.91%, daily distance -36.0%, directionality 0.91, ATR rank 100% -> trend-following regime",
+      "entryResult": "SHORT",
+      "key": "BTC@2026-12-05T00:00:00.000Z",
+      "firstSeenAt": "2026-12-05T00:00:55.500Z",
+      "processedInRun": true,
+      "signalState": "PENDING",
+      "catchUp": false,
+      "side": "SHORT"
     }
   ],
   "catchUp": {
@@ -5003,67 +5056,62 @@
   "symbols": {
     "BTC": {
       "sym": "BTC",
-      "status": "WAIT",
+      "status": "PENDING",
       "lastCandle": {
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "close": 48786.33,
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "close": 45500,
+        "asOf": "2026-12-04T20:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 20,
+        "d1AgeHours": 0,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 48786.33,
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "atrPct": 0.04039285493517431,
+        "close": 45500,
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "atrPct": 0.05117433117209429,
         "atrRank100": 1,
-        "range20Pct": 0.2336720142712108,
-        "directionality20": 0.869300086534191,
-        "ret20Pct": -0.20313110222658226,
-        "sma200Slope24Pct": -0.03816312236520136,
-        "closeOverSma200Pct": -0.26360161900162804,
-        "dailyCloseOverSma200Pct": -0.2581521049324993,
-        "dailySma50OverSma200Pct": 0.0026277467580664293,
-        "utcDay": "2026-12-04",
-        "utcHour": 20,
+        "range20Pct": 0.28113120879120884,
+        "directionality20": 0.9053931645944636,
+        "ret20Pct": -0.25453427479373947,
+        "sma200Slope24Pct": -0.039060761000569544,
+        "closeOverSma200Pct": -0.311518555657202,
+        "dailyCloseOverSma200Pct": -0.3599461560260262,
+        "dailySma50OverSma200Pct": -0.005488914673257628,
+        "utcDay": "2026-12-05",
+        "utcHour": 0,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z"
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z"
       },
       "decision": {
-        "key": "BTC@2026-12-04T20:00:00.000Z",
-        "at": "2026-12-04T20:00:00.000Z",
-        "strategy": "NO_TRADE",
-        "outcome": "NO_TRADE",
-        "reason_code": "MIXED_CONTEXT",
-        "reason": "no chooser regime matched (trend signs not aligned; 4H slope -3.82% >= 1.00%)",
-        "entryResult": "NO_SIGNAL",
-        "side": null,
-        "signalState": "WAIT",
+        "key": "BTC@2026-12-05T00:00:00.000Z",
+        "at": "2026-12-05T00:00:00.000Z",
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED",
+        "reason": "daily, daily MAs and 4H trend agree (down); slope -3.91%, daily distance -36.0%, directionality 0.91, ATR rank 100% -> trend-following regime",
+        "entryResult": "SHORT",
+        "side": "SHORT",
+        "signalState": "PENDING",
         "catchUp": false,
         "chooserVersion": "chooser@2026-11-29-v1"
       },
       "position": null,
-      "pending": null,
+      "pending": {
+        "sym": "BTC",
+        "side": "SHORT",
+        "signalAt": "2026-12-04T20:00:00.000Z",
+        "fillsAt": "2026-12-05T00:00:00.000Z"
+      },
       "recent": [
-        {
-          "key": "BTC@2026-12-03T16:00:00.000Z",
-          "at": "2026-12-03T16:00:00.000Z",
-          "strategy": "NO_TRADE",
-          "reason_code": "MIXED_CONTEXT",
-          "entryResult": "NO_SIGNAL",
-          "side": null,
-          "signalState": "WAIT",
-          "catchUp": true
-        },
         {
           "key": "BTC@2026-12-03T20:00:00.000Z",
           "at": "2026-12-03T20:00:00.000Z",
@@ -5132,6 +5180,16 @@
           "entryResult": "NO_SIGNAL",
           "side": null,
           "signalState": "WAIT",
+          "catchUp": true
+        },
+        {
+          "key": "BTC@2026-12-05T00:00:00.000Z",
+          "at": "2026-12-05T00:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "SHORT",
+          "side": "SHORT",
+          "signalState": "PENDING",
           "catchUp": false
         }
       ]
@@ -5140,38 +5198,38 @@
       "sym": "ETH",
       "status": "FILLED",
       "lastCandle": {
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "close": 1548.71,
-        "asOf": "2026-12-04T16:00:00.000Z",
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "close": 1414.43,
+        "asOf": "2026-12-04T20:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 20,
+        "d1AgeHours": 0,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 1548.71,
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "atrPct": 0.03235344227735459,
-        "atrRank100": 0.96,
-        "range20Pct": 0.15884187485068219,
-        "directionality20": 0.5912731439333186,
-        "ret20Pct": -0.09391893473122559,
-        "sma200Slope24Pct": -0.03936989563562543,
-        "closeOverSma200Pct": -0.1796474641566197,
-        "dailyCloseOverSma200Pct": -0.22775643671630263,
-        "dailySma50OverSma200Pct": -0.017717246477149673,
-        "utcDay": "2026-12-04",
-        "utcHour": 20,
+        "close": 1414.43,
+        "closeT": "2026-12-05T00:00:00.000Z",
+        "atrPct": 0.045519562886094635,
+        "atrRank100": 1,
+        "range20Pct": 0.17392165041748264,
+        "directionality20": 0.9639364179435519,
+        "ret20Pct": -0.16764941270625888,
+        "sma200Slope24Pct": -0.03990385563747412,
+        "closeOverSma200Pct": -0.24908011079231118,
+        "dailyCloseOverSma200Pct": -0.32227667276336613,
+        "dailySma50OverSma200Pct": -0.025881064762032557,
+        "utcDay": "2026-12-05",
+        "utcHour": 0,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z"
+        "h4AsOf": "2026-12-05T00:00:00.000Z",
+        "dailyAsOf": "2026-12-05T00:00:00.000Z"
       },
       "decision": {
         "key": "ETH@2026-12-03T08:00:00.000Z",
@@ -5191,20 +5249,20 @@
         "side": "SHORT",
         "entry": 1577.39,
         "stop": 1668.78,
-        "mark": 1548.71,
-        "markAt": "2026-12-04T16:00:00.000Z",
+        "mark": 1414.43,
+        "markAt": "2026-12-04T20:00:00.000Z",
         "qty": 0.82067254,
         "notionalUsd": 1294.52,
         "riskUsd": 75,
-        "riskPct": 0.75,
+        "riskPct": 0.74,
         "stopDistPct": 5.79,
-        "pctToStop": 7.75,
-        "unrealUsd": 23.54,
-        "unrealR": 0.31,
+        "pctToStop": 17.98,
+        "unrealUsd": 133.74,
+        "unrealR": 1.78,
         "openedAt": "2026-12-03T08:00:00.000Z",
-        "barsHeld": 8,
-        "holdHours": 39.77,
-        "mfeR": 1.07,
+        "barsHeld": 9,
+        "holdHours": 40.02,
+        "mfeR": 3.04,
         "maeR": -0.96,
         "catchUpSimulation": true
       },
