@@ -649,8 +649,8 @@ function refreshStatusText(state) {
     }
     rows.push(['Signals payload', state.data.signals ? shortTime(state.data.signals.updatedAt) : 'missing']);
     if (state.errors.length) rows.push(['Refresh errors', state.errors.join('; ')]);
-    $('diagnostics').innerHTML = '<table><tbody>' + rows.map(([k, v]) =>
-      '<tr><td class="muted">' + esc(k) + '</td><td class="n">' + esc(v) + '</td></tr>').join('') + '</tbody></table>' +
+    $('diagnostics').innerHTML = '<div class="scroll"><table><tbody>' + rows.map(([k, v]) =>
+      '<tr><td class="muted">' + esc(k) + '</td><td class="n">' + esc(v) + '</td></tr>').join('') + '</tbody></table></div>' +
       '<div class="fine" style="margin-top:8px">Diagnostics are read-only. The full journal and all decisions are on <a href="history.html">Accounts &amp; history</a>; ' +
       '<a href="signals.html">Signals Engine detail</a> and <a href="signal-status.html">Feed status</a> remain separate. ' +
       '<a href="preview.html">Chart preview (historical snapshot)</a> is static and not live.</div>';
