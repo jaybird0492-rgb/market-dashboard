@@ -33,6 +33,8 @@ jobs:
         run: |
           node scripts/fetch_history.js --intervals 1d
           node scripts/fetch_history.js --live
+      - name: Regression, observation-split and freshness tests
+        run: node --test test/*.mjs
       - name: Run and verify isolated chooser paper account
         run: |
           set +e
@@ -70,6 +72,8 @@ jobs:
           node scripts/v2_paper4h.js
           node scripts/v2_signals.js
           node scripts/v2_events.js
+      - name: Export bounded 4H candles for the chart page
+        run: node scripts/v2_export_candles.js
       - name: Verify dashboard data
         run: node scripts/v2_verify.js
       - name: Commit paper state

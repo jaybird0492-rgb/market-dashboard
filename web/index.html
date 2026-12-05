@@ -1,391 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trend Strategy — BTC/ETH</title>
-<style>
-  :root {
-    --bg: #0b0e13; --panel: #11161d; --panel-2: #151b24; --border: #242c38;
-    --text: #e8edf3; --muted: #8d99a8; --faint: #5d6878;
-    --green: #2fb457; --red: #ef5350; --amber: #e8a33d; --blue: #4a9eda;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
-  a { color: var(--blue); text-decoration: none; }
-  .topbar { border-bottom: 1px solid var(--border); background: var(--panel); }
-  .topbar-in, main { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-  .topbar-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .brand { display: flex; align-items: baseline; gap: 12px; }
-  .brand h1 { font-size: 16px; font-weight: 650; letter-spacing: .01em; }
-  .brand span { color: var(--muted); font-size: 12.5px; }
-  .top-right { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12.5px; }
-  .pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; }
-  .pill-paper { background: rgba(232,163,61,.14); color: var(--amber); border: 1px solid rgba(232,163,61,.4); }
-  .pill-live { background: rgba(47,180,87,.12); color: var(--green); border: 1px solid rgba(47,180,87,.35); }
-  .pill-stale { background: rgba(239,83,80,.12); color: var(--red); border: 1px solid rgba(239,83,80,.35); }
-  main { padding-top: 18px; padding-bottom: 40px; }
-  section { margin-bottom: 24px; }
-  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
-  h2 { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-  .sec-head .note { font-size: 12px; color: var(--faint); }
-  .pos { color: var(--green); } .neg { color: var(--red); }
-  .muted { color: var(--muted); } .faint { color: var(--faint); }
-  .acct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-  .acct { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-  .acct-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-  .acct-head .name { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
-  .acct .eq { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .acct .net { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .acct-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-  .acct-grid2 div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
-  .acct-grid2 span { color: var(--faint); }
-  .acct-grid2 b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .badge { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
-  .badge-none { background: rgba(141,153,168,.14); color: var(--muted); }
-  .badge-check { background: rgba(47,180,87,.12); color: var(--green); }
-  .badge-warn { background: rgba(232,163,61,.15); color: var(--amber); }
-  .badge-bad { background: rgba(239,83,80,.14); color: var(--red); }
-  .badge-hist { background: rgba(232,163,61,.18); color: var(--amber); border: 1px solid rgba(232,163,61,.45); }
-  .table-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { text-align: left; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 600; padding: 9px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 9px 12px; border-bottom: 1px solid rgba(36,44,56,.6); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr:last-child td { border-bottom: none; }
-  td.r, th.r { text-align: right; }
-  .table-scroll { overflow-x: auto; }
-  .empty { padding: 16px; color: var(--faint); font-size: 13px; line-height: 1.6; }
-  .flat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; line-height: 1.6; }
-  .flat b { font-weight: 650; }
-  .flat .flat-title { font-size: 15px; margin-bottom: 4px; }
-  .flat table { margin-top: 10px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .layer { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; background: rgba(74,158,218,.13); color: var(--blue); text-transform: uppercase; }
-  .side-long { color: var(--green); font-weight: 700; }
-  .side-short { color: var(--red); font-weight: 700; }
-  .live-tag { font-size: 9.5px; color: var(--green); border: 1px solid rgba(47,180,87,.35); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
-  .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 12px; }
-  .perf { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .perf-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); }
-  .perf-head .name { font-size: 12px; font-weight: 650; letter-spacing: .02em; }
-  .perf-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
-  .perf-kpi { background: var(--panel); padding: 9px 12px; }
-  .perf-kpi span { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
-  .perf-kpi b { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .chart-wrap { padding: 10px 12px 4px; }
-  .chart-label { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
-  canvas.chart { width: 100%; height: 112px; display: block; }
-  canvas.rchart { width: 100%; height: 54px; display: block; }
-  .chart-empty { height: 112px; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 12px; border: 1px dashed var(--border); border-radius: 5px; }
-  .perf-foot { padding: 9px 12px 12px; font-size: 11.5px; color: var(--muted); line-height: 1.55; border-top: 1px solid var(--border); }
-  .perf-foot b { color: var(--text); font-weight: 600; }
-  .coin-grid, .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 12px; }
-  .coin { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .coin-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); }
-  .coin-id { display: flex; align-items: baseline; gap: 10px; }
-  .coin-id .sym { font-size: 16px; font-weight: 700; }
-  .coin-id .px { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .regime { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
-  .r-up { background: rgba(47,180,87,.13); color: var(--green); }
-  .r-dn { background: rgba(239,83,80,.13); color: var(--red); }
-  .r-tr { background: rgba(141,153,168,.14); color: var(--muted); }
-  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; }
-  .sig-cell { padding: 11px 14px; border-bottom: 1px solid var(--border); }
-  .sig-cell:nth-child(odd) { border-right: 1px solid var(--border); }
-  .sig-cell .tag { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin-bottom: 5px; }
-  .sig-val { font-size: 13px; line-height: 1.5; }
-  .sig-val .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-  .warn { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
-  .w-break { background: rgba(47,180,87,.14); color: var(--green); }
-  .w-fake { background: rgba(239,83,80,.14); color: var(--red); }
-  .w-appr { background: rgba(232,163,61,.15); color: var(--amber); }
-  .w-quiet { background: rgba(141,153,168,.14); color: var(--muted); }
-  .verdict { padding: 11px 14px; display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.5; }
-  .verdict .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--faint); }
-  .verdict.trade .dot { background: var(--green); }
-  .verdict.wait .dot { background: var(--amber); }
-  .verdict.blocked { background: rgba(239,83,80,.05); }
-  .verdict.blocked .dot { background: var(--red); }
-  .gate-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; }
-  .gate-both { background: rgba(74,158,218,.14); color: var(--blue); }
-  .gate-one { background: rgba(232,163,61,.15); color: var(--amber); }
-  .gate-none { background: rgba(239,83,80,.14); color: var(--red); }
-  .news-item { padding: 9px 14px; border-bottom: 1px solid rgba(36,44,56,.6); display: flex; gap: 10px; align-items: flex-start; }
-  .news-item:last-child { border-bottom: none; }
-  .news-item a { color: var(--text); font-size: 13px; line-height: 1.4; }
-  .news-item a:hover { color: var(--blue); }
-  .news-meta { font-size: 11px; color: var(--faint); white-space: nowrap; padding-top: 2px; }
-  .shock-item { padding: 9px 14px; border-bottom: 1px solid rgba(36,44,56,.6); font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
-  .shock-item:last-child { border-bottom: none; }
-  .sev { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
-  .sev-crit { background: rgba(239,83,80,.16); color: var(--red); }
-  .sev-high { background: rgba(232,163,61,.15); color: var(--amber); }
-  .sev-norm { background: rgba(141,153,168,.13); color: var(--muted); }
-  .panel-head { padding: 10px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
-  .spark { width: 100%; height: 42px; display: block; }
-  .preview-banner { max-width: 1240px; margin: 12px auto 0; padding: 10px 14px; border-radius: 8px; background: rgba(232,163,61,.12); border: 1px solid rgba(232,163,61,.45); color: var(--amber); font-size: 13px; line-height: 1.5; }
-  /* experimental strategy chooser */
-  .chooser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
-  .chooser-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .chooser-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); }
-  .chooser-head .sym { font-size: 16px; font-weight: 700; }
-  .chooser-head .px { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .chooser-status { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; white-space: nowrap; }
-  .cs-wait { background: rgba(141,153,168,.14); color: var(--muted); }
-  .cs-nosig { background: rgba(232,163,61,.15); color: var(--amber); }
-  .cs-pending { background: rgba(74,158,218,.14); color: var(--blue); }
-  .cs-filled { background: rgba(47,180,87,.12); color: var(--green); }
-  .cs-blocked { background: rgba(239,83,80,.14); color: var(--red); }
-  .cs-stale { background: rgba(239,83,80,.16); color: var(--red); }
-  .chooser-body { padding: 10px 14px 12px; }
-  .chooser-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 1.6; padding: 2px 0; border-bottom: 1px dashed rgba(36,44,56,.55); }
-  .chooser-row:last-child { border-bottom: none; }
-  .chooser-row span { color: var(--faint); flex: none; }
-  .chooser-row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-  .chooser-reason { font-size: 11.5px; color: var(--muted); line-height: 1.5; padding: 5px 0 6px; }
-  .chooser-sub { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin: 10px 0 3px; }
-  .chooser-tag { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; background: rgba(232,163,61,.15); color: var(--amber); }
-  /* signals-first engine strip */
-  .engine-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .engine-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: 1px solid rgba(74,158,218,.45); background: rgba(74,158,218,.12); color: var(--blue); }
-  .btn:hover { background: rgba(74,158,218,.2); }
-  .btn-alt { border-color: var(--border); background: var(--panel); color: var(--muted); }
-  .btn-alt:hover { background: var(--panel-2); color: var(--text); }
-  .engine-note { font-size: 11.5px; color: var(--faint); line-height: 1.5; max-width: 660px; }
-  .status-ok { color: var(--green); font-weight: 700; }
-  .status-warn { color: var(--amber); font-weight: 700; }
-  .status-bad { color: var(--red); font-weight: 700; }
-  .candle-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
-  .candle-strip > div { background: var(--panel); padding: 8px 14px; }
-  .candle-strip span { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-  .candle-strip b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .candle-strip .sub { font-size: 10.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 1px; }
-  /* collapsible research / journal / events */
-  details.collapsible { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); margin-bottom: 12px; }
-  details.collapsible > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-  details.collapsible > summary::-webkit-details-marker { display: none; }
-  details.collapsible > summary::after { content: '▸'; color: var(--faint); font-size: 12px; }
-  details.collapsible[open] > summary::after { content: '▾'; }
-  details.collapsible[open] > summary { border-bottom: 1px solid var(--border); }
-  details.collapsible > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-  .collapsible-body { padding: 14px 16px 6px; }
-  .collapsible-body .table-card { border: none; }
-  .collapsible-note { font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--faint); }
-  /* read-only decision review */
-  .review { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); margin-top: 12px; overflow: hidden; }
-  .review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 14px; background: var(--panel-2); border-bottom: 1px solid var(--border); }
-  .review-head h3 { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text); }
-  .review-sub { font-size: 11px; color: var(--faint); }
-  .review-timing { padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--muted); line-height: 1.55; }
-  .review-timing:empty { display: none; }
-  .review-timing b { color: var(--text); font-weight: 600; }
-  .review-refresh { padding: 7px 14px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--faint); line-height: 1.5; }
-  .review-refresh:empty { display: none; }
-  .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
-  .review-col { background: var(--panel); min-width: 0; }
-  .review-strategy { padding: 9px 14px; background: rgba(74,158,218,.06); border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .review-strategy span { font-size: 10.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--faint); }
-  .rv { padding: 11px 14px; border-bottom: 1px solid var(--border); }
-  .rv:last-child { border-bottom: none; }
-  .rv-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
-  .rv-head b { font-size: 13.5px; }
-  .rv-out { font-size: 12.5px; line-height: 1.55; }
-  .rv-out b { font-weight: 650; }
-  .rv-levels { margin-top: 6px; font-size: 11.5px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .rv-levels b { color: var(--text); font-weight: 600; }
-  .rv-candles { display: grid; gap: 1px; margin-top: 8px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .rv-candle { background: var(--panel-2); padding: 7px 10px; display: flex; justify-content: space-between; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; }
-  .rv-candle-label { flex: 1 1 100%; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
-  .rv-candle b { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .rv-candle-sub { font-size: 10.5px; color: var(--muted); }
-  .rv-hist { border-left: 3px solid var(--amber); }
-  .rv-paper { margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-  .rv-paper .badge { margin-right: 6px; }
-  .rv-details { margin-top: 7px; }
-  .rv-details > summary { list-style: none; cursor: pointer; font-size: 11.5px; color: var(--blue); display: inline-flex; align-items: center; gap: 5px; }
-  .rv-details > summary::-webkit-details-marker { display: none; }
-  .rv-details > summary::after { content: '▸'; font-size: 10px; }
-  .rv-details[open] > summary::after { content: '▾'; }
-  .rv-details > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .rv-why { margin-top: 6px; border-top: 1px dashed var(--border); padding-top: 7px; }
-  .why-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; line-height: 1.5; padding: 2px 0; }
-  .why-row span { color: var(--faint); flex: none; max-width: 45%; }
-  .why-row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-  .why-note { font-size: 11px; color: var(--faint); line-height: 1.5; margin-top: 5px; }
-  .review-foot { padding: 9px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--faint); line-height: 1.5; }
-  body.preview #marketSection, body.preview #eventsSection { display: none; }
-  @media (max-width: 900px) {
-    .review-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .candle-strip { grid-template-columns: 1fr; }
-    .engine-bar { flex-direction: column; }
-    .topbar-in { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
-    .brand span { display: none; }
-    .top-right { gap: 10px; font-size: 11.5px; }
-    .review-head { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .why-row { flex-direction: column; gap: 0; }
-    .why-row span { max-width: none; }
-    .why-row b { text-align: left; }
-  }
-  footer { border-top: 1px solid var(--border); color: var(--faint); font-size: 12px; }
-  .foot-in { max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  @media (max-width: 760px) {
-    .signal-grid { grid-template-columns: 1fr; }
-    .sig-cell:nth-child(odd) { border-right: none; }
-    .coin-grid, .event-grid, .perf-grid { grid-template-columns: 1fr; }
-    .perf-kpis { grid-template-columns: 1fr 1fr; }
-  }
-</style>
-<style>
-.workspace-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.workspace-chart{min-width:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel)}
-.workspace-chart figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 14px}
-.workspace-chart iframe{width:100%;height:360px;border:0;display:block}
-.workspace-caption{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 14px}
-.workspace-setups{margin-bottom:12px}.workspace-setups>summary{cursor:pointer;padding:9px 0;color:var(--blue)}
-@media(max-width:760px){.workspace-charts{grid-template-columns:minmax(0,1fr)}.workspace-chart iframe{height:290px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper dashboard — BTC/ETH chart-first</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand"><h1>Trend Strategy</h1><span>BTC · ETH — Daily / 4H Futures</span></div>
-    <div class="top-right"><span id="updatedAt">—</span><span class="pill pill-paper">Paper Trading</span><span class="pill pill-live" id="feedStatus">Feed OK</span></div>
+<header>
+  <div class="bar">
+    <div>
+      <span class="badge paper">Paper only · read-only</span>
+      <h1>BTC/ETH — chart-first paper dashboard</h1>
+      <div class="sub" id="built">Loading current published data…</div>
+    </div>
+    <div style="text-align:right">
+      <span class="badge" id="dataBadge">LOADING</span>
+      <div class="sub" id="refreshed"></div>
+      <div class="sub" id="reviewRefresh"></div>
+      <div style="margin-top:7px">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <a class="btn alt" href="history.html">Accounts &amp; history</a>
+      </div>
+    </div>
   </div>
 </header>
-
-<div id="previewBanner" class="preview-banner" hidden></div>
-
 <main>
-  <section id="marketSection">
-    <div class="sec-head">
-      <h2>Signals Engine — Market State &amp; Setups</h2>
-      <span class="note" id="nextClose">checking published data…</span>
+  <div class="note" id="topNote">
+    <b>Loading.</b> The page reads the published paper payloads on load and every 60 seconds.
+  </div>
+
+  <div class="toolbar" id="accountBar">
+    <span class="fine">Chart account</span>
+    <button class="btn active" type="button" data-account="chooser">Chooser (default)</button>
+    <button class="btn" type="button" data-account="fixed4h">Fixed 4H</button>
+    <button class="btn" type="button" data-account="daily">Daily Core</button>
+    <span class="fine" id="accountNote"></span>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div id="charts"></div>
+
+  <section class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h2>Data health &amp; publication</h2>
+      <div id="diagnostics"></div>
     </div>
-    <div class="engine-bar">
-      <div class="engine-links">
-        <a class="btn" href="signals.html">Signals Engine detail</a>
-        <a class="btn btn-alt" href="signal-status.html">Feed status</a>
-        <a class="btn btn-alt" href="preview.html">Chart preview</a>
+    <div class="card">
+      <h2>Chooser rulebook &amp; exits</h2>
+      <div id="rulebook"></div>
+      <div class="fine" style="margin-top:10px">
+        Neither selectable strategy has a fixed take-profit. The actual exit is the strategy exit shown
+        by the engine (Donchian trail or failed-breakout level), plus the 2.5×ATR disaster stop and the
+        max-hold rule. A max-hold exit is labelled <span class="kbd">MAXHOLD</span> in new records.
       </div>
-      <div class="engine-note">Paper only · published snapshot, not a live alert. A signal exists only when a published candle closes through a trigger — wicks, forming candles, live quotes and replayed fills do not count.</div>
-    </div>
-    <div class="workspace-charts"><figure class="workspace-chart"><figcaption><strong>BTC / USDT perpetual</strong><a href="https://www.tradingview.com/chart/?symbol=BYBIT%3ABTCUSDT.P" target="_blank" rel="noopener noreferrer">Open TradingView ↗</a></figcaption><iframe title="BTC TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BYBIT%3ABTCUSDT.P&amp;interval=240&amp;theme=dark&amp;timezone=Etc%2FUTC&amp;style=1&amp;locale=en&amp;hidesidetoolbar=1" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure><figure class="workspace-chart"><figcaption><strong>ETH / USDT perpetual</strong><a href="https://www.tradingview.com/chart/?symbol=BYBIT%3AETHUSDT.P" target="_blank" rel="noopener noreferrer">Open TradingView ↗</a></figcaption><iframe title="ETH TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BYBIT%3AETHUSDT.P&amp;interval=240&amp;theme=dark&amp;timezone=Etc%2FUTC&amp;style=1&amp;locale=en&amp;hidesidetoolbar=1" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure></div>
-<p class="workspace-caption">TradingView market charts · 4H by default. Paper signals and positions below use the engine’s published data, not the chart feed.</p>
-
-
-    <div class="review" id="decisionReview">
-      <div class="review-head">
-        <h3>Decision Review</h3>
-        <span class="review-sub">read-only · explained from published snapshots</span>
-      </div>
-      <div class="review-timing" id="reviewTiming"></div>
-      <div class="review-refresh" id="reviewRefresh"></div>
-      <div class="review-grid" id="reviewGrid"><div class="empty">Loading decision review…</div></div>
-      <div class="review-foot">A confirmed signal, a blocked setup, a queued paper entry and an open paper position are separate records and are reported separately. Historical breakouts are never shown as the current signal. Nothing here can place, change or cancel an order.</div>
-    </div>
-  <details class="workspace-setups" open><summary>BTC &amp; ETH setup details</summary><div class="coin-grid" id="coinCards"><div class="empty">Loading market state…</div></div></details>
-  </section>
-
-<section id="positionsSection">
-    <div class="sec-head"><h2>Open Paper Positions</h2><span class="note" id="openCount"></span></div>
-    <div class="table-card table-scroll" id="openPositions"><div class="empty">Loading…</div></div>
-    <div id="flatState" class="flat" hidden></div>
-  </section>
-
-  <section id="accountsSection">
-    <div class="sec-head"><h2>Accounts</h2><span class="note" id="accountNote">paper only · no real orders · 0.75% risk per trade</span></div>
-    <div class="acct-grid" id="accountCards"><div class="empty">Loading accounts…</div></div>
-  </section>
-
-  <section id="chooserSection">
-    <div class="sec-head">
-      <h2>Experimental Strategy Chooser — Paper Only</h2>
-      <span class="note" id="chooserNote">rules-based · unvalidated · separate paper account · chooser v1</span>
-    </div>
-    <div class="flat" id="chooserBanner" hidden></div>
-    <div class="chooser-grid" id="chooserCards"><div class="empty">Loading chooser…</div></div>
-    <div class="review" id="chooserHistory">
-      <div class="review-head">
-        <h3>Recent Chooser Decisions</h3>
-        <span class="review-sub">choice + reason recorded before the chosen strategy's entry check</span>
-      </div>
-      <div class="table-card table-scroll" id="chooserHistoryTable"><div class="empty">No chooser decisions yet.</div></div>
-      <div class="review-foot">A selected strategy can still return NO_SIGNAL; the other strategy is never tried as a fallback. STALE_DATA means no decision was made, not NO_TRADE. Catch-up rows were reconstructed from closed candles after their close and are simulations, not live fills. Nothing here can place, change or cancel an order.</div>
     </div>
   </section>
 
-  <details class="collapsible" id="performanceSection">
-    <summary><span>Strategy Performance &amp; Research <span class="collapsible-note">paper results · no edge conclusion below 10 closed trades</span></span></summary>
-    <div class="collapsible-body">
-      <div class="perf-grid" id="perfGrid"><div class="empty">Loading performance…</div></div>
-      <div class="faint" style="font-size:11.5px;padding:10px 2px 12px">Backtest references and methodology: <a href="https://github.com/jaybird0492-rgb/market-dashboard/blob/main/analysis/V2_VALIDATION.md" target="_blank" rel="noopener">V2 validation report</a> · <a href="https://github.com/jaybird0492-rgb/market-dashboard/blob/main/analysis/SIGNAL_REPORT.md" target="_blank" rel="noopener">signal report</a>.</div>
-    </div>
-  </details>
-
-  <details class="collapsible" id="journalSection">
-    <summary><span>Trade Journal <span class="collapsible-note" id="journalCount"></span></span></summary>
-    <div class="collapsible-body">
-      <div class="table-card table-scroll" id="journal"><div class="empty">No closed trades yet — the journal fills when a position exits.</div></div>
-    </div>
-  </details>
-
-  <details class="collapsible" id="eventsSection">
-    <summary><span>Events &amp; Shocks <span class="collapsible-note">news severity + abnormal 1H moves — context only, never a trade trigger</span></span></summary>
-    <div class="collapsible-body">
-      <div class="event-grid">
-        <div class="table-card" id="shockPanel"><div class="empty">Loading shocks…</div></div>
-        <div class="table-card" id="newsPanel"><div class="empty">Loading headlines…</div></div>
-      </div>
-    </div>
-  </details>
+  <div class="foot" id="foot"></div>
 </main>
 
-<footer>
-  <div class="foot-in">
-    <span>1D Donchian 55/20 core · 4H Donchian 20/10 futures with dual daily gate · 2.5×ATR stop · 0.75% risk per trade · BTC/ETH only</span>
-    <span>Validation: <a href="https://github.com/jaybird0492-rgb/market-dashboard/blob/main/analysis/V2_VALIDATION.md" target="_blank" rel="noopener">methodology &amp; results</a> · Paper only — no real orders</span>
-  </div>
-</footer>
-
 <script>
-const $ = (id) => document.getElementById(id);
-const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
-
-const fmt$ = (v, dec = 0) => (v === null || v === undefined || !Number.isFinite(v)) ? '—'
-  : (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-const fmtR = (v) => (v === null || v === undefined || !Number.isFinite(v)) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + 'R';
-const fmtPct = (v, dec = 1) => (v === null || v === undefined || !Number.isFinite(v)) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(dec) + '%';
-const cls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const holdTxt = (h) => {
-  if (h === null || h === undefined || !Number.isFinite(h)) return '—';
-  const d = Math.floor(h / 24), r = Math.round(h % 24);
-  return d ? `${d}d ${r}h` : `${Math.max(1, Math.round(h))}h`;
-};
-const when = (iso) => iso ? new Date(iso).toLocaleString('en-AU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
-const whenUTC = (iso) => iso ? new Date(iso).toLocaleString('en-AU', { timeZone: 'UTC', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' UTC' : '—';
-
-let D1 = null, H4 = null, SIG = null, EV = null, CH = null;
-const LIVE = {}; // symbol -> browser-fetched price (display only)
-let FEED = null;
-
-/* ---------- published-data freshness ----------
-   Currency is judged from published candle timestamps and the UTC clock.
-   asOf is a candle OPEN time, so the processed close is asOf + interval.
-
-   Four states, per candle and aggregated per coin (the 4H decision drives
-   the coin state):
-     CURRENT     — the latest close the UTC clock says is due is published
-     AWAITING    — that close just became due and is inside PUBLISH_GRACE_MS
-     DELAYED     — it is past the grace window and still not published;
-                   any decision shown is historical, never current
-     UNAVAILABLE — feed/fields/timestamps missing or invalid (NOT "no breakout")
-
-   PUBLISH_GRACE_MS = 15 minutes, matching the producer's 15-minute
-   publication cadence. A close is not called late until 15 minutes after
-   the UTC interval boundary. */
 /* freshness-core:start */
 const MS_1H = 36e5;
 const MS_4H = 144e5;
@@ -424,8 +99,6 @@ function candleFreshness(openMs, span, now, graceMs = PUBLISH_GRACE_MS) {
   out.overdueMs = now - expectedCloseMs;
   const missingBars = Math.round((expectedCloseMs - publishedCloseMs) / span);
   out.missingBars = missingBars;
-  // One missing close gets the grace window; a gap of two or more intervals
-  // means an earlier close is already fully overdue, so it is delayed now.
   if (missingBars <= 1 && out.overdueMs < graceMs) {
     out.status = 'AWAITING';
     out.reason = 'expected close is awaiting publication (inside grace)';
@@ -505,1091 +178,541 @@ function refreshStatusText(state) {
 }
 /* freshness-core:end */
 
-function feedState() {
-  return feedStateAt(SIG, Date.now(), PUBLISH_GRACE_MS);
-}
+(() => {
+  'use strict';
 
-function engineStatusText(f) {
-  if (!f || f.state === 'UNAVAILABLE') {
-    const why = (f && f.coins || []).filter((c) => c.state === 'UNAVAILABLE').map((c) => c.sym + ': ' + c.reason).join('; ')
-      || (f && f.reason) || 'signal feed unavailable';
-    return '<span class="status-bad">DATA UNAVAILABLE</span> — ' + esc(why) + '. This is not &ldquo;no breakout&rdquo;: no decision was published.';
-  }
-  const sample = f.coins.find((c) => c.fourH && Number.isFinite(c.fourH.expectedCloseMs)) || {};
-  const exp = sample.fourH ? sample.fourH.expectedCloseMs : NaN;
-  const nxt = sample.fourH ? sample.fourH.nextCloseMs : NaN;
-  const base = 'snapshot ' + stampUTC(f.snapT) + ' · latest expected 4H close ' + stampHM(exp) + ' · next close ' + stampHM(nxt);
-  if (f.state === 'DELAYED') {
-    const late = f.coins.filter((c) => c.state === 'DELAYED')
-      .map((c) => c.sym + ' — published close ' + stampUTC(c.fourH.publishedCloseMs) + ', expected ' + stampHM(c.fourH.expectedCloseMs) + ' (' + timeUntil(c.fourH.overdueMs) + ' late' + (c.fourH.missingBars > 1 ? ', ' + c.fourH.missingBars + ' closes behind' : '') + ')')
-      .join('; ');
-    return '<span class="status-warn">DATA DELAYED</span> — ' + esc(late) + ' · ' + base + '. Any decision shown is historical, not current.';
-  }
-  if (f.state === 'AWAITING') {
-    return '<span class="status-warn">AWAITING PUBLICATION</span> — the expected 4H close is inside the ' +
-      (PUBLISH_GRACE_MS / 6e4) + '-minute grace window · ' + base + '. The latest published candle is shown; it is not yet the current decision.';
-  }
-  return '<span class="status-ok">CURRENT</span> — ' + f.coins.length + '/' + f.coins.length + ' coins on the latest published 4H close · ' + base;
-}
-
-
-function liveUnreal(p) {
-  const px = LIVE[p.sym];
-  if (!px || !p.qty || !p.entry) return { usd: p.unrealUsd, r: p.unrealR, live: false };
-  const usd = p.qty * (px - p.entry) * (p.side === 'LONG' ? 1 : -1);
-  return { usd, r: p.riskUsd ? usd / p.riskUsd : null, live: true };
-}
-function liveEquity(d) {
-  if (!d) return null;
-  return (d.realizedEquity !== undefined ? d.realizedEquity : d.startEquity) + d.open.reduce((a, p) => a + liveUnreal(p).usd, 0);
-}
-function openPositionsOf(layer, d) {
-  if (!d) return [];
-  return d.open.map((p) => ({ ...p, layer }));
-}
-function pendingOf(layer, d) {
-  if (!d) return [];
-  return (d.pending || []).map((p) => ({ ...p, layer }));
-}
-function allOpen() {
-  return [...openPositionsOf('Daily', PREVIEW ? null : D1), ...openPositionsOf(PREVIEW ? '4H preview' : '4H', H4)];
-}
-function allPending() {
-  return [...pendingOf('Daily', PREVIEW ? null : D1), ...pendingOf('4H', H4)];
-}
-
-/* ---------- accounts ---------- */
-function accountCard(name, d, layer, opts = {}) {
-  if (!d) return `<div class="acct"><div class="acct-head"><span class="name">${name}</span></div><div class="empty">data unavailable</div></div>`;
-  const eq = liveEquity(d);
-  const net = eq - d.startEquity;
-  const day = PREVIEW && layer === '4H' ? 'replay' : `Day ${d.daysElapsed || 1}/${d.daysTotal || 42}`;
-  const halted = d.halted ? '<span class="badge badge-bad">Halted</span>' : '';
-  return `<div class="acct">
-    <div class="acct-head"><span class="name">${name}</span><span class="badge badge-none">${day}</span>${halted}</div>
-    <div class="eq ${cls(net)}">${fmt$(eq)}</div>
-    <div class="net">${net >= 0 ? '+' : ''}${fmt$(net, 2)} net · DD ${d.drawdownFromPeak === null ? '—' : d.drawdownFromPeak.toFixed(1) + '%'} · ${d.halted ? 'HALTED' : 'active'}</div>
-    <div class="acct-grid2">
-      <div><span>Open risk</span><b>${fmt$(d.openRiskUsd, 0)}${d.openRiskPct ? ' · ' + d.openRiskPct.toFixed(2) + '%' : ''}</b></div>
-      <div><span>Realized</span><b class="${cls(d.realizedEquity - d.startEquity)}">${fmt$(d.realizedEquity - d.startEquity, 2)}</b></div>
-      <div><span>Trades</span><b>${d.stats.open} open / ${d.stats.closed} closed</b></div>
-      <div><span>Losing streak</span><b>${d.losingStreak}</b></div>
-    </div>
-  </div>`;
-}
-
-function renderAccounts() {
-  const open = allOpen();
-  const notional = open.reduce((a, p) => a + (p.notionalUsd || 0), 0);
-  const unreal = open.reduce((a, p) => a + liveUnreal(p).usd, 0);
-  const risk = open.reduce((a, p) => a + (p.riskUsd || 0), 0);
-  const d1Eq = PREVIEW ? 0 : (D1 ? liveEquity(D1) : 0);
-  const h4Eq = H4 ? liveEquity(H4) : 0;
-  const d1Risk = PREVIEW ? 0 : (D1 ? D1.open.reduce((a, p) => a + (p.riskUsd || 0), 0) : 0);
-  const h4Risk = H4 ? H4.open.reduce((a, p) => a + (p.riskUsd || 0), 0) : 0;
-  const eq = d1Eq + h4Eq;
-  const riskTxt = [
-    h4Eq ? `${((h4Risk / h4Eq) * 100).toFixed(2)}% of 4H` : null,
-    d1Eq ? `${((d1Risk / d1Eq) * 100).toFixed(2)}% of daily` : null,
-  ].filter(Boolean).join(' · ') || '—';
-  const combined = `<div class="acct">
-    <div class="acct-head"><span class="name">Combined Exposure</span><span class="badge ${open.length ? 'badge-warn' : 'badge-check'}">${open.length ? open.length + ' open' : 'flat'}</span></div>
-    <div class="eq">${open.length ? fmt$(notional) : 'Flat'}</div>
-    <div class="net">${open.length ? open.map((p) => p.sym + ' ' + p.side).join(' · ') : 'No open risk'}${open.length ? ' · unrealized ' + fmt$(unreal, 2) : ''}</div>
-    <div class="acct-grid2">
-      <div><span>Total paper capital</span><b>${eq ? fmt$(eq) : '—'}</b></div>
-      <div><span>Open risk</span><b>${fmt$(risk, 0)}</b></div>
-      <div><span>Risk / own equity</span><b>${riskTxt}</b></div>
-      <div><span>Pending</span><b>${allPending().length}</b></div>
-    </div>
-  </div>`;
-  $('accountCards').innerHTML =
-    (PREVIEW ? '' : accountCard('Daily Core', D1, 'Daily')) +
-    accountCard(PREVIEW ? '4H Futures — preview' : '4H Futures', H4, '4H') +
-    combined;
-  $('accountNote').textContent = PREVIEW
-    ? 'historical replay · not the live paper account'
-    : `paper only · no real orders · 0.75% risk per trade · updated ${when(D1 && D1.updatedAt)}`;
-}
-
-/* ---------- open positions ---------- */
-function renderPositions() {
-  const open = allOpen();
-  const pending = allPending();
-  $('openCount').textContent = (open.length ? open.length + ' open' : '') +
-    (pending.length ? (open.length ? ' · ' : '') + pending.length + ' pending' : '') ||
-    (PREVIEW ? 'historical replay' : 'live paper accounts');
-
-  if (!open.length && !pending.length) {
-    $('openPositions').hidden = true;
-    $('flatState').hidden = false;
-    $('flatState').innerHTML = flatHtml();
-    return;
-  }
-  $('openPositions').hidden = false;
-  $('flatState').hidden = true;
-
-  const rows = open.map((p) => {
-    const u = liveUnreal(p);
-    const stopSide = p.side === 'LONG' ? -1 : 1;
-    const toStop = p.mark ? ((p.stop - p.mark) / p.mark) * 100 : null;
-    const opened = when(p.openedAt);
-    const held = holdTxt(p.holdHours);
-    // TP1/2/3 = 1R/2R/3R from entry (R = stop distance) — display only; the
-    // engine exits on the Donchian trail / ATR stop, never at a fixed target.
-    const r1 = Math.abs(p.stop - p.entry);
-    const tpCell = (n) => {
-      const v = p.side === 'LONG' ? p.entry + n * r1 : p.entry - n * r1;
-      const hit = p.mark ? (p.side === 'LONG' ? p.mark >= v : p.mark <= v) : false;
-      return `<td class="r${hit ? ' pos' : ''}">${fmt$(v, 2)}${hit ? ' ✓' : ''}</td>`;
-    };
-    return `<tr>
-      <td><span class="layer">${p.layer}</span></td>
-      <td><b>${p.sym}</b></td>
-      <td class="${p.side === 'LONG' ? 'side-long' : 'side-short'}">${p.side}</td>
-      <td class="r">${fmt$(p.notionalUsd)}<div class="faint" style="font-size:10.5px">${p.qty} ${p.sym}</div></td>
-      <td class="r">${fmt$(p.entry, 2)}</td>
-      <td class="r">${fmt$(p.mark, 2)}${u.live ? '<span class="live-tag">LIVE</span>' : ''}</td>
-      <td class="r">${fmt$(p.stop, 2)}</td>
-      ${tpCell(1)}${tpCell(2)}${tpCell(3)}
-      <td class="r ${toStop < 0 ? 'neg' : 'pos'}">${toStop === null ? '—' : (toStop >= 0 ? '+' : '') + toStop.toFixed(2) + '%'}</td>
-      <td class="r ${cls(u.usd)}">${fmt$(u.usd, 2)}</td>
-      <td class="r ${cls(u.r)}">${fmtR(u.r)}</td>
-      <td class="r">${fmt$(p.riskUsd, 0)}<div class="faint" style="font-size:10.5px">${p.riskPct === null ? '' : p.riskPct.toFixed(2) + '%'}</div></td>
-      <td class="r">${held}</td>
-      <td class="r">${opened}</td>
-    </tr>`;
-  }).join('');
-
-  const pend = pending.map((p) => `<tr>
-      <td><span class="layer">${p.layer}</span></td>
-      <td><b>${p.sym}</b></td>
-      <td class="${p.side === 'LONG' ? 'side-long' : 'side-short'}">${p.side} <span class="badge badge-warn">pending</span></td>
-      <td class="r">next open</td>
-      <td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td>
-      <td class="r">${when(p.signalAt)}</td>
-    </tr>`).join('');
-
-  $('openPositions').innerHTML = `<table>
-    <tr><th>Layer</th><th>Asset</th><th>Side</th><th class="r">Size</th><th class="r">Entry</th><th class="r">Mark</th><th class="r">Stop</th><th class="r">TP1</th><th class="r">TP2</th><th class="r">TP3</th><th class="r">To stop</th><th class="r">Unrealized</th><th class="r">Unreal R</th><th class="r">Risk</th><th class="r">Held</th><th class="r">Opened / signal</th></tr>
-    ${rows}${pend}
-  </table>
-  <div class="muted" style="font-size:11px;margin-top:6px">TP1/TP2/TP3 = 1R/2R/3R from entry (R = stop distance). <b>Reference levels only</b> — ✓ marks a level price has passed. The engine never takes profit at a target: it exits on the Donchian trail (10-bar 4H / 20-day close-through) or the 2.5×ATR stop.</div>`;
-}
-
-function flatHtml() {
-  const trig = (SIG && SIG.coins) ? SIG.coins.map((c) => {
-    const s = c.setup4h;
-    return `<tr><td><b>${c.sym}</b></td><td class="r">${fmt$(s.longTrigger, 2)} <span class="faint">(+${s.pctToLong}%)</span></td><td class="r">${fmt$(s.shortTrigger, 2)} <span class="faint">(-${s.pctToShort}%)</span></td><td class="r">${s.effectiveAllows}</td></tr>`;
-  }).join('') : '';
-  return `<div class="flat-title"><b>Flat — no open risk.</b></div>
-    <div class="muted">Both paper accounts are in cash. Nothing is at risk right now.</div>
-    <div class="muted" style="margin-top:6px">Next published 4H decision: <b>${nextDecisionTxt()}</b>. A position opens only after a published 4H candle closes through its trigger; fills happen at the next bar open.</div>
-    ${trig ? `<table><tr><th>Asset</th><th class="r">Long trigger</th><th class="r">Short trigger</th><th class="r">Allowed</th></tr>${trig}</table>` : ''}`;
-}
-
-/* ---------- performance ---------- */
-function perfPanel(name, d, layer) {
-  if (!d) return `<div class="perf"><div class="perf-head"><span class="name">${name}</span></div><div class="empty">data unavailable</div></div>`;
-  const s = d.stats;
-  const st = s.sampleStatus;
-  const badge = st === 'usable' ? '<span class="badge badge-check">n≥30 · usable</span>'
-    : st === 'building' ? '<span class="badge badge-warn">n 10–29 · early</span>'
-      : '<span class="badge badge-none">n&lt;10 · not meaningful</span>';
-  const ref = d.reference || {};
-  const curveId = 'curve-' + layer;
-  const rId = 'r-' + layer;
-  const hasCurve = d.equityCurve && d.equityCurve.length > 1;
-  const hasTrades = d.closed && d.closed.length > 0;
-  return `<div class="perf">
-    <div class="perf-head"><span class="name">${name}</span>${badge}</div>
-    <div class="perf-kpis">
-      <div class="perf-kpi"><span>Trades</span><b>${s.closed}</b></div>
-      <div class="perf-kpi"><span>Win rate</span><b>${s.winRatePct === null ? '—' : s.winRatePct.toFixed(0) + '%'}</b></div>
-      <div class="perf-kpi"><span>Expectancy</span><b>${fmtR(s.expectancyR)}</b></div>
-      <div class="perf-kpi"><span>Profit factor</span><b>${s.profitFactor === null ? '—' : s.profitFactor.toFixed(2)}</b></div>
-      <div class="perf-kpi"><span>Max DD</span><b>${d.drawdownFromPeak === null ? '—' : d.drawdownFromPeak.toFixed(1) + '%'}</b></div>
-      <div class="perf-kpi"><span>Avg hold</span><b>${holdTxt(s.avgHoldHours)}</b></div>
-      <div class="perf-kpi"><span>Best / worst</span><b>${s.bestR === null ? '—' : fmtR(s.bestR) + ' / ' + fmtR(s.worstR)}</b></div>
-      <div class="perf-kpi"><span>Net P&amp;L</span><b class="${cls(s.netPnlUsd)}">${fmt$(s.netPnlUsd, 2)}</b></div>
-    </div>
-    <div class="chart-wrap">
-      <div class="chart-label">Equity curve</div>
-      ${hasCurve ? `<canvas class="chart" id="${curveId}"></canvas>` : '<div class="chart-empty">No equity history yet</div>'}
-    </div>
-    <div class="chart-wrap" style="padding-top:0">
-      <div class="chart-label">Trade R multiples</div>
-      ${hasTrades ? `<canvas class="rchart" id="${rId}"></canvas>` : '<div class="chart-empty" style="height:54px">No closed trades yet</div>'}
-    </div>
-    <div class="perf-foot">
-      Live: <b>${s.expectancyR === null ? '—' : fmtR(s.expectancyR)}</b> over <b>${s.closed}</b> trades ·
-      backtest: <b>${ref.expectancyR === undefined ? '—' : fmtR(ref.expectancyR)}</b> over <b>${ref.trades || '—'}</b>${ref.oosExpR !== undefined ? ' (OOS ' + fmtR(ref.oosExpR) + ')' : ''} ·
-      max DD <b>${ref.maxDDPct === undefined ? '—' : ref.maxDDPct + '%'}</b>.
-      ${st !== 'usable' ? '<br><span class="faint">The live sample is too small to compare. Keep the clock running.</span>' : ''}
-    </div>
-  </div>`;
-}
-
-function renderPerformance() {
-  $('perfGrid').innerHTML =
-    (PREVIEW ? '' : perfPanel('Daily Core', D1, 'd1')) +
-    perfPanel(PREVIEW ? '4H Futures — preview replay' : '4H Futures', H4, 'h4');
-  // Draw immediately: requestAnimationFrame is throttled in background tabs,
-  // which would leave the charts blank until the next resize.
-  drawCurvesAndBars();
-}
-function drawCurvesAndBars() {
-  if (!PREVIEW) { drawCurve('curve-d1', D1); drawRBars('r-d1', D1); }
-  drawCurve('curve-h4', H4);
-  drawRBars('r-h4', H4);
-}
-
-function chartCanvas(id, h) {
-  const cv = $(id);
-  if (!cv) return null;
-  const w = cv.clientWidth || cv.parentElement.clientWidth || 480;
-  if (!w) return null;
-  const dpr = window.devicePixelRatio || 1;
-  cv.width = Math.round(w * dpr);
-  cv.height = Math.round(h * dpr);
-  const ctx = cv.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { cv, ctx, w, h };
-}
-function drawCurve(id, d) {
-  if (!d || !d.equityCurve || d.equityCurve.length < 2) return;
-  const c = chartCanvas(id, 112);
-  if (!c) return;
-  const { ctx, w, h } = c;
-  const pts = d.equityCurve.map((p) => ({ t: Date.parse(p.t), v: p.equity }));
-  const start = d.startEquity;
-  let min = Math.min(start, ...pts.map((p) => p.v));
-  let max = Math.max(start, ...pts.map((p) => p.v));
-  const pad = Math.max((max - min) * 0.12, 1);
-  min -= pad; max += pad;
-  const X = (t) => 4 + ((t - pts[0].t) / ((pts[pts.length - 1].t - pts[0].t) || 1)) * (w - 8);
-  const Y = (v) => h - 6 - ((v - min) / (max - min || 1)) * (h - 12);
-  ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(141,153,168,.35)';
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath(); ctx.moveTo(0, Y(start)); ctx.lineTo(w, Y(start)); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.beginPath();
-  pts.forEach((p, i) => i ? ctx.lineTo(X(p.t), Y(p.v)) : ctx.moveTo(X(p.t), Y(p.v)));
-  ctx.strokeStyle = pts[pts.length - 1].v >= start ? '#2fb457' : '#ef5350';
-  ctx.lineWidth = 1.6; ctx.stroke();
-  ctx.lineTo(X(pts[pts.length - 1].t), h); ctx.lineTo(X(pts[0].t), h); ctx.closePath();
-  ctx.fillStyle = pts[pts.length - 1].v >= start ? 'rgba(47,180,87,.09)' : 'rgba(239,83,80,.09)';
-  ctx.fill();
-  ctx.fillStyle = '#5d6878';
-  ctx.font = '10px Inter, system-ui, sans-serif';
-  ctx.fillText(fmt$(max - pad), 2, 10);
-  ctx.fillText(fmt$(min + pad), 2, h - 2);
-}
-function drawRBars(id, d) {
-  if (!d || !d.closed || !d.closed.length) return;
-  const c = chartCanvas(id, 54);
-  if (!c) return;
-  const { ctx, w, h } = c;
-  const trades = d.closed.slice(-40);
-  const maxAbs = Math.max(0.5, ...trades.map((t) => Math.abs(t.r || 0)));
-  const bw = Math.max(2, Math.min(12, (w - 8) / trades.length - 2));
-  const zero = h / 2;
-  ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(141,153,168,.35)';
-  ctx.beginPath(); ctx.moveTo(0, zero); ctx.lineTo(w, zero); ctx.stroke();
-  trades.forEach((t, i) => {
-    const r = t.r || 0;
-    const x = 4 + i * ((w - 8) / trades.length);
-    const bh = (Math.abs(r) / maxAbs) * (h / 2 - 4);
-    ctx.fillStyle = r >= 0 ? 'rgba(47,180,87,.8)' : 'rgba(239,83,80,.8)';
-    ctx.fillRect(x, r >= 0 ? zero - bh : zero, bw, bh);
-  });
-  ctx.fillStyle = '#5d6878';
-  ctx.font = '9px Inter, system-ui, sans-serif';
-  ctx.fillText('+' + maxAbs.toFixed(1) + 'R', 2, 9);
-  ctx.fillText('-' + maxAbs.toFixed(1) + 'R', 2, h - 2);
-}
-
-/* ---------- journal ---------- */
-function renderJournal() {
-  const rows = [];
-  for (const [layer, d] of PREVIEW ? [[ '4H preview', H4]] : [['Daily', D1], ['4H', H4]]) {
-    if (!d) continue;
-    for (const t of d.closed) rows.push({ ...t, layer });
-  }
-  rows.sort((a, b) => String(b.closedAt).localeCompare(String(a.closedAt)));
-  $('journalCount').textContent = rows.length
-    ? `${rows.length} closed · newest first${rows.length > 100 ? ' · showing 100' : ''}`
-    : '';
-  if (!rows.length) {
-    $('journal').innerHTML = '<div class="empty">No closed trades yet — the journal fills when a position exits. Both layers use replay-derived state, so the full history is always shown.</div>';
-    return;
-  }
-  $('journal').innerHTML = `<table>
-    <tr><th>Layer</th><th>Asset</th><th>Side</th><th class="r">Entry</th><th class="r">Exit</th><th class="r">Opened</th><th class="r">Closed</th><th class="r">Held</th><th class="r">P&amp;L</th><th class="r">R</th><th class="r">MFE / MAE</th><th class="r">Risk</th><th>Exit reason</th></tr>
-    ${rows.slice(0, 100).map((t) => `<tr>
-      <td><span class="layer">${t.layer}</span></td>
-      <td><b>${t.sym}</b></td>
-      <td class="${t.side === 'LONG' ? 'side-long' : 'side-short'}">${t.side}</td>
-      <td class="r">${fmt$(t.entry, 2)}</td>
-      <td class="r">${fmt$(t.exit, 2)}</td>
-      <td class="r">${when(t.openedAt)}</td>
-      <td class="r">${when(t.closedAt)}</td>
-      <td class="r">${holdTxt(t.holdHours)}</td>
-      <td class="r ${cls(t.pnlUsd)}">${fmt$(t.pnlUsd, 2)}</td>
-      <td class="r ${cls(t.r)}">${fmtR(t.r)}</td>
-      <td class="r faint">${fmtR(t.mfeR)} / ${fmtR(t.maeR)}</td>
-      <td class="r">${fmt$(t.riskUsd, 0)}</td>
-      <td>${esc(t.reason || '—')}</td>
-    </tr>`).join('')}
-  </table>`;
-}
-
-/* ---------- market / setups ---------- */
-function timeUntil(ms) {
-  if (!Number.isFinite(ms)) return '—';
-  if (ms <= 0) return 'now';
-  const h = Math.floor(ms / 36e5), m = Math.round((ms % 36e5) / 6e4);
-  return (h ? h + 'h ' : '') + m + 'm';
-}
-function nextDecisionTxt() {
-  if (!SIG || !Array.isArray(SIG.coins)) return 'unavailable — no published snapshot';
-  const f = feedState();
-  const c = f.coins.find((x) => x.fourH && Number.isFinite(x.fourH.nextCloseMs));
-  if (!c) return 'unavailable';
-  const due = c.fourH.nextCloseMs - Date.now();
-  return stampHM(c.fourH.nextCloseMs) + (due > 0 ? ' (in ' + timeUntil(due) + ')' : ' (due now)');
-}
-function renderCoins() {
-  FEED = feedState();
-  $('nextClose').innerHTML = engineStatusText(FEED);
-  const coins = (SIG && Array.isArray(SIG.coins)) ? SIG.coins : [];
-  if (!coins.length) {
-    $('coinCards').innerHTML = `<div class="flat"><div class="flat-title"><b>Signals Engine — UNAVAILABLE.</b></div>
-      <div class="muted">No published signal snapshot. There is no decision for the current 4H candle; this is not &ldquo;no breakout.&rdquo; Check the <a href="signal-status.html">feed status</a>.</div></div>`;
-    return;
-  }
-  $('coinCards').innerHTML = coins.map((c) => cardHtml(c, FEED.coins.find((f) => f.sym === c.sym))).join('');
-  drawSparks();
-}
-
-function cardHtml(c, f) {
-  const x = c.context1d || {}, s = c.setup4h || {}, w = c.warning1h || {};
-  const state = f ? f.state : 'UNAVAILABLE';
-  const regime = x.regime === 'TREND UP' ? ['r-up', 'Trend Up'] : x.regime === 'TREND DOWN' ? ['r-dn', 'Trend Down'] : ['r-tr', 'Transition'];
-
-  if (state === 'UNAVAILABLE') {
-    return `<div class="coin">
-      <div class="coin-head"><div class="coin-id"><span class="sym">${c.sym}</span><span class="px faint" style="font-size:11px">no published candle</span></div><span class="regime ${regime[0]}">${regime[1]}</span></div>
-      <div class="verdict blocked"><span class="dot"></span><span><b>UNAVAILABLE — ${esc((f && f.reason) || 'snapshot is incomplete')}.</b> The feed provides no decision for this coin. This is not &ldquo;no breakout.&rdquo; See the <a href="signals.html">Signals Engine detail</a> and <a href="signal-status.html">feed status</a>.</span></div>
-    </div>`;
-  }
-
-  const inTrade = H4 && H4.open.find((p) => p.sym === c.sym);
-  const allowLong = !!s.longAllowed, allowShort = !!s.shortAllowed;
-  const gateBoth = allowLong && allowShort;
-  const gateLabel = gateBoth ? 'BOTH sides' : allowLong ? 'LONG only' : allowShort ? 'SHORT only' : 'NONE';
-  const gateCls = gateBoth ? 'gate-both' : (allowLong || allowShort) ? 'gate-one' : 'gate-none';
-  const dailyTxt = s.gateAllows === 'BOTH' ? 'both sides open (price between SMA50 and SMA200)'
-    : s.gateAllows === 'LONG' ? 'longs only (close above SMA50)'
-      : s.gateAllows === 'SHORT' ? 'shorts only (close below SMA200)' : 'no side open';
-  const livePx = (c.series1h && c.series1h.length) ? c.series1h[c.series1h.length - 1] : x.price;
-  const closeT = f.close, nextT = f.next, expectedT = f.expected;
-  const due = expectedT - Date.now();
-  const expectedTxt = state === 'CURRENT'
-    ? 'published'
-    : state === 'AWAITING'
-      ? 'awaiting publication'
-      : 'overdue by ' + timeUntil(-due);
-  const feedTxt = stampHM(expectedT) + ' (' + expectedTxt + ')';
-
-  let verdict, vcls;
-  if (inTrade) {
-    const u = liveUnreal(inTrade);
-    // display-only TPs at 1R/2R/3R from entry (R = stop distance)
-    const r1 = Math.abs(inTrade.stop - inTrade.entry);
-    const tp = (n) => fmt$(inTrade.side === 'LONG' ? inTrade.entry + n * r1 : inTrade.entry - n * r1, 2);
-    verdict = `<b>In position:</b> ${inTrade.side} from ${fmt$(inTrade.entry, 2)} · stop ${fmt$(inTrade.stop, 2)} · TP ${tp(1)} / ${tp(2)} / ${tp(3)} (reference only) · <span class="${cls(u.usd)}">${fmt$(u.usd, 2)}</span> (${fmtR(u.r)})`;
-    vcls = 'trade';
-    if (state === 'DELAYED') {
-      verdict += ` <span class="status-warn">Data delayed — historical.</span> The expected 4H close ${stampHM(expectedT)} has not been published; the last processed close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}.`;
-    } else if (state === 'AWAITING') {
-      verdict += ` <span class="status-warn">Awaiting publication.</span> The expected 4H close ${stampHM(expectedT)} is not published yet; the last processed close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}.`;
-    }
-  } else if (state === 'DELAYED') {
-    verdict = `<b>Historical — data delayed. No current decision.</b> The expected 4H close ${stampHM(expectedT)} has not been published (${expectedTxt}${f.fourH && f.fourH.missingBars > 1 ? ', ' + f.fourH.missingBars + ' closes behind' : ''}). The last processed 4H close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}. The levels on this card are historical, not a live signal. This is not &ldquo;no breakout.&rdquo;`;
-    vcls = 'blocked';
-  } else if (state === 'AWAITING') {
-    verdict = `<b>Awaiting publication — no current decision yet.</b> The expected 4H close ${stampHM(expectedT)} is inside the ${(PUBLISH_GRACE_MS / 6e4)}-minute grace window. The last processed 4H close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}; nothing new is asserted until the expected close is published.`;
-    vcls = 'wait';
-  } else {
-    const longLine = `Long: 4H close &gt; ${fmt$(s.longTrigger, 2)} (+${s.pctToLong}%) — entry rule <b class="${allowLong ? 'pos' : 'neg'}">${allowLong ? 'open' : 'blocked'}</b>`;
-    const shortLine = `Short: 4H close &lt; ${fmt$(s.shortTrigger, 2)} (${s.pctToShort}% lower) — entry rule <b class="${allowShort ? 'pos' : 'neg'}">${allowShort ? 'open' : 'blocked'}</b>`;
-    if (w.state === 'BREAKOUT') {
-      const dir = w.dir, trig = dir === 1 ? s.longTrigger : s.shortTrigger;
-      const ok = dir === 1 ? allowLong : allowShort;
-      const blockers = dir === 1
-        ? [!s.dailyLong ? 'daily gate' : null, !s.nativeLong ? `4H SMA200 filter (${fmt$(s.sma200_4h, 0)} is ${s.pctTo4hSma200}% above price)` : null].filter(Boolean).join(' + ')
-        : [!s.dailyShort ? 'daily gate' : null, !s.nativeShort ? `4H SMA200 filter (${fmt$(s.sma200_4h, 0)} is ${Math.abs(s.pctTo4hSma200)}% below price)` : null].filter(Boolean).join(' + ');
-      const head = ok
-        ? `<b>${dir === 1 ? 'Long' : 'Short'} setup building.</b> 1H ${dir === 1 ? 'broke above' : 'broke below'} its 20-bar range; the trade fires only if the current 4H candle closes ${dir === 1 ? 'above' : 'below'} ${fmt$(trig, 2)}. `
-        : `<b>1H ${dir === 1 ? 'breakout' : 'breakdown'} cannot become a trade — blocked by the ${blockers}.</b> The 1H move is real, but the 4H entry rule still says no. `;
-      verdict = head + longLine + ' · ' + shortLine + `. Next expected 4H close ${feedTxt}.`;
-      vcls = ok ? 'wait' : 'blocked';
-    } else {
-      verdict = `<b>No trade yet — waiting for a published 4H close.</b> ${longLine} · ${shortLine}. Nothing fires mid-candle; next expected close ${feedTxt}.`;
-      vcls = 'wait';
-    }
-  }
-
-  const lb = s.lastBreakout;
-  const lbHtml = (state === 'DELAYED' || state === 'AWAITING')
-    ? `<b class="status-warn">${state === 'DELAYED' ? 'Data delayed' : 'Awaiting publication'}</b> — the breakout check is not current, so this is not &ldquo;no breakout.&rdquo; ` +
-      (lb ? `Last recorded: ${lb.dir} ${lb.allowed ? 'allowed' : 'blocked'} · ${when(lb.at)} · close ${fmt$(lb.close, 2)} vs level ${fmt$(lb.level, 2)}.`
-        : `No breakout was recorded in the last published snapshot (close ${stampUTC(closeT)}).`)
-    : lb
-      ? `Last 4H breakout: <b class="${lb.allowed ? 'pos' : 'neg'}">${lb.dir} ${lb.allowed ? 'allowed' : 'BLOCKED by ' + (lb.blockedBy || 'rule')}</b> · ${when(lb.at)} · close ${fmt$(lb.close, 2)} vs level ${fmt$(lb.level, 2)}`
-      : 'Last 4H breakout: none recorded in this snapshot (checked the last 7 4H closes).';
-
-  const warnRate = (w.stats180d && Number.isFinite(w.stats180d.ratePct)) ? w.stats180d.ratePct + '% confirm rate (180d)' : 'confirm rate —';
-  const warnCls = { BREAKOUT: 'w-break', FAKEOUT: 'w-fake', APPROACHING: 'w-appr', QUIET: 'w-quiet' }[w.state] || 'w-quiet';
-
-  return `<div class="coin">
-    <div class="coin-head"><div class="coin-id"><span class="sym">${c.sym}</span><span class="px" id="livePx-${c.sym}">${fmt$(livePx, 2)} <span class="faint" style="font-size:10px">1H close</span></span></div><span class="regime ${regime[0]}">${regime[1]}</span></div>
-    <canvas class="spark" id="spark-${c.sym}" height="42"></canvas>
-    <div class="candle-strip">
-      <div><span>Published 4H close</span><b>${fmt$(s.price, 2)}</b><span class="sub">${stampUTC(closeT)}</span></div>
-      <div><span>Expected 4H close (UTC clock)</span><b>${stampHM(expectedT)}</b><span class="sub">${expectedTxt} · next ${stampHM(nextT)}</span></div>
-      <div><span>Published daily close</span><b>${fmt$(x.price, 2)}</b><span class="sub">${esc(String(x.asOf || '—'))}</span></div>
-    </div>
-    <div class="signal-grid">
-      <div class="sig-cell"><div class="tag">1D Regime (daily close)</div><div class="sig-val">${x.aboveSma200 ? 'Above' : 'Below'} SMA200 · ${x.sma50Above200 ? 'SMA50 &gt; SMA200' : 'SMA50 &lt; SMA200'}<br><span class="muted">close ${fmt$(x.price, 2)} · ${esc(String(x.asOf || '—'))}</span></div></div>
-      <div class="sig-cell"><div class="tag">4H Trade Gate</div><div class="sig-val"><span class="gate-tag ${gateCls}">${gateLabel} effective</span><br><span class="muted">Daily: ${dailyTxt} · 4H trend: price ${s.nativeLong ? 'above' : 'below'} SMA200 ${fmt$(s.sma200_4h, 0)} · published gate <b>${esc(String(s.gateAllows))}</b></span></div></div>
-      <div class="sig-cell"><div class="tag">1H Warning (never trades)</div><div class="sig-val"><span class="warn ${warnCls}">${w.state || '—'}</span> <span class="muted">${warnRate}</span><br><span class="muted">${w.detail || '—'}</span></div></div>
-      <div class="sig-cell"><div class="tag">Daily Core Triggers (55-day)</div><div class="sig-val"><span class="num">${fmt$(x.longTrigger, 2)}</span> long · <span class="num">${fmt$(x.shortTrigger, 2)}</span> short<br><span class="muted">55-day Donchian, needs a daily close</span></div></div>
-      <div class="sig-cell"><div class="tag">4H Long Trigger (20-bar)</div><div class="sig-val"><span class="num">${fmt$(s.longTrigger, 2)}</span> <span class="muted">+${s.pctToLong}% from last 4H close</span>${allowLong ? '' : ' <span class="neg">· blocked</span>'}</div></div>
-      <div class="sig-cell"><div class="tag">4H Short Trigger (20-bar)</div><div class="sig-val"><span class="num">${fmt$(s.shortTrigger, 2)}</span> <span class="muted">${s.pctToShort}% lower</span>${allowShort ? '' : ' <span class="neg">· blocked</span>'}</div></div>
-    </div>
-    <div class="break-line" style="padding:9px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5">${lbHtml}</div>
-    <div class="sig-cell" style="border-bottom:1px solid var(--border)"><div class="tag">Trade Ticket (if triggered)</div><div class="sig-val">Stop ${s.stopDistPct}% away (2.5×ATR) · Risk $75.00 · Indicative size ${fmt$(s.approxSizeUsd)}</div></div>
-    <div class="verdict ${vcls}"><span class="dot"></span><span>${verdict}</span></div>
-  </div>`;
-}
-
-/* ---------- decision review (read-only, published snapshots only) ----------
-   Separate records, never inferred from each other:
-     signal    — a published candle close through a trigger (4H only; the
-                 daily snapshot publishes levels, not a decision)
-     paper     — pending / open rows in that strategy's own account payload
-   A historical lastBreakout is only a record. It is current only when its
-   bar open timestamp equals setup4h.asOf (the latest published 4H bar). */
-function whyRow(label, value) {
-  return `<div class="why-row"><span>${label}</span><b>${value}</b></div>`;
-}
-function riskText(acc) {
-  if (!acc || typeof acc !== 'object') return 'not recorded — no account snapshot published';
-  return acc.halted
-    ? 'account halted by the published kill rule'
-    : 'no veto recorded — the published account is not halted';
-}
-function barRange(openMs, span) {
-  if (!Number.isFinite(openMs)) return 'timestamp not recorded';
-  const a = new Date(openMs).toISOString(), b = new Date(openMs + span).toISOString();
-  return `${a.slice(0, 10)} ${a.slice(11, 16)}–${b.slice(11, 16)} UTC`;
-}
-function expectedDailyAsOf(now) {
-  const d = new Date(now);
-  d.setUTCHours(0, 0, 0, 0);
-  return new Date(d.getTime() - MS_DAY).toISOString().slice(0, 10);
-}
-function paperLine(acc, sym, layer) {
-  if (!acc || typeof acc !== 'object') {
-    return `<div class="rv-paper"><span class="badge badge-none">Paper state</span> Not recorded — no ${layer} account snapshot was published.</div>`;
-  }
-  const pending = (Array.isArray(acc.pending) ? acc.pending : []).filter((z) => z && z.sym === sym);
-  const open = (Array.isArray(acc.open) ? acc.open : []).filter((z) => z && z.sym === sym);
-  const out = [];
-  for (const p of pending) {
-    const sideCls = p.side === 'LONG' ? 'side-long' : 'side-short';
-    const fillT = Date.parse(p.fillsAt);
-    const late = Number.isFinite(fillT) && fillT <= Date.now();
-    out.push(`<div class="rv-paper"><span class="badge badge-warn">Paper entry queued</span> <span class="${sideCls}">${esc(String(p.side))}</span> — ${layer} signal closed ${stampUTC(fillT)}${late ? ' (fill time passed — still queued in the published replay)' : ''}. No fill recorded yet.</div>`);
-  }
-  for (const o of open) {
-    const sideCls = o.side === 'LONG' ? 'side-long' : 'side-short';
-    out.push(`<div class="rv-paper"><span class="badge badge-check">Paper position open</span> <span class="${sideCls}">${esc(String(o.side))}</span> from ${fmt$(o.entry, 2)} · opened ${stampUTC(Date.parse(o.openedAt))} · full ticket in Open Paper Positions.</div>`);
-  }
-  if (!out.length) {
-    out.push(`<div class="rv-paper"><span class="badge badge-none">Paper state</span> No queued entry and no open position recorded for ${sym} in this strategy.</div>`);
-  }
-  return out.join('');
-}
-function sideBlock4h(s, dir) {
-  const daily = dir === 'long' ? !!s.dailyLong : !!s.dailyShort;
-  const native = dir === 'long' ? !!s.nativeLong : !!s.nativeShort;
-  const effective = dir === 'long' ? !!s.longAllowed : !!s.shortAllowed;
-  const blockers = [];
-  if (!daily) blockers.push('daily gate');
-  if (!native) blockers.push('4H trend filter');
-  return { daily, native, effective, blockers };
-}
-
-function candleLine(label, fr, span, note) {
-  if (!fr || !Number.isFinite(fr.publishedCloseMs)) {
-    return `<div class="rv-candle"><span class="rv-candle-label">${label}</span><b>unavailable</b><span class="rv-candle-sub">no valid published candle timestamp${note ? ' · ' + note : ''}</span></div>`;
-  }
-  const cls = fr.status === 'CURRENT' ? 'pos' : fr.status === 'DELAYED' ? 'neg' : 'status-warn';
-  const status = fr.status === 'CURRENT' ? 'current'
-    : fr.status === 'DELAYED' ? 'delayed — historical'
-      : fr.status === 'AWAITING' ? 'awaiting publication' : 'unavailable';
-  return `<div class="rv-candle">
-    <span class="rv-candle-label">${label}</span>
-    <b>${stampUTC(fr.publishedCloseMs)}</b>
-    <span class="rv-candle-sub">bar ${barRange(fr.openMs, span)} · <span class="${cls}">${status}</span>${note ? ' · ' + note : ''}</span>
-  </div>`;
-}
-function expectedLine(fr) {
-  if (!fr || !Number.isFinite(fr.expectedCloseMs)) {
-    return `<div class="rv-candle"><span class="rv-candle-label">Expected 4H close (UTC clock)</span><b>unavailable</b><span class="rv-candle-sub">no valid candle timestamp</span></div>`;
-  }
-  const txt = fr.status === 'CURRENT' ? 'published'
-    : fr.status === 'AWAITING' ? 'awaiting publication (inside ' + (PUBLISH_GRACE_MS / 6e4) + '-minute grace)'
-      : fr.status === 'DELAYED' ? 'overdue by ' + timeUntil(fr.overdueMs) + (fr.missingBars > 1 ? ' · ' + fr.missingBars + ' closes behind' : '')
-        : 'unavailable';
-  return `<div class="rv-candle">
-    <span class="rv-candle-label">Expected 4H close (UTC clock)</span>
-    <b>${stampHM(fr.expectedCloseMs)}</b>
-    <span class="rv-candle-sub">${txt} · next ${stampHM(fr.nextCloseMs)}</span>
-  </div>`;
-}
-
-function rv4hCard(sym, c, f, snapT) {
-  const s = c && c.setup4h, x = c && c.context1d;
-  const paper = paperLine(H4, sym, '4H');
-  const fr4 = f && f.fourH ? f.fourH : null;
-  const fr1 = f && f.oneH ? f.oneH : null;
-  const candles = `<div class="rv-candles">
-    ${candleLine('1H warning — last processed close', fr1, MS_1H, 'warning only, never an entry')}
-    ${candleLine('4H decision — last processed close', fr4, MS_4H)}
-    ${expectedLine(fr4)}
-  </div>`;
-  const shell = (chipCls, chip, out, why, levels) => `<div class="rv${chipCls === 'badge-hist' ? ' rv-hist' : ''}">
-    <div class="rv-head"><b>${sym}</b><span class="badge ${chipCls}">${chip}</span></div>
-    <div class="rv-out">${out}</div>
-    ${candles}
-    ${levels ? `<div class="rv-levels">${levels}</div>` : ''}
-    ${paper}
-    <details class="rv-details" data-rv="4h-${sym}"><summary>Why this status?</summary><div class="rv-why">${why}</div></details>
-  </div>`;
-
-  if (!s || !x) {
-    return shell('badge-bad', 'No decision — data unavailable',
-      `No decision — data unavailable (${esc((f && f.reason) || 'no usable 4H fields')}). This is not &ldquo;no breakout.&rdquo;`,
-      `<div class="why-note">The published snapshot cannot support a current 4H outcome for ${sym}, so none is asserted.</div>`);
-  }
-
-  const state = f ? f.state : 'UNAVAILABLE';
-  if (state === 'UNAVAILABLE') {
-    const why = [];
-    if (Number.isFinite(s.longTrigger)) why.push(whyRow('Published long trigger', fmt$(s.longTrigger, 2)));
-    if (Number.isFinite(s.shortTrigger)) why.push(whyRow('Published short trigger', fmt$(s.shortTrigger, 2)));
-    if (s.gateAllows) why.push(whyRow('Published daily gate', esc(String(s.gateAllows))));
-    why.push(whyRow('Snapshot', stampUTC(snapT)));
-    why.push(`<div class="why-note">${esc((f && f.reason) || 'a required field or timestamp is missing')}. No current signal is inferred from these levels.</div>`);
-    return shell('badge-bad', 'No decision — data unavailable',
-      `No decision — data unavailable. ${esc((f && f.reason) || 'the snapshot is incomplete')}. This is not &ldquo;no breakout.&rdquo;`,
-      why.join(''));
-  }
-
-  const asOf = Date.parse(s.asOf);
-  const closeT = fr4 && Number.isFinite(fr4.publishedCloseMs) ? fr4.publishedCloseMs : asOf + MS_4H;
-  const expectedT = fr4 && Number.isFinite(fr4.expectedCloseMs) ? fr4.expectedCloseMs : NaN;
-  const nextT = fr4 && Number.isFinite(fr4.nextCloseMs) ? fr4.nextCloseMs : closeT + MS_4H;
-  const longB = sideBlock4h(s, 'long'), shortB = sideBlock4h(s, 'short');
-  const sideTxt = (b) => b.effective ? 'allowed' : 'blocked' + (b.blockers.length ? ' by ' + b.blockers.join(' + ') : '');
-  const levelsLine = `Last processed 4H close <b>${fmt$(s.price, 2)}</b> at ${stampUTC(closeT)}<br>Long <b>${fmt$(s.longTrigger, 2)}</b> · ${sideTxt(longB)} &nbsp;|&nbsp; Short <b>${fmt$(s.shortTrigger, 2)}</b> · ${sideTxt(shortB)}`;
-
-  const cls4 = classify4h(fr4, s);
-
-  if (cls4.state === 'DELAYED') {
-    const why = [
-      whyRow('Last processed 4H close (published)', `${fmt$(s.price, 2)} · ${stampUTC(closeT)}`),
-      whyRow('Expected 4H close (UTC clock)', `${stampHM(expectedT)} · overdue by ${timeUntil(fr4.overdueMs)}${fr4.missingBars > 1 ? ' · ' + fr4.missingBars + ' closes behind' : ''}`),
-      whyRow('Published long trigger', `${fmt$(s.longTrigger, 2)} · ${s.longAllowed ? 'allowed' : 'blocked'}`),
-      whyRow('Published short trigger', `${fmt$(s.shortTrigger, 2)} · ${s.shortAllowed ? 'allowed' : 'blocked'}`),
-      whyRow('Published daily gate', esc(String(s.gateAllows || '—'))),
-      whyRow('Risk veto', riskText(H4)),
-      whyRow('Snapshot', stampUTC(snapT)),
-      `<div class="why-note">The expected 4H close is ${timeUntil(fr4.overdueMs)} past the ${(PUBLISH_GRACE_MS / 6e4)}-minute grace window. Every decision on this card is historical, not current.</div>`,
-    ].join('');
-    return shell('badge-hist', 'Data delayed — historical',
-      `<b>Historical — data delayed. No current 4H decision.</b> The expected close ${stampHM(expectedT)} has not been published (${timeUntil(fr4.overdueMs)} late${fr4.missingBars > 1 ? ', ' + fr4.missingBars + ' closes behind' : ''}). The last processed 4H close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}. The decision below is historical and is not &ldquo;no breakout.&rdquo;`,
-      why, levelsLine);
-  }
-
-  if (cls4.state === 'AWAITING') {
-    const why = [
-      whyRow('Last processed 4H close (published)', `${fmt$(s.price, 2)} · ${stampUTC(closeT)}`),
-      whyRow('Expected 4H close (UTC clock)', `${stampHM(expectedT)} · inside the ${(PUBLISH_GRACE_MS / 6e4)}-minute publication grace`),
-      whyRow('Published long trigger', `${fmt$(s.longTrigger, 2)} · ${s.longAllowed ? 'allowed' : 'blocked'}`),
-      whyRow('Published short trigger', `${fmt$(s.shortTrigger, 2)} · ${s.shortAllowed ? 'allowed' : 'blocked'}`),
-      whyRow('Published daily gate', esc(String(s.gateAllows || '—'))),
-      whyRow('Risk veto', riskText(H4)),
-      whyRow('Snapshot', stampUTC(snapT)),
-      '<div class="why-note">The expected close is due but not yet published. The decision shown is the last published candle, not the expected one, and is not current.</div>',
-    ].join('');
-    return shell('badge-warn', 'Awaiting publication',
-      `<b>Awaiting publication — no current 4H decision yet.</b> The expected close ${stampHM(expectedT)} is inside the ${(PUBLISH_GRACE_MS / 6e4)}-minute grace window. The last processed 4H close is ${fmt$(s.price, 2)} at ${stampUTC(closeT)}; that is the most recent published decision, not the expected one.`,
-      why, levelsLine);
-  }
-
-  // CURRENT: the latest close the UTC clock says is due has been published.
-  const lb = s.lastBreakout;
-  const lbAt = lb ? Date.parse(lb.at) : NaN;
-  const isCurrent = Number.isFinite(lbAt) && lbAt === asOf;
-  const chipCls = cls4.kind === 'confirmed' ? 'badge-check' : cls4.kind === 'blocked' ? 'badge-bad' : 'badge-none';
-  let out;
-  if (cls4.kind === 'confirmed') {
-    const side = lb.dir === 'LONG' ? 'Long' : 'Short';
-    const belowAbove = lb.dir === 'LONG' ? 'above' : 'below';
-    out = `<b>Current — ${side} breakout confirmed</b> on the latest processed 4H close (${stampHM(closeT)}) — close ${fmt$(lb.close, 2)} was ${belowAbove} the ${fmt$(lb.level, 2)} trigger. The published daily gate and 4H trend filter both allowed it.`;
-  } else if (cls4.kind === 'blocked') {
-    const side = lb.dir === 'LONG' ? 'Long' : 'Short';
-    const belowAbove = lb.dir === 'LONG' ? 'above' : 'below';
-    out = `<b>Current — ${side} breakout on the latest processed 4H close (${stampHM(closeT)})</b> — close ${fmt$(lb.close, 2)} was ${belowAbove} the ${fmt$(lb.level, 2)} trigger — but it was <b>blocked by ${esc(lb.blockedBy || 'a published filter')}</b>. The breakout happened; no entry follows.`;
-  } else {
-    out = `<b>Current — no breakout on the latest processed 4H close (${stampHM(closeT)}).</b> Long needs a close above ${fmt$(s.longTrigger, 2)} (${sideTxt(longB)}); short needs a close below ${fmt$(s.shortTrigger, 2)} (${sideTxt(shortB)}).`;
-    if (lb && !isCurrent) out += ' An earlier breakout is recorded as history only and is not the current signal.';
-  }
-
-  const whyRows = [
-    whyRow('Last processed 4H close (published)', `${fmt$(s.price, 2)} · ${stampUTC(closeT)} (bar ${barRange(asOf, MS_4H)})`),
-    whyRow('Expected 4H close (UTC clock)', `${stampHM(expectedT)} · published · next ${stampHM(nextT)}`),
-    whyRow('1H warning close (never an entry)', fr1 && Number.isFinite(fr1.publishedCloseMs) ? `${stampUTC(fr1.publishedCloseMs)} · ${fr1.status === 'CURRENT' ? 'current' : fr1.status.toLowerCase()}` : 'unavailable'),
-    whyRow('Breakout check (latest candle)', isCurrent
-      ? `${lb.dir} close ${fmt$(lb.close, 2)} vs ${fmt$(lb.level, 2)} · ${lb.allowed ? 'allowed' : 'blocked by ' + esc(lb.blockedBy || 'filter')}`
-      : 'no close outside either trigger'),
-    whyRow('Long trigger (20-bar)', `${fmt$(s.longTrigger, 2)} · ${sideTxt(longB)}`),
-    whyRow('Short trigger (20-bar)', `${fmt$(s.shortTrigger, 2)} · ${sideTxt(shortB)}`),
-    whyRow('Published daily gate', `${esc(String(s.gateAllows || '—'))} · daily close ${fmt$(x.price, 2)} (${esc(String(x.asOf || '—'))})`),
-    whyRow('4H trend filter', `price ${s.nativeLong ? 'above' : 'below'} SMA200 ${fmt$(s.sma200_4h, 2)} · ${Math.abs(s.pctTo4hSma200)}% ${s.pctTo4hSma200 > 0 ? 'above' : 'below'} price`),
-    whyRow('Risk veto', riskText(H4)),
-    whyRow('Snapshot', stampUTC(snapT)),
-  ];
-  if (lb && !isCurrent) {
-    whyRows.push(whyRow('Earlier breakout (historical)', `${lb.dir} · bar ${barRange(lbAt, MS_4H)} · close ${fmt$(lb.close, 2)} vs ${fmt$(lb.level, 2)} · ${lb.allowed ? 'allowed' : 'blocked by ' + esc(lb.blockedBy || 'filter')}`));
-    whyRows.push('<div class="why-note">That earlier breakout is a historical record only — it is not the current 4H signal.</div>');
-  } else if (!lb) {
-    whyRows.push(whyRow('Earlier breakout', 'none recorded in the last 7 published 4H candles'));
-  }
-
-  return shell(chipCls, cls4.chip, out, whyRows.join(''), levelsLine);
-}
-
-function rvDailyCard(sym, c, snapT) {
-  const x = c && c.context1d;
-  const paper = paperLine(D1, sym, 'daily');
-  const shell = (chipCls, chip, out, why) => `<div class="rv">
-    <div class="rv-head"><b>${sym}</b><span class="badge ${chipCls}">${chip}</span></div>
-    <div class="rv-out">${out}</div>
-    ${paper}
-    <details class="rv-details" data-rv="1d-${sym}"><summary>Why this status?</summary><div class="rv-why">${why}</div></details>
-  </div>`;
-
-  if (!x) {
-    return shell('badge-bad', 'No decision — data unavailable',
-      'No decision — data unavailable. The published snapshot has no daily context, so no daily levels are shown.',
-      '<div class="why-note">Daily Core publishes levels only; with the snapshot missing there is nothing to label.</div>');
-  }
-  const levelsOk = Number.isFinite(x.longTrigger) && Number.isFinite(x.shortTrigger) && Number.isFinite(x.price) && x.price > 0;
-  if (!levelsOk) {
-    return shell('badge-bad', 'No decision — data unavailable',
-      `No decision — data unavailable. The published daily levels for ${sym} are incomplete. This is not &ldquo;no breakout.&rdquo;`,
-      '<div class="why-note">A decision is not inferred from missing daily levels.</div>');
-  }
-
-  const expected = expectedDailyAsOf(Date.now());
-  const asOf = typeof x.asOf === 'string' ? x.asOf : '';
-  const dated = /^\d{4}-\d{2}-\d{2}$/.test(asOf);
-  if (dated && asOf > expected) {
-    return shell('badge-bad', 'No decision — data unavailable',
-      `No decision — data unavailable. The published daily timestamp (${esc(asOf)}) is ahead of the last completed daily bar (${expected}).`,
-      '<div class="why-note">A future-dated daily bar cannot support a current outcome.</div>');
-  }
-  const behind = dated && asOf < expected;
-  const lagDays = behind ? Math.round((Date.parse(expected) - Date.parse(asOf)) / MS_DAY) : 0;
-  const dailyCloseMs = dated ? Date.parse(asOf + 'T00:00:00.000Z') + MS_DAY : NaN;
-  const smaKnown = typeof x.aboveSma200 === 'boolean';
-
-  let out = `<b>No daily entry decision is published — levels only.</b> Long needs a daily close above ${fmt$(x.longTrigger, 2)} (${fmtPct((x.longTrigger / x.price - 1) * 100)} away); short needs a daily close below ${fmt$(x.shortTrigger, 2)} (${fmtPct((x.shortTrigger / x.price - 1) * 100)} away).`;
-  if (x.price > x.longTrigger) out += ' The published daily close is already above the long level; the snapshot still publishes no daily decision record.';
-  else if (x.price < x.shortTrigger) out += ' The published daily close is already below the short level; the snapshot still publishes no daily decision record.';
-  if (behind) out += ` These levels come from the ${esc(asOf)} close, ${lagDays === 1 ? 'one daily bar' : lagDays + ' daily bars'} behind the last completed day (${expected}) — stale.`;
-
-  const whyRows = [
-    whyRow('Published daily close', `${fmt$(x.price, 2)}${dated ? ' · bar ' + esc(asOf) + ' (closed ' + stampUTC(dailyCloseMs) + ')' : ''}`),
-    whyRow('Long level (55-day)', `${fmt$(x.longTrigger, 2)} · ${fmtPct((x.longTrigger / x.price - 1) * 100)} away`),
-    whyRow('Short level (55-day)', `${fmt$(x.shortTrigger, 2)} · ${fmtPct((x.shortTrigger / x.price - 1) * 100)} away`),
-    whyRow('SMA200 filter', smaKnown
-      ? `close ${x.aboveSma200 ? 'above' : 'below'} SMA200 ${fmt$(x.sma200, 2)} · longs ${x.aboveSma200 ? 'permitted' : 'blocked'}, shorts ${x.aboveSma200 ? 'blocked' : 'permitted'}`
-      : 'not recorded in this snapshot'),
-    whyRow('Daily entry decision', 'not recorded — the snapshot publishes levels only'),
-    whyRow('Daily bar freshness', dated
-      ? (behind ? `${lagDays === 1 ? 'one bar' : lagDays + ' bars'} behind (last completed ${expected})` : `current (last completed ${expected})`)
-      : 'timestamp not recorded'),
-    whyRow('Risk veto', riskText(D1)),
-    whyRow('Snapshot', stampUTC(snapT)),
-  ];
-  whyRows.push('<div class="why-note">Daily Core levels are context, not a published decision. Only a queued or open row from the daily paper account is shown as paper state.</div>');
-
-  return shell(behind ? 'badge-warn' : 'badge-none', behind ? 'Levels only · stale' : 'Levels only', out, whyRows.join(''));
-}
-
-function renderDecisionReview() {
-  const grid = $('reviewGrid');
-  if (!grid) return;
-  const timing = $('reviewTiming');
-  if (PREVIEW) {
-    grid.innerHTML = '<div class="empty">Replay mode — current decisions are not shown.</div>';
-    if (timing) timing.innerHTML = '';
-    return;
-  }
-  const openKeys = new Set([...grid.querySelectorAll('details[data-rv]')].filter((d) => d.open).map((d) => d.getAttribute('data-rv')));
-  const f = feedState();
-  const snapT = Number.isFinite(f.snapT) ? f.snapT : NaN;
-  const coins = (SIG && Array.isArray(SIG.coins)) ? SIG.coins : [];
-  const get = (sym) => coins.find((c) => c && c.sym === sym) || null;
-  const fs = (sym) => {
-    const one = (f.coins || []).find((z) => z && z.sym === sym);
-    if (one) return one;
-    return {
-      state: 'UNAVAILABLE',
-      reason: (f.state === 'UNAVAILABLE' && f.reason) || 'coin is not present in the published snapshot',
-      oneH: null, fourH: null, close: NaN, next: NaN, expected: NaN,
-    };
+  const URLS = {
+    chooser: 'data/chooser.json',
+    candles: 'data/candles.json',
+    daily: 'data/v2.json',
+    h4: 'data/v2_4h.json',
+    signals: 'data/signals.json',
   };
-  const b = get('BTC'), e = get('ETH');
-  const fb = fs('BTC'), fe = fs('ETH');
+  const REFRESH_MS = 60000;
+  const STALE_MS = 20 * 60000;
+  const H4 = 144e5;
+  const CHART_BARS = 190;
 
-  if (timing) {
-    const b4 = fb.fourH, e4 = fe.fourH;
-    if (b4 && e4 && Number.isFinite(b4.publishedCloseMs) && b4.publishedCloseMs === e4.publishedCloseMs) {
-      const expTxt = b4.status === 'CURRENT' ? 'published'
-        : b4.status === 'AWAITING' ? 'awaiting publication'
-          : b4.status === 'DELAYED' ? 'overdue by ' + timeUntil(b4.overdueMs) + (b4.missingBars > 1 ? ', ' + b4.missingBars + ' closes behind' : '') : 'unavailable';
-      timing.innerHTML = `<b>Shared timing — BTC and ETH agree.</b> Last processed 4H close ${stampUTC(b4.publishedCloseMs)} · expected from the UTC clock ${stampHM(b4.expectedCloseMs)} (${expTxt}) · next ${stampHM(b4.nextCloseMs)} · snapshot ${stampUTC(snapT)}.`;
-    } else if (b4 && e4 && Number.isFinite(b4.publishedCloseMs) && Number.isFinite(e4.publishedCloseMs)) {
-      timing.innerHTML = '<b>BTC and ETH published 4H candles are not aligned.</b> Timing is shown per asset below.';
-    } else {
-      timing.innerHTML = '';
+  const state = {
+    data: {},
+    account: 'chooser',
+    loading: true,
+    lastLoad: null,
+    errors: [],
+    refresh: { sig: null, lastGoodAt: null, attemptedAt: null, failed: false, error: null },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
+  const money = (v) => (Number.isFinite(v) ? '$' + fmt(v, 2) : '—');
+  const signed = (v, d = 2) => (Number.isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(d) : '—');
+  const pct = (v, d = 2) => (Number.isFinite(v) ? (v * 100).toFixed(d) + '%' : '—');
+  const shortTime = (t) => (t && Number.isFinite(Date.parse(t)) ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '—');
+  const dayTime = (t) => (t && Number.isFinite(Date.parse(t)) ? new Date(t).toISOString().replace('T', ' ').slice(5, 16) + 'Z' : '—');
+  const ageMin = (t) => (t && Number.isFinite(Date.parse(t)) ? Math.max(0, (Date.now() - Date.parse(t)) / 60000) : null);
+
+  async function fetchJson(url) {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(url + ' -> HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function load() {
+    const entries = Object.entries(URLS);
+    const results = await Promise.allSettled(entries.map(([, url]) => fetchJson(url)));
+    const next = { ...state.data };
+    const errors = [];
+    results.forEach((r, i) => {
+      const key = entries[i][0];
+      if (r.status === 'fulfilled') next[key] = r.value;
+      else errors.push(key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable'));
+    });
+    state.errors = errors;
+    if (next.chooser || next.candles) state.data = next;
+    state.loading = false;
+    state.lastLoad = new Date();
+
+    // The published signals payload is the freshness feed. Its absence or a
+    // failed refresh is reported, and the last good data is kept on screen.
+    const sigResult = results[entries.findIndex(([k]) => k === 'signals')];
+    state.refresh = applyFetchResult(
+      state.refresh,
+      sigResult && sigResult.status === 'fulfilled'
+        ? { ok: true, data: sigResult.value }
+        : { ok: false, error: sigResult ? String(sigResult.reason && sigResult.reason.message || sigResult.reason) : 'signals unavailable' },
+      Date.now(),
+    );
+    render();
+  }
+
+  async function refreshPublished() {
+    if (!shouldStartRefresh({ visible: document.visibilityState !== 'hidden', refreshing: state.loading })) return;
+    state.loading = true;
+    renderHeader();
+    try { await load(); } finally { state.loading = false; }
+  }
+
+  function chooser() { return state.data.chooser || null; }
+  function candles() { return state.data.candles || null; }
+  function daily() { return state.data.daily || null; }
+  function h4() { return state.data.h4 || null; }
+
+  function symbolMismatch(sym) {
+    const p = chooser() && chooser().processedCloses ? chooser().processedCloses[sym] : null;
+    const c = candles() && candles().symbols && candles().symbols[sym] ? candles().symbols[sym].lastClose : null;
+    if (!p || !c) return null;
+    return p !== c ? { processed: p, candle: c } : null;
+  }
+
+  function coreErrors() {
+    return state.errors.filter((e) => /^(chooser|candles):/.test(e));
+  }
+
+  function dataStale() {
+    const ch = chooser();
+    if (!ch) return { stale: true, reason: 'No chooser snapshot published yet.' };
+    if (ch.status !== 'OK') return { stale: true, reason: 'Chooser status is ' + ch.status + '.' };
+    if (ch.dataCurrent === false) return { stale: true, reason: 'The published chooser snapshot is the last good view, not a current run.' };
+    if (!candles()) return { stale: true, reason: 'No candle export published yet.' };
+    if (coreErrors().length) return { stale: true, reason: 'Refresh incomplete: ' + coreErrors().join('; ') };
+    const mism = ['BTC', 'ETH'].map((s) => [s, symbolMismatch(s)]).filter(([, m]) => m);
+    if (mism.length) {
+      return { stale: true, reason: mism.map(([s, m]) => s + ' chooser close ' + shortTime(m.processed) + ' != candle close ' + shortTime(m.candle)).join('; ') };
     }
+    const age = ageMin(ch.updatedAt);
+    if (age != null && age > STALE_MS / 60000) return { stale: true, reason: 'The published chooser snapshot is ' + Math.round(age) + ' minutes old.' };
+    return { stale: false, reason: '' };
   }
 
-  grid.innerHTML = `
-    <div class="review-col">
-      <div class="review-strategy">4H Futures breakout <span>Donchian 20/10 · daily gate + 4H SMA200 filter</span></div>
-      ${rv4hCard('BTC', b, fb, snapT)}
-      ${rv4hCard('ETH', e, fe, snapT)}
-    </div>
-    <div class="review-col">
-      <div class="review-strategy">Daily Core <span>Donchian 55/20 + SMA200 · levels only</span></div>
-      ${rvDailyCard('BTC', b, snapT)}
-      ${rvDailyCard('ETH', e, snapT)}
-    </div>`;
-
-  openKeys.forEach((k) => {
-    const d = grid.querySelector(`details[data-rv="${k}"]`);
-    if (d) d.open = true;
-  });
-}
-
-function drawSparks() {
-  if (!SIG) return;
-  for (const c of SIG.coins) {
-    const cv = $('spark-' + c.sym);
-    if (!cv || !c.series1h || c.series1h.length < 2) continue;
-    const dpr = window.devicePixelRatio || 1;
-    const w = cv.clientWidth * dpr, h = 42 * dpr;
-    if (!w) continue;
-    cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d');
-    const data = c.series1h, min = Math.min(...data), max = Math.max(...data), rng = (max - min) || 1;
-    const X = (i) => (i / (data.length - 1)) * (w - 4) + 2, Y = (v) => h - 4 - ((v - min) / rng) * (h - 8);
-    ctx.beginPath();
-    data.forEach((v, i) => i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)));
-    ctx.strokeStyle = '#4a9eda'; ctx.lineWidth = 1.4 * dpr; ctx.stroke();
-    ctx.lineTo(X(data.length - 1), h); ctx.lineTo(X(0), h); ctx.closePath();
-    ctx.fillStyle = 'rgba(74,158,218,.10)'; ctx.fill();
-    const line = (v, col) => { if (v > min && v < max) { ctx.beginPath(); ctx.moveTo(0, Y(v)); ctx.lineTo(w, Y(v)); ctx.strokeStyle = col; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); } };
-    line(c.setup4h.longTrigger, 'rgba(47,180,87,.6)');
-    line(c.setup4h.shortTrigger, 'rgba(239,83,80,.6)');
+  function statusClass(s) {
+    const v = String(s || '').toUpperCase();
+    if (['WAIT', 'NO_TRADE', 'FILLED', 'HELD', 'PENDING', 'NO_SIGNAL', 'NO_DATA', 'STALE', 'BLOCKED', 'EVALUATED'].includes(v)) return v;
+    return 'NO_DATA';
   }
-}
 
-function renderMarket(ev) {
-  if (!ev) return;
-  $('marketUpdated') && ($('marketUpdated').textContent = '');
-  const fg = ev.fearGreed;
-  const cards = ev.market.map((m) => `<div class="acct"><div class="acct-head"><span class="name">${m.sym} / USDT Perp</span></div><div class="eq">${fmt$(m.price, m.price < 10 ? 4 : 0)}</div><div class="net"><span class="${cls(m.chg24hPct || 0)}">${m.chg24hPct !== null && m.chg24hPct !== undefined ? (m.chg24hPct >= 0 ? '+' : '') + m.chg24hPct + '% 24h' : '—'}</span> · funding ${m.fundingPct !== undefined ? m.fundingPct + '%' : '—'}${m.openInterest ? ' · OI ' + Number(m.openInterest).toLocaleString() : ''}</div></div>`).join('');
-  const fgCard = fg ? `<div class="acct"><div class="acct-head"><span class="name">Fear &amp; Greed</span></div><div class="eq" style="color:${fg.value <= 25 ? 'var(--red)' : fg.value <= 45 ? 'var(--amber)' : fg.value >= 75 ? 'var(--red)' : 'var(--green)'}">${fg.value}</div><div class="net">${fg.label}</div></div>` : '';
-  const shockCard = `<div class="acct"><div class="acct-head"><span class="name">Shock Alerts (72h)</span></div><div class="eq" style="color:${ev.shocks.length ? 'var(--amber)' : 'var(--green)'}">${ev.shocks.length}</div><div class="net">${ev.shocks.length ? 'Abnormal 1H moves detected' : 'No abnormal moves'}</div></div>`;
-  $('marketStrip') && ($('marketStrip').innerHTML = cards + fgCard + shockCard);
-  $('shockPanel').innerHTML = '<div class="panel-head">Price Shocks — abnormal hourly moves</div>' + (ev.shocks.length
-    ? ev.shocks.map((s) => `<div class="shock-item"><span><b>${s.sym}</b> <span class="${s.dir === 'UP' ? 'pos' : 'neg'}">${s.dir} ${s.movePct}%</span> <span class="muted">in 1H · ${s.vsAvgMove}× usual move${s.volumeSpike ? ' · volume ' + s.volumeSpike + '×' : ''}</span></span><span class="news-meta">${when(s.at)}</span></div>`).join('')
-    : '<div class="empty">No abnormal moves in the last 72 hours.</div>');
-  $('newsPanel').innerHTML = '<div class="panel-head">Headlines — last 48h, severity tagged</div>' + (ev.headlines.length
-    ? ev.headlines.map((h) => `<div class="news-item"><span class="sev ${h.severity === 'CRITICAL' ? 'sev-crit' : h.severity === 'HIGH' ? 'sev-high' : 'sev-norm'}">${h.severity}</span><span><a href="${h.link}" target="_blank" rel="noopener">${h.title}</a><br><span class="news-meta">${h.source} · ${when(h.publishedAt)}</span></span></div>`).join('')
-    : '<div class="empty">No headlines fetched.</div>');
-}
+  function sign(v) { return Number.isFinite(v) ? (v > 0 ? 1 : v < 0 ? -1 : 0) : 0; }
 
-/* ---------- live prices ---------- */
-async function getPx(sym) {
-  try {
-    const j = await (await fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}USDT`)).json();
-    const p = +j.result.list[0].lastPrice;
-    if (p) return p;
-  } catch (e) { /* next source */ }
-  try {
-    const j = await (await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${sym}USDT`)).json();
-    const p = +j.price;
-    if (p) return p;
-  } catch (e) { /* next source */ }
-  try {
-    const j = await (await fetch(`https://api.exchange.coinbase.com/products/${sym}-USD/stats`)).json();
-    const p = +j.last;
-    if (p) return p;
-  } catch (e) { /* give up quietly */ }
-  return null;
-}
-async function refreshLive() {
-  if (PREVIEW) return;
-  const [b, e] = await Promise.all([getPx('BTC'), getPx('ETH')]);
-  if (b) LIVE.BTC = b;
-  if (e) LIVE.ETH = e;
-  if (!SIG) return;
-  for (const c of SIG.coins) {
-    const el = $('livePx-' + c.sym);
-    if (el && LIVE[c.sym]) el.innerHTML = fmt$(LIVE[c.sym], 2) + ' <span class="faint" style="font-size:10px">live</span>';
+  function computeChecks(sym) {
+    const ch = chooser();
+    const s = ch && ch.symbols ? ch.symbols[sym] : null;
+    const c = s ? s.context : null;
+    if (!c) return null;
+    const R = (ch && ch.chooserRules) || {
+      trendSlopeMin: 0.0015, trendDailyDistMin: 0.02, trendDirectionalityMin: 0.35,
+      trendAtrRankMin: 0.15, trendAtrMin: 0.006, trendAtrMax: 0.06,
+      chopSlopeMax: 0.01, chopDirectionalityMax: 0.45, chopNearSmaMax: 0.06,
+      chopAtrRankMin: 0.05, chopAtrRankMax: 0.85, chopAtrMin: 0.008, chopAtrMax: 0.06,
+    };
+    const dailySign = sign(c.dailyCloseOverSma200Pct);
+    const maSign = sign(c.dailySma50OverSma200Pct);
+    const slopeSign = sign(c.sma200Slope24Pct);
+    const pxSign = sign(c.closeOverSma200Pct);
+    const aligned = dailySign !== 0 && dailySign === maSign && maSign === slopeSign && slopeSign === pxSign;
+    const ok = (v) => Number.isFinite(v);
+    const trend = {
+      aligned,
+      slope: ok(c.sma200Slope24Pct) && Math.abs(c.sma200Slope24Pct) >= R.trendSlopeMin,
+      daily: ok(c.dailyCloseOverSma200Pct) && Math.abs(c.dailyCloseOverSma200Pct) >= R.trendDailyDistMin,
+      directional: ok(c.directionality20) && c.directionality20 >= R.trendDirectionalityMin,
+      vol: ok(c.atrRank100) && ok(c.atrPct) && c.atrRank100 >= R.trendAtrRankMin && c.atrPct >= R.trendAtrMin && c.atrPct <= R.trendAtrMax,
+    };
+    trend.pass = trend.aligned && trend.slope && trend.daily && trend.directional && trend.vol;
+    const chop = {
+      notAligned: !aligned,
+      slope: ok(c.sma200Slope24Pct) && Math.abs(c.sma200Slope24Pct) < R.chopSlopeMax,
+      directional: ok(c.directionality20) && c.directionality20 <= R.chopDirectionalityMax,
+      near: ok(c.closeOverSma200Pct) && Math.abs(c.closeOverSma200Pct) <= R.chopNearSmaMax,
+      vol: ok(c.atrRank100) && ok(c.atrPct) && c.atrRank100 >= R.chopAtrRankMin && c.atrRank100 <= R.chopAtrRankMax && c.atrPct >= R.chopAtrMin && c.atrPct <= R.chopAtrMax,
+    };
+    chop.pass = chop.notAligned && chop.slope && chop.directional && chop.near && chop.vol;
+    const rows = [
+      ['Signs aligned: daily px vs SMA200, daily SMA50 vs SMA200, 4H slope, 4H px vs SMA200', [dailySign, maSign, slopeSign, pxSign].join(' / '), 'all equal, non-zero', aligned],
+      ['|4H SMA200 24-bar slope| (trend)', pct(c.sma200Slope24Pct), '>= ' + pct(R.trendSlopeMin), trend.slope],
+      ['|daily close / daily SMA200 − 1| (trend)', pct(c.dailyCloseOverSma200Pct), '>= ' + pct(R.trendDailyDistMin), trend.daily],
+      ['directionality20 (trend)', fmt(c.directionality20, 2), '>= ' + R.trendDirectionalityMin, trend.directional],
+      ['ATR% (trend band)', pct(c.atrPct), pct(R.trendAtrMin) + ' … ' + pct(R.trendAtrMax), ok(c.atrPct) && c.atrPct >= R.trendAtrMin && c.atrPct <= R.trendAtrMax],
+      ['ATR rank100 (trend)', Number.isFinite(c.atrRank100) ? Math.round(c.atrRank100 * 100) + '%' : '—', '>= 15%', trend.vol],
+      ['|4H SMA200 24-bar slope| (chop)', pct(c.sma200Slope24Pct), '< ' + pct(R.chopSlopeMax), chop.slope],
+      ['directionality20 (chop)', fmt(c.directionality20, 2), '<= ' + R.chopDirectionalityMax, chop.directional],
+      ['|4H close / 4H SMA200 − 1| (chop)', pct(c.closeOverSma200Pct), '<= ' + pct(R.chopNearSmaMax), chop.near],
+      ['ATR% (chop band)', pct(c.atrPct), pct(R.chopAtrMin) + ' … ' + pct(R.chopAtrMax), ok(c.atrPct) && c.atrPct >= R.chopAtrMin && c.atrPct <= R.chopAtrMax],
+      ['ATR rank100 (chop)', Number.isFinite(c.atrRank100) ? Math.round(c.atrRank100 * 100) + '%' : '—', '5% … 85%', chop.vol],
+    ].map(([label, value, threshold, pass]) => ({ label, value, threshold, pass: !!pass }));
+    return { rows, trend, chop, context: c };
   }
-  renderAccounts();
-  renderPositions();
-}
 
-/* ---------- 60 s published-data refresh (Decision Review) ----------
-   Only signals.json is re-fetched: it is the published decision data the
-   review explains. Paper account payloads are deliberately not re-fetched
-   here, so this loop cannot change displayed positions. On failure the last
-   good SIG is kept and the review says the refresh failed. */
-let REFRESHING = false;
-let LAST_REFRESH = { sig: null, lastGoodAt: null, attemptedAt: null, failed: false, error: null };
-
-async function fetchJsonFresh(path) {
-  const res = await fetch(path + (path.includes('?') ? '&' : '?') + 'cb=' + Date.now(), { cache: 'no-store' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
-}
-
-function renderRefreshStatus() {
-  const el = $('reviewRefresh');
-  if (el) el.textContent = PREVIEW ? '' : refreshStatusText(LAST_REFRESH);
-}
-
-async function refreshPublished() {
-  if (PREVIEW) return;
-  if (!shouldStartRefresh({ visible: !document.hidden, refreshing: REFRESHING })) return;
-  REFRESHING = true;
-  const atMs = Date.now();
-  let result;
-  try {
-    result = { ok: true, data: await fetchJsonFresh('data/signals.json') };
-  } catch (e) {
-    result = { ok: false, error: (e && e.message) || 'network error' };
+  function renderHeader() {
+    const ch = chooser();
+    const cd = candles();
+    const d = daily();
+    const f = h4();
+    $('built').textContent = 'Chooser data ' + shortTime(ch && ch.updatedAt) +
+      ' · candles ' + shortTime(cd && cd.updatedAt) +
+      ' · daily ' + shortTime(d && d.updatedAt) +
+      ' · 4H ' + shortTime(f && f.updatedAt) +
+      (state.lastLoad ? ' · checked ' + shortTime(state.lastLoad.toISOString()) : '');
+    const st = dataStale();
+    const badge = $('dataBadge');
+    badge.className = 'badge ' + (state.loading ? '' : st.stale ? 'stale' : 'ok');
+    badge.textContent = state.loading ? 'LOADING' : st.stale ? 'STALE / NOT CURRENT' : 'CURRENT SNAPSHOT';
+    $('refreshed').textContent = 'Auto-refresh 60s · ' + (state.lastLoad ? 'last check ' + shortTime(state.lastLoad.toISOString()) : 'waiting');
+    $('reviewRefresh').textContent = refreshStatusText(state.refresh) + (state.refresh.sig ? ' Signals feed: ' + (feedStateAt(state.refresh.sig, Date.now()).state) + '.' : '');
   }
-  LAST_REFRESH = applyFetchResult({ sig: SIG, lastGoodAt: LAST_REFRESH.lastGoodAt }, result, atMs);
-  SIG = LAST_REFRESH.sig;
-  REFRESHING = false;
-  if (!LAST_REFRESH.failed) {
-    renderHeaderStatus();
-    renderCoins();
-    renderDecisionReview();
-  }
-  renderRefreshStatus();
-}
 
-function renderHeaderStatus() {
-  const upd = (SIG && SIG.updatedAt) || (D1 && D1.updatedAt) || (H4 && H4.updatedAt);
-  const ageMin = upd ? (Date.now() - Date.parse(upd)) / 6e4 : null;
-  const stale = !PREVIEW && ageMin !== null && ageMin > 120;
-  const noSig = !SIG || !Array.isArray(SIG.coins) || !SIG.coins.length;
-  $('updatedAt').innerHTML = PREVIEW
-    ? 'Preview replay'
-    : upd
-      ? 'Updated ' + when(upd) + (stale ? ` <span class="neg">(${(ageMin / 60).toFixed(1)}h old)</span>` : '')
+  function renderTopNote() {
+    const st = dataStale();
+    const ch = chooser();
+    const parts = [];
+    parts.push('<b>Market choice is not an entry signal.</b> Each card records the chooser decision at every completed 4H close. When a trade is open, the choice is still recorded but the entry check is marked <span class="kbd">HELD</span> and no new entry is queued. An open trade keeps the strategy, stop and exit rules it entered with.');
+    if (st.stale) parts.push('<b>Not current:</b> ' + esc(st.reason));
+    if (state.errors.length) parts.push('<b>Refresh error:</b> ' + esc(state.errors.join('; ')) + ' The last good view is kept on screen.');
+    if (ch && ch.status === 'STALE_DATA') parts.push(esc(ch.note || 'STALE_DATA is not NO_TRADE.'));
+    $('topNote').className = 'note' + (st.stale ? ' warn' : '');
+    $('topNote').innerHTML = parts.join(' ');
+  }
+
+  function renderCard(sym) {
+    const ch = chooser();
+    const cd = candles() && candles().symbols ? candles().symbols[sym] : null;
+    const s = ch && ch.symbols ? ch.symbols[sym] : null;
+    const obs = s ? (s.marketChoiceNow || s.decision) : null;
+    const entry = s ? s.entryCheck : null;
+    const pos = s ? s.position : null;
+    const processed = ch && ch.processedCloses ? ch.processedCloses[sym] : null;
+    const latestClose = (s && s.lastCandle && s.lastCandle.closeT) || (cd && cd.lastClose) || processed;
+    const mismatch = symbolMismatch(sym);
+    const st = dataStale();
+    const cardStale = st.stale || !!mismatch;
+    const checks = computeChecks(sym);
+    const price = cd ? cd.lastPrice : (s && s.lastCandle ? s.lastCandle.close : null);
+
+    const statusText = s ? s.status : 'NO_DATA';
+    const status = '<span class="status ' + statusClass(statusText) + '">' + esc(statusText) + '</span>';
+
+    const entryValue = entry
+      ? (entry.status || '—') + (entry.result ? ' · ' + entry.result : '')
       : '—';
-  $('feedStatus').textContent = PREVIEW ? 'Preview'
-    : noSig ? 'Signals unavailable'
-      : (!D1 && !H4) ? 'Feed Error'
-        : stale ? `Data ${(ageMin / 60).toFixed(1)}h old` : 'Feed OK';
-  $('feedStatus').className = 'pill ' + (PREVIEW ? 'pill-paper' : ((noSig || (!D1 && !H4) || stale) ? 'pill-stale' : 'pill-live'));
-}
+    const entrySub = entry ? entry.note : 'No entry-check record.';
 
-/* ---------- experimental strategy chooser ---------- */
-function chooserStatusLabel(status) {
-  return {
-    WAIT: 'Wait (NO_TRADE)',
-    NO_SIGNAL: 'Selected — no signal',
-    PENDING: 'Signal — pending fill',
-    FILLED: 'Signal — filled',
-    BLOCKED: 'Signal — blocked',
-    STALE: 'Stale data',
-    NO_DATA: 'No data',
-  }[status] || status || '—';
-}
-function chooserBadge(status) {
-  const k = {
-    WAIT: 'cs-wait', NO_SIGNAL: 'cs-nosig', PENDING: 'cs-pending',
-    FILLED: 'cs-filled', BLOCKED: 'cs-blocked', STALE: 'cs-stale', NO_DATA: 'cs-wait',
-  }[status] || 'cs-wait';
-  return `<span class="chooser-status ${k}">${esc(chooserStatusLabel(status))}</span>`;
-}
-function renderChooser() {
-  const cards = $('chooserCards');
-  const banner = $('chooserBanner');
-  const table = $('chooserHistoryTable');
-  if (!cards) return;
-  if (!CH) {
-    cards.innerHTML = '<div class="empty">Chooser data unavailable. The isolated chooser job has not published <code>data/chooser.json</code>. This is not a NO_TRADE.</div>';
-    if (table) table.innerHTML = '<div class="empty">No chooser data.</div>';
-    if (banner) banner.hidden = true;
-    return;
-  }
-  const stale = CH.status === 'STALE_DATA';
-  if (banner) {
-    if (stale) {
-      banner.hidden = false;
-      banner.innerHTML = `<b>STALE_DATA — no chooser decision was made.</b> ${esc((CH.reasons || []).join(' · ') || 'the closed candle feed is stale or missing')}. Last good snapshot ${whenUTC(CH.lastGoodAt)}. This is not &ldquo;no trade.&rdquo;`;
-    } else {
-      banner.hidden = true;
-    }
+    const pend = s ? s.pending : null;
+    const posValue = pos ? pos.side + ' ' + pos.sym + ' @ ' + fmt(pos.entry) : 'FLAT';
+    const posSub = pos
+      ? 'stop ' + money(pos.stop) + ' · ' + signed(pos.unrealR) + 'R · ' + money(pos.unrealUsd)
+      : pend
+        ? 'Queued ' + pend.side + ' entry fills ' + shortTime(pend.fillsAt) + ' — not a fill yet.'
+        : 'No open chooser position.';
+
+    const rowChecks = checks
+      ? checks.rows.map((r) => '<tr><td>' + esc(r.label) + '</td><td class="n">' + esc(r.value) +
+        '</td><td class="n">' + esc(r.threshold) + '</td><td class="' + (r.pass ? 'pass' : 'fail') + '">' +
+        (r.pass ? 'PASS' : 'FAIL') + '</td></tr>').join('')
+      : '';
+
+    const candidates = checks
+      ? '<div class="fine" style="margin-top:8px">' +
+        '<b>DONCHIAN_4H</b> trend branch: <span class="' + (checks.trend.pass ? 'pass' : 'fail') + '">' + (checks.trend.pass ? 'PASS' : 'FAIL') + '</span>' +
+        ' · <b>FAILED_BREAKOUT_REVERSAL</b> chop branch: <span class="' + (checks.chop.pass ? 'pass' : 'fail') + '">' + (checks.chop.pass ? 'PASS' : 'FAIL') + '</span>' +
+        (obs && obs.strategy ? ' · selected: <b>' + esc(obs.strategy) + '</b> (' + esc(obs.reason_code || '') + ')' : ' · selected: <b>NO_TRADE</b>') +
+        '</div>'
+      : '';
+
+    const recent = s && s.recent && s.recent.length
+      ? '<h3>Recent observations</h3><div class="scroll"><table><thead><tr><th>Close</th><th>Choice</th><th>Reason</th><th>Entry check</th><th>State</th></tr></thead><tbody>' +
+        s.recent.slice().reverse().map((d) => '<tr><td class="n">' + esc(shortTime(d.at)) + '</td><td>' + esc(d.strategy || 'NO_DATA') +
+          '</td><td>' + esc(d.reason_code || '') + '</td><td>' + esc(d.entryCheckStatus || '') +
+          (d.entryResult ? ' · ' + esc(d.entryResult) : '') + '</td><td>' + esc(d.signalState || '') + '</td></tr>').join('') +
+        '</tbody></table></div>'
+      : '';
+
+    const mismatchNote = mismatch
+      ? '<div class="fine fail" style="margin-top:6px">Chooser close ' + esc(shortTime(mismatch.processed)) +
+        ' does not match the candle export close ' + esc(shortTime(mismatch.candle)) + '. Treat the market choice as not current.</div>'
+      : '';
+
+    return '<div class="card' + (cardStale ? ' stale' : '') + '">' +
+      '<div class="top"><div><div class="sym">' + esc(sym) + '</div><div class="px">' + money(price) + '</div>' +
+      '<div class="fine">last closed 4H ' + esc(shortTime(latestClose)) + (cd ? ' · ' + cd.count + ' exported bars' : '') + '</div></div>' +
+      '<div>' + status + '</div></div>' +
+      '<div class="strip">' +
+        '<div><div class="k">Last processed 4H close</div><div class="v">' + esc(shortTime(processed || latestClose)) + '</div><div class="s">Candle export ' + esc(shortTime(cd && cd.lastClose)) + '</div></div>' +
+        '<div><div class="k">Market choice now</div><div class="v">' + esc((obs && obs.strategy) || '—') + (obs && obs.reason_code ? ' · ' + esc(obs.reason_code) : '') + '</div><div class="s">' + esc(shortTime(obs && obs.at)) + (cardStale ? ' · NOT CURRENT' : '') + '</div></div>' +
+        '<div><div class="k">Entry check</div><div class="v">' + esc(entryValue) + '</div><div class="s">' + esc(entrySub) + '</div></div>' +
+        '<div><div class="k">Open paper position</div><div class="v">' + esc(posValue) + '</div><div class="s">' + esc(posSub) + '</div></div>' +
+      '</div>' +
+      (obs && obs.reason ? '<div class="reason">' + esc(obs.reason) + '</div>' : '<div class="reason">No market observation recorded yet.</div>') +
+      (pos
+        ? '<div class="pos">Open trade managed by <span class="by"><b>' + esc(pos.strategy || 'strategy not recorded') + '</b></span> · opened ' + esc(shortTime(pos.openedAt)) +
+          ' · stop ' + money(pos.stop) + ' (' + fmt(pos.stopDistPct) + '%) · mark ' + money(pos.mark) + ' (' + signed(pos.unrealR) + 'R)' +
+          (pos.catchUpSimulation ? ' · <span class="fine">reconstructed fill (catch-up simulation)</span>' : '') + '</div>'
+        : '<div class="pos">No open chooser position. The market choice above is the latest completed 4H close.</div>') +
+      mismatchNote +
+      '<details><summary>Signal details — ' + esc(sym) + '</summary><div class="body">' +
+        (checks
+          ? '<div class="fine" style="margin-bottom:7px">Context at ' + esc(shortTime(obs && obs.at)) + '. Trend branch needs every trend row; chop branch needs signs <i>not</i> aligned and every chop row. Otherwise NO_TRADE. The selected strategy still runs its own entry rules; there is no fallback.</div>' +
+            '<div class="scroll"><table><thead><tr><th>Condition</th><th>Value</th><th>Threshold</th><th>Result</th></tr></thead><tbody>' + rowChecks + '</tbody></table></div>' +
+            candidates +
+            '<div class="fine" style="margin-top:8px">Context: close ' + fmt(checks.context.close) + ' · ATR% ' + pct(checks.context.atrPct) +
+            ' · directionality ' + fmt(checks.context.directionality20, 2) + ' · 4H slope ' + pct(checks.context.sma200Slope24Pct) +
+            ' · daily distance ' + pct(checks.context.dailyCloseOverSma200Pct) + ' · ATR rank ' +
+            (Number.isFinite(checks.context.atrRank100) ? Math.round(checks.context.atrRank100 * 100) + '%' : '—') + '.</div>'
+          : '<div class="empty">No chooser context is published for ' + esc(sym) + '.</div>') +
+        recent +
+      '</div></details>' +
+    '</div>';
   }
 
-  cards.innerHTML = ['BTC', 'ETH'].map((sym) => {
-    const s = (CH.symbols || {})[sym];
-    if (!s) {
-      return `<div class="chooser-card"><div class="chooser-head"><span class="sym">${sym}</span>${chooserBadge('NO_DATA')}</div><div class="chooser-body"><div class="chooser-reason">No symbol snapshot published.</div></div></div>`;
+  function renderCards() {
+    $('cards').innerHTML = ['BTC', 'ETH'].map(renderCard).join('');
+  }
+
+  function accountSeries(account) {
+    if (account === 'fixed4h') {
+      const d = h4() || {};
+      return { label: 'Fixed 4H', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'fixed4h' };
     }
-    const lc = s.lastCandle || {};
-    const ctx = s.context || {};
-    const d = s.decision || {};
-    const pos = s.position;
-    const pend = s.pending;
-    const status = stale ? 'STALE' : s.status;
+    if (account === 'daily') {
+      const d = daily() || {};
+      return { label: 'Daily Core', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'daily' };
+    }
+    const d = chooser() || {};
+    return { label: 'Chooser', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'chooser' };
+  }
+
+  function buildAnnotations(sym, account) {
+    const src = accountSeries(account);
+    const out = [];
+    const notes = [];
+    const addClosed = (t) => {
+      out.push({ type: 'entry', t: t.openedAt, price: t.entry, label: src.label + ' entry ' + t.side, source: src.color });
+      if (Number.isFinite(t.stop)) out.push({ type: 'stop', t: t.openedAt, endT: t.closedAt, price: t.stop, label: src.label + ' stop ' + fmt(t.stop), source: src.color });
+      else notes.push(src.label + ' closed ' + t.side + ' ' + shortTime(t.openedAt) + ': stop not published, so no stop line is drawn.');
+      out.push({ type: 'exit', t: t.closedAt, price: t.exit, label: src.label + ' exit ' + t.reason + ' ' + signed(t.r) + 'R', source: src.color });
+    };
+    const addOpen = (p) => {
+      out.push({ type: 'entry', t: p.openedAt, price: p.entry, label: src.label + ' open ' + p.side, source: src.color });
+      if (Number.isFinite(p.stop)) out.push({ type: 'stop', t: p.openedAt, endT: (chooser() && chooser().processedCloses && chooser().processedCloses[sym]) || (candles() && candles().symbols && candles().symbols[sym] ? candles().symbols[sym].lastClose : null), price: p.stop, label: src.label + ' stop ' + fmt(p.stop), source: src.color });
+      else notes.push(src.label + ' open ' + p.side + ': stop not published.');
+    };
+    (src.closed || []).filter((t) => t.sym === sym).forEach(addClosed);
+    (src.open || []).filter((p) => p.sym === sym).forEach(addOpen);
+    (src.pending || []).filter((p) => p.sym === sym).forEach((p) => {
+      notes.push(src.label + ' pending ' + p.side + ' fills ' + shortTime(p.fillsAt || p.signalAt) + '; it is not a fill.');
+    });
+    return { annotations: out, notes };
+  }
+
+  function normalizeBars(bars) {
+    return (bars || []).map((b) => ({
+      t: b.t,
+      open: Number.isFinite(b.o) ? b.o : b.open,
+      high: Number.isFinite(b.h) ? b.h : b.high,
+      low: Number.isFinite(b.l) ? b.l : b.low,
+      close: Number.isFinite(b.c) ? b.c : b.close,
+    }));
+  }
+
+  function chart(candlesIn, annotations, opts) {
+    const candles = normalizeBars(candlesIn);
+    if (!candles.length) return '<div class="empty">No closed candles available.</div>';
+    const W = 1040, H = 360, padL = 68, padR = 168, padT = 18, padB = 30;
+    const n = candles.length;
+    const prices = candles.flatMap((c) => [c.low, c.high]).concat(annotations.map((a) => a.price).filter(Number.isFinite));
+    let lo = Math.min(...prices), hi = Math.max(...prices);
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    const X = (i) => padL + (i / Math.max(1, n - 1)) * (W - padL - padR);
+    const Y = (p) => padT + (hi - p) / (hi - lo) * (H - padT - padB);
+    const idxOf = (t) => {
+      let best = 0, bd = Infinity;
+      const target = Date.parse(t);
+      for (let i = 0; i < n; i++) { const d = Math.abs(Date.parse(candles[i].t) - target); if (d < bd) { bd = d; best = i; } }
+      return best;
+    };
+    const bw = Math.max(2, Math.min(9, (W - padL - padR) / n * 0.62));
+    let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BTC/ETH 4H candles with paper trades">';
+    for (let g = 0; g <= 4; g++) {
+      const p = lo + (hi - lo) * g / 4, y = Y(p);
+      out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#1b2331"/>';
+      out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#5f6b80" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">' + Math.round(p).toLocaleString('en-US') + '</text>';
+    }
+    for (let i = 0; i < n; i++) {
+      const c = candles[i], x = X(i), up = c.close >= c.open;
+      const col = up ? '#3fd68f' : '#ff6b6b';
+      out += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + Y(c.high).toFixed(1) + '" y2="' + Y(c.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
+      const y1 = Y(Math.max(c.open, c.close)), y2 = Y(Math.min(c.open, c.close));
+      out += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"/>';
+    }
+    for (let g = 0; g <= 4; g++) {
+      const i = Math.round((n - 1) * g / 4), x = X(i);
+      out += '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" fill="#5f6b80" font-size="10" text-anchor="' + (g === 0 ? 'start' : g === 4 ? 'end' : 'middle') + '" font-family="ui-monospace,monospace">' + dayTime(candles[i].t) + '</text>';
+    }
+    annotations.forEach((a, k) => {
+      const color = a.source === 'fixed4h' ? '#3fd68f' : a.source === 'daily' ? '#c084fc' : '#7aa2ff';
+      const i = idxOf(a.t);
+      const num = k + 1;
+      if (a.type === 'stop') {
+        const j = idxOf(a.endT || a.t);
+        out += '<line x1="' + X(Math.min(i, j)).toFixed(1) + '" x2="' + X(Math.max(i, j)).toFixed(1) + '" y1="' + Y(a.price).toFixed(1) + '" y2="' + Y(a.price).toFixed(1) + '" stroke="#ffb454" stroke-width="1.6" stroke-dasharray="6 4"/>';
+        const lx = Math.max(X(i), X(j)) + 5, ly = Y(a.price);
+        out += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="7.5" fill="#0a0d12" stroke="#ffb454" stroke-width="1.5"/>';
+        out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="#ffb454" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      } else if (a.type === 'entry') {
+        const y = Y(a.price), x = X(i);
+        out += '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 7) + ' ' + (y + 6) + ' L' + (x - 7) + ' ' + (y + 6) + ' Z" fill="' + color + '" stroke="#0b0e13"/>';
+        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      } else {
+        const y = Y(a.price), x = X(i);
+        out += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" fill="none" stroke="' + color + '" stroke-width="2"/>';
+        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+      }
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  function annList(annotations, notes) {
+    const color = (s) => s === 'fixed4h' ? '#3fd68f' : s === 'daily' ? '#c084fc' : '#7aa2ff';
+    return '<div class="annlist">' + annotations.map((a, i) => {
+      const when = a.type === 'stop' ? shortTime(a.t) + ' → ' + shortTime(a.endT) : shortTime(a.t);
+      return '<div class="ann"><span class="annnum" style="color:' + color(a.source) + ';border-color:' + color(a.source) + '">' + (i + 1) + '</span>' +
+        '<span class="anntxt"><b>' + esc(a.type.toUpperCase()) + '</b> ' + esc(a.label) + '<span class="anntime">' + esc(when) + '</span></span></div>';
+    }).join('') + '</div>' +
+    (notes && notes.length ? '<div class="fine" style="margin-top:8px">' + notes.map(esc).join('<br>') + '</div>' : '');
+  }
+
+  function renderCharts() {
+    const src = accountSeries(state.account);
+    const label = src.label;
+    $('accountNote').textContent = label + ': ' + (src.open || []).length + ' open, ' + (src.closed || []).length + ' closed. ' +
+      'The audited ETH short appears in both Chooser and Fixed 4H with different sizes; only the selected account is drawn.';
+    $('charts').innerHTML = ['BTC', 'ETH'].map((sym) => {
+      const cd = candles() && candles().symbols ? candles().symbols[sym] : null;
+      if (!cd || !cd.bars || !cd.bars.length) {
+        return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H price</h2><div class="meta">' + esc(label) + '</div></div>' +
+          '<div class="empty">Candle export unavailable for ' + esc(sym) + '. The chart is not drawn; this is not an empty market.</div></section>';
+      }
+      const all = cd.bars;
+      const windowBars = all.slice(-CHART_BARS);
+      const firstT = Date.parse(windowBars[0].t);
+      const lastT = Date.parse(windowBars[windowBars.length - 1].t) + H4;
+      const built = buildAnnotations(sym, state.account);
+      const inWindow = built.annotations.filter((a) => {
+        const t = Date.parse(a.t);
+        return t >= firstT - H4 && t <= lastT + H4;
+      });
+      const outside = built.annotations.length - inWindow.length;
+      const notes = built.notes.slice();
+      if (outside) notes.push(outside + ' annotation(s) are outside the visible chart window; they are still in the account data.');
+      const legend = [
+        '<span><i class="l-' + state.account + '"></i>' + esc(label) + ' entry</span>',
+        '<span><i class="l-' + state.account + '"></i>' + esc(label) + ' exit</span>',
+        '<span><i class="l-stop"></i>stop (published)</span>',
+      ].join('');
+      const meta = windowBars.length + ' closed 4H candles · ' + dayTime(windowBars[0].t) + ' → ' + dayTime(windowBars[windowBars.length - 1].t);
+      return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H price</h2><div class="meta">' + esc(meta) + ' · ' + esc(label) + '</div></div>' +
+        chart(windowBars, inWindow, { sym }) +
+        '<div class="legend">' + legend + '</div>' + annList(inWindow, notes) +
+        '<div class="fine" style="margin-top:8px">Markers are filtered to <b>' + esc(label) + '</b>. Chooser markers come from <span class="kbd">chooser.json</span>, Fixed 4H from <span class="kbd">v2_4h.json</span>, Daily Core from <span class="kbd">v2.json</span>. ' +
+        'A closed trade without a published stop is shown without a stop line; nothing is inferred from the exit fill.</div></section>';
+    }).join('');
+  }
+
+  function renderDiagnostics() {
+    const ch = chooser();
+    const cd = candles();
+    const st = dataStale();
     const rows = [];
-    rows.push(`<div class="chooser-row"><span>Last completed 4H</span><b>${lc.closeT ? whenUTC(lc.closeT) : '—'}${lc.close != null ? ' · ' + fmt$(lc.close, 2) : ''}</b></div>`);
-    rows.push(`<div class="chooser-row"><span>Freshness</span><b>${lc.h4Stale || lc.dailyStale ? '<span class="neg">STALE</span>' : '4H ' + (lc.h4AgeHours ?? '—') + 'h · daily ' + (lc.d1AgeHours ?? '—') + 'h'}</b></div>`);
-    rows.push(`<div class="chooser-row"><span>4H context</span><b>ATR ${fmtPct(ctx.atrPct == null ? null : ctx.atrPct * 100, 2)} · rank ${ctx.atrRank100 == null ? '—' : (ctx.atrRank100 * 100).toFixed(0) + '%'}</b></div>`);
-    rows.push(`<div class="chooser-row"><span>Direction / slope</span><b>dir ${ctx.directionality20 == null ? '—' : ctx.directionality20.toFixed(2)} · slope ${fmtPct(ctx.sma200Slope24Pct == null ? null : ctx.sma200Slope24Pct * 100, 2)}</b></div>`);
-    rows.push(`<div class="chooser-row"><span>Daily context</span><b>close/SMA200 ${fmtPct(ctx.dailyCloseOverSma200Pct == null ? null : ctx.dailyCloseOverSma200Pct * 100, 1)} · SMA50/200 ${fmtPct(ctx.dailySma50OverSma200Pct == null ? null : ctx.dailySma50OverSma200Pct * 100, 1)}</b></div>`);
-
-    let decisionHtml = '<div class="chooser-sub">Choice</div>';
-    if (d.strategy) {
-      decisionHtml += `<div class="chooser-row"><span>Strategy</span><b>${esc(d.strategy)}</b></div>`;
-      decisionHtml += `<div class="chooser-row"><span>Reason</span><b>${esc(d.reason_code || '—')}${d.catchUp ? ' · <span class="chooser-tag">catch-up</span>' : ''}</b></div>`;
-      decisionHtml += `<div class="chooser-row"><span>Entry check</span><b>${esc(d.entryResult || '—')}${d.side ? ' ' + esc(d.side) : ''}</b></div>`;
-      decisionHtml += `<div class="chooser-row"><span>Signal state</span><b>${chooserBadge(d.signalState)}</b></div>`;
-      decisionHtml += `<div class="chooser-reason">${esc(d.reason || '')}</div>`;
-      decisionHtml += `<div class="chooser-row"><span>Decided at close</span><b>${whenUTC(d.at)}</b></div>`;
-    } else {
-      decisionHtml += `<div class="chooser-reason">${stale ? 'No current decision — data is stale.' : 'No decision published for this symbol yet.'}</div>`;
+    rows.push(['Chooser status', ch ? ch.status : 'missing']);
+    rows.push(['Chooser updated', shortTime(ch && ch.updatedAt)]);
+    rows.push(['Data current', st.stale ? 'NO — ' + st.reason : 'YES']);
+    rows.push(['Candle cutoff', cd ? shortTime(cd.cutoff) + ' (' + (cd.cutoffSource || '?') + ')' : 'missing']);
+    rows.push(['Candle export updated', shortTime(cd && cd.updatedAt)]);
+    for (const sym of ['BTC', 'ETH']) {
+      const m = symbolMismatch(sym);
+      rows.push([sym + ' agreement', m ? 'MISMATCH: chooser ' + shortTime(m.processed) + ' vs candles ' + shortTime(m.candle) : 'match']);
     }
-
-    let posHtml = '<div class="chooser-sub">Separate paper position</div>';
-    if (pos) {
-      posHtml += `<div class="chooser-row"><span>Open</span><b class="${pos.side === 'LONG' ? 'side-long' : 'side-short'}">${esc(pos.side)} ${fmt$(pos.entry, 2)}</b></div>`;
-      posHtml += `<div class="chooser-row"><span>Stop / mark</span><b>${fmt$(pos.stop, 2)} / ${fmt$(pos.mark, 2)}</b></div>`;
-      posHtml += `<div class="chooser-row"><span>Unrealised</span><b class="${cls(pos.unrealR)}">${fmtR(pos.unrealR)} · ${fmt$(pos.unrealUsd, 2)}</b></div>`;
-      posHtml += `<div class="chooser-row"><span>Opened</span><b>${whenUTC(pos.openedAt)}${pos.catchUpSimulation ? ' · <span class="chooser-tag">catch-up sim</span>' : ''}</b></div>`;
-    } else if (pend) {
-      posHtml += `<div class="chooser-row"><span>Pending fill</span><b class="${pend.side === 'LONG' ? 'side-long' : 'side-short'}">${esc(pend.side)} · ${whenUTC(pend.fillsAt)}</b></div>`;
-    } else {
-      posHtml += '<div class="chooser-row"><span>Position</span><b>flat</b></div>';
+    if (ch && ch.freshness) {
+      rows.push(['Freshness', ch.freshness.status || '—']);
+      const reasons = ch.freshness.reasons || ch.reasons || [];
+      if (reasons.length) rows.push(['Freshness details', reasons.join('; ')]);
     }
-
-    return `<div class="chooser-card">
-      <div class="chooser-head"><div><span class="sym">${sym}</span>${lc.close != null ? ` <span class="px">${fmt$(lc.close, 2)}</span>` : ''}</div>${chooserBadge(status)}</div>
-      <div class="chooser-body">${rows.join('')}${decisionHtml}${posHtml}</div>
-    </div>`;
-  }).join('');
-
-  if (table) {
-    const rows = (CH.decisions || []).slice(-40).reverse();
-    if (!rows.length) table.innerHTML = '<div class="empty">No chooser decisions yet.</div>';
-    else table.innerHTML = `<table><thead><tr><th>Close (UTC)</th><th>Asset</th><th>Strategy</th><th>Reason</th><th class="r">Entry</th><th>State</th><th>Catch-up</th></tr></thead><tbody>${rows.map((r) => `<tr>
-      <td>${whenUTC(r.at)}</td>
-      <td><b>${esc(r.sym)}</b></td>
-      <td>${esc(r.strategy)}</td>
-      <td>${esc(r.reason_code || '—')}</td>
-      <td class="r ${r.side === 'LONG' ? 'side-long' : r.side === 'SHORT' ? 'side-short' : ''}">${esc(r.entryResult || '—')}${r.side ? ' ' + esc(r.side) : ''}</td>
-      <td>${chooserBadge(r.signalState)}</td>
-      <td>${r.catchUp ? '<span class="chooser-tag">catch-up</span>' : '—'}</td>
-    </tr>`).join('')}</tbody></table>`;
-  }
-}
-
-/* ---------- boot ---------- */
-Promise.all([
-  fetch('data/v2.json').then((r) => r.json()).catch(() => null),
-  fetch(PREVIEW ? 'data/preview_4h.json' : 'data/v2_4h.json').then((r) => r.json()).catch(() => null),
-  fetch('data/signals.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-  fetch('data/events.json').then((r) => r.json()).catch(() => null),
-  fetch('data/chooser.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-]).then(([d1, h4, sig, ev, ch]) => {
-  D1 = d1; H4 = h4; SIG = sig; EV = ev; CH = ch;
-  if (PREVIEW) {
-    document.body.classList.add('preview');
-    const banner = $('previewBanner');
-    banner.hidden = false;
-    banner.innerHTML = h4
-      ? `<b>PREVIEW — historical replay as of ${when(h4.previewAsOf || h4.updatedAt)}.</b> This is NOT the live paper account. It exists to test the position and performance layout; marks are replay closes, not live prices.`
-      : '<b>Preview data missing.</b> Run <code>node scripts/v2_preview.js</code> first.';
-    // Preview exists to exercise the position + performance layout, so open
-    // those sections by default (charts draw on open).
-    $('performanceSection').open = true;
-    $('journalSection').open = true;
+    if (ch && ch.observationProgress) {
+      for (const sym of ['BTC', 'ETH']) {
+        const p = ch.observationProgress[sym];
+        if (p) rows.push([sym + ' observations', p.observations + ' total · ' + p.entryEvaluated + ' entry-checked · ' + p.held + ' held · latest ' + shortTime(p.latestAt) + ' (' + (p.latestStrategy || 'NO_DATA') + ')']);
+      }
+    }
+    if (ch && ch.execution) {
+      rows.push(['Execution checkpoint', ch.execution.closedTrades + ' closed · ' + ch.execution.openPositions + ' open · ' + ch.execution.pendingEntries + ' pending · equity ' + money(ch.execution.finalEquity)]);
+    }
+    rows.push(['Signals payload', state.data.signals ? shortTime(state.data.signals.updatedAt) : 'missing']);
+    if (state.errors.length) rows.push(['Refresh errors', state.errors.join('; ')]);
+    $('diagnostics').innerHTML = '<table><tbody>' + rows.map(([k, v]) =>
+      '<tr><td class="muted">' + esc(k) + '</td><td class="n">' + esc(v) + '</td></tr>').join('') + '</tbody></table>' +
+      '<div class="fine" style="margin-top:8px">Diagnostics are read-only. The full journal and all decisions are on <a href="history.html">Accounts &amp; history</a>; ' +
+      '<a href="signals.html">Signals Engine detail</a> and <a href="signal-status.html">Feed status</a> remain separate. ' +
+      '<a href="preview.html">Chart preview (historical snapshot)</a> is static and not live.</div>';
   }
 
-  renderHeaderStatus();
+  function renderRulebook() {
+    const R = (chooser() && chooser().chooserRules) || {};
+    const rows = [
+      ['DONCHIAN_4H · trend', 'Signs all equal and non-zero', 'daily px vs SMA200 = daily SMA50 vs SMA200 = 4H slope = 4H px vs SMA200'],
+      ['DONCHIAN_4H · trend', '|4H SMA200 24-bar slope|', '>= ' + pct(R.trendSlopeMin === undefined ? 0.0015 : R.trendSlopeMin)],
+      ['DONCHIAN_4H · trend', '|daily close / daily SMA200 − 1|', '>= ' + pct(R.trendDailyDistMin === undefined ? 0.02 : R.trendDailyDistMin)],
+      ['DONCHIAN_4H · trend', 'directionality20', '>= ' + (R.trendDirectionalityMin === undefined ? 0.35 : R.trendDirectionalityMin)],
+      ['DONCHIAN_4H · trend', 'ATR%', pct(R.trendAtrMin === undefined ? 0.006 : R.trendAtrMin) + ' … ' + pct(R.trendAtrMax === undefined ? 0.06 : R.trendAtrMax)],
+      ['DONCHIAN_4H · trend', 'ATR rank100', '>= 15%'],
+      ['FAILED_BREAKOUT_REVERSAL · chop', 'Signs not all aligned', '—'],
+      ['FAILED_BREAKOUT_REVERSAL · chop', '|4H SMA200 24-bar slope|', '< ' + pct(R.chopSlopeMax === undefined ? 0.01 : R.chopSlopeMax)],
+      ['FAILED_BREAKOUT_REVERSAL · chop', 'directionality20', '<= ' + (R.chopDirectionalityMax === undefined ? 0.45 : R.chopDirectionalityMax)],
+      ['FAILED_BREAKOUT_REVERSAL · chop', '|4H close / 4H SMA200 − 1|', '<= ' + pct(R.chopNearSmaMax === undefined ? 0.06 : R.chopNearSmaMax)],
+      ['FAILED_BREAKOUT_REVERSAL · chop', 'ATR%', pct(R.chopAtrMin === undefined ? 0.008 : R.chopAtrMin) + ' … ' + pct(R.chopAtrMax === undefined ? 0.06 : R.chopAtrMax)],
+      ['FAILED_BREAKOUT_REVERSAL · chop', 'ATR rank100', '5% … 85%'],
+      ['NO_TRADE', 'Neither branch matches', '—'],
+    ];
+    $('rulebook').innerHTML = '<div class="fine" style="margin-bottom:8px">Data gate: ≥225 closed 4H bars, ≥200 closed daily bars, 4H close age ≤4h, daily close age ≤24h. Insufficient or stale data is published as <span class="kbd">NO_DATA</span>/<span class="kbd">STALE</span>, never as a market NO_TRADE.</div>' +
+      '<div class="scroll"><table><thead><tr><th>Branch</th><th>Condition</th><th>Threshold</th></tr></thead><tbody>' +
+      rows.map(([b, c, t]) => '<tr><td>' + esc(b) + '</td><td>' + esc(c) + '</td><td class="n">' + esc(t) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="fine" style="margin-top:8px">Branch order: trend first, chop second, otherwise NO_TRADE. The chooser never calls an entry detector; the selected strategy’s own gate/entry filter still runs and may return NO_SIGNAL.</div>';
+  }
 
-  if (PREVIEW) $('nextClose').textContent = 'historical replay — not live signals';
+  function renderFoot() {
+    const ch = chooser();
+    $('foot').textContent = 'Paper only · read-only · no orders, no model calls. Data: chooser ' + shortTime(ch && ch.updatedAt) +
+      ', candles ' + shortTime(candles() && candles().updatedAt) + '. This page refreshes from published JSON; it is not a live exchange feed. ' +
+      'Historical snapshots and replays are labelled as such.';
+  }
 
-  renderAccounts();
-  renderPositions();
-  renderPerformance();
-  renderJournal();
-  renderCoins();
-  renderDecisionReview();
-  renderChooser();
-  renderMarket(ev);
-  drawSparks();
-  refreshLive();
-  LAST_REFRESH.lastGoodAt = sig ? Date.now() : null;
-  renderRefreshStatus();
-  setInterval(refreshLive, 60000);
-  setInterval(refreshPublished, 60000);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refreshPublished();
-  });
-  setInterval(() => { renderAccounts(); renderPositions(); renderCoins(); renderDecisionReview(); }, 30000);
-  // Charts inside <details> have zero width while closed — redraw on open.
-  document.querySelectorAll('details.collapsible').forEach((d) => {
-    d.addEventListener('toggle', () => {
-      if (d.open) setTimeout(() => { drawCurvesAndBars(); drawSparks(); }, 0);
+  function render() {
+    renderHeader();
+    renderTopNote();
+    renderCards();
+    renderCharts();
+    renderDiagnostics();
+    renderRulebook();
+    renderFoot();
+  }
+
+  document.querySelectorAll('#accountBar [data-account]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.account = btn.getAttribute('data-account');
+      document.querySelectorAll('#accountBar [data-account]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderCharts();
     });
   });
-  let rz;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawSparks(); drawCurvesAndBars(); }, 150); });
-});
+  $('refresh').addEventListener('click', () => refreshPublished());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshPublished();
+  });
+
+  render();
+  load();
+  setInterval(refreshPublished, 60000);
+})();
 </script>
 </body>
 </html>

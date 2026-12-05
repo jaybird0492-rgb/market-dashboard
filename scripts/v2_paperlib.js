@@ -120,6 +120,11 @@ function buildPayload(res, {
     side: t.dir === 1 ? 'LONG' : 'SHORT',
     entry: r2(t.entryFill),
     exit: r2(t.exitFill),
+    // The engine records the stop on every trade. Legacy payloads that predate
+    // this field keep null; nothing is inferred from the exit fill.
+    stop: Number.isFinite(t.stop) ? r2(t.stop) : null,
+    stopDist: Number.isFinite(t.stop) ? r2(Math.abs(t.entryFill - t.stop)) : null,
+    strategy: t.strategy || null,
     openedAt: new Date(t.entryT).toISOString(),
     closedAt: new Date(t.exitT).toISOString(),
     holdHours: r2(t.holdHours),
@@ -147,6 +152,7 @@ function buildPayload(res, {
       stop: r2(p.stop),
       mark: r2(p.mark),
       markAt: new Date(p.markT).toISOString(),
+      strategy: p.strategy || null,
       qty: +p.qty.toFixed(8),
       notionalUsd: r2(p.notionalUsd),
       riskUsd: r2(p.riskUsd),
@@ -166,6 +172,7 @@ function buildPayload(res, {
   const pending = (res.pending || []).map((p) => ({
     sym: p.sym,
     side: p.dir === 1 ? 'LONG' : 'SHORT',
+    strategy: p.strategy || null,
     signalAt: new Date(p.signalT).toISOString(),
     fillsAt: new Date(p.nextOpenT).toISOString(),
   }));

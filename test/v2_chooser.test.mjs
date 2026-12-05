@@ -374,11 +374,14 @@ test('a stale run publishes STALE_DATA without discarding the last good state', 
 test('the verifier rejects duplicate keys and a NO_TRADE that carries an entry', () => {
   const base = {
     status: 'OK',
+    dataCurrent: true,
     chooserVersion: CHOOSER_VERSION,
     updatedAt: '2026-01-01T04:00:00.000Z',
     paperStart: '2026-01-01T00:00:00.000Z',
     equity: 10000,
     stats: {},
+    processedCloses: { BTC: '2026-01-01T04:00:00.000Z', ETH: '2026-01-01T04:00:00.000Z' },
+    observationProgress: { BTC: { observations: 1 }, ETH: { observations: 1 } },
     symbols: { BTC: {}, ETH: {} },
     decisions: [
       { key: 'BTC@2026-01-01T04:00:00Z', sym: 'BTC', at: '2026-01-01T04:00:00Z', strategy: 'NO_TRADE', entryResult: 'NO_SIGNAL', signalState: 'WAIT' },
@@ -477,7 +480,7 @@ test('runner exports a verified dashboard view with per-symbol snapshots', () =>
     assert.ok(s2.context);
     assert.ok(s2.decision);
     assert.ok(Array.isArray(s2.recent));
-    assert.ok(['WAIT', 'NO_SIGNAL', 'PENDING', 'FILLED', 'BLOCKED'].includes(s2.status));
+    assert.ok(['WAIT', 'NO_SIGNAL', 'PENDING', 'FILLED', 'BLOCKED', 'HELD', 'NO_DATA'].includes(s2.status));
   }
   assert.ok(Array.isArray(out.payload.decisions));
   assert.ok(out.payload.recentDecisions.length > 0);

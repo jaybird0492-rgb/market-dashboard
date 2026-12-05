@@ -61,10 +61,12 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
       riskUsd: pos.riskUsd, riskNominalUsd: nominalRisk,
       rMultiple, rMultipleActual,
       mfeR: pos.mfeR, maeR: pos.maeR,
+      strategy: pos.strategy || null,
       reason,
     });
     delete positions[sym];
     state[sym].pendingExit = false;
+    state[sym].pendingExitReason = null;
   }
 
   // Track best/worst excursion in R while the position is open. Uses the
@@ -91,7 +93,7 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
       lastClose[sym] = b.close;
       const pos = positions[sym];
 
-      if (pos && S.pendingExit) closePos(sym, t, b.open, 'SIGNAL');
+      if (pos && S.pendingExit) closePos(sym, t, b.open, S.pendingExitReason || 'SIGNAL');
       if (!positions[sym] && S.pendingEntry !== 0 && t >= startMs && S.ind.atr[S.i - 1]) {
         const dir = S.pendingEntry;
         const openCount = Object.keys(positions).length;
@@ -107,6 +109,9 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
               stop: dir === 1 ? entryFill - stopDist : entryFill + stopDist,
               stopDist, riskUsd: qty * stopDist,
               entryBar: S.i, entryT: t, mfeR: 0, maeR: 0,
+              // Which chooser strategy opened this position. Fixed bots leave
+              // this null; the account-level strategy name still applies.
+              strategy: typeof S.strat.lastEntryStrategy === 'function' ? S.strat.lastEntryStrategy() : null,
             };
           }
         }
@@ -119,8 +124,20 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
         closePos(sym, t, cur.dir === 1 ? Math.min(b.open, cur.stop) : Math.max(b.open, cur.stop), 'STOP');
       }
       if (positions[sym]) {
-        if (S.strat.exitHit(S.i, positions[sym]) || S.i - positions[sym].entryBar >= maxHoldBars) S.pendingExit = true;
+        const stratExit = S.strat.exitHit(S.i, positions[sym]);
+        const maxHold = S.i - positions[sym].entryBar >= maxHoldBars;
+        if (stratExit || maxHold) {
+          S.pendingExit = true;
+          // New records distinguish the strategy exit from a max-hold exit.
+          S.pendingExitReason = stratExit ? 'SIGNAL' : 'MAXHOLD';
+        }
+        // Market observation continues while the trade is open. No entry
+        // detector runs and no fill is queued from this observation.
+        if (typeof S.strat.observe === 'function') S.strat.observe(S.i, { hasPosition: true, pendingEntry: false });
       } else if (t >= startMs) {
+        // Observation first, then the entry check only when flat. The two are
+        // separate: observe() can never create a fill.
+        if (typeof S.strat.observe === 'function') S.strat.observe(S.i, { hasPosition: false, pendingEntry: false });
         const dir = S.strat.entryDir(S.i);
         if (dir !== 0 && (dir === 1 || allowShort) && S.ind.atr[S.i]) S.pendingEntry = dir;
       }
@@ -141,6 +158,7 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
     return {
       sym, dir: p.dir, entryFill: p.entryFill, entryT: p.entryT,
       stop: p.stop, qty: p.qty, mark: last.close, markT: last.t,
+      strategy: p.strategy || null,
       unrealPnl, stopDist, riskUsd,
       riskFrac: p.equityBefore > 0 ? riskUsd / p.equityBefore : 0,
       notionalUsd: p.qty * p.entryFill,
@@ -158,7 +176,13 @@ function runPortfolio(barsBySym, { allowShort = true, startMs = -Infinity, makeS
     .map(([sym, S]) => {
       const span = S.bars.length > 1 ? S.bars[S.bars.length - 1].t - S.bars[S.bars.length - 2].t : 0;
       const lastT = S.bars[S.i].t;
-      return { sym, dir: S.pendingEntry, signalT: lastT, nextOpenT: lastT + span };
+      return {
+        sym,
+        dir: S.pendingEntry,
+        signalT: lastT,
+        nextOpenT: lastT + span,
+        strategy: typeof S.strat.lastEntryStrategy === 'function' ? S.strat.lastEntryStrategy() : null,
+      };
     });
   return { trades, curve, openPositions, pending, finalEquity: equity, mtmEquity: curve.length ? curve[curve.length - 1].eq : equity };
 }

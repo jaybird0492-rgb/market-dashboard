@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts &amp; history — paper dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <span class="badge paper">Paper only · read-only</span>
+      <h1>Accounts &amp; full history</h1>
+      <div class="sub" id="built">Loading published views…</div>
+    </div>
+    <div style="text-align:right">
+      <span class="badge" id="dataBadge">LOADING</span>
+      <div class="sub" id="refreshed"></div>
+      <div style="margin-top:7px"><a class="btn" href="index.html">← Chart-first dashboard</a></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="note warn" id="topNote">
+    <b>Secondary view.</b> The accounts below are replay-derived paper accounts: every run rebuilds them from
+    the closed-bar history. They are <b>historical simulations, not live broker records</b>. Market observations
+    are shown separately from fills.
+  </div>
+
+  <div class="grid2" id="accounts"></div>
+
+  <section class="chartblock">
+    <div class="charthead">
+      <h2>Open paper positions</h2>
+      <div class="meta">Stop is shown only when the published record carries it.</div>
+    </div>
+    <div id="openPositions"></div>
+  </section>
+
+  <section class="chartblock">
+    <div class="charthead">
+      <h2>Closed paper trades</h2>
+      <div class="meta">Exit reason is the engine’s actual rule: SIGNAL, STOP or MAXHOLD. There is no fixed take-profit.</div>
+    </div>
+    <div id="closedTrades"></div>
+  </section>
+
+  <section class="chartblock">
+    <div class="charthead">
+      <h2>Chooser observations &amp; entries</h2>
+      <div class="meta" id="obsMeta"></div>
+    </div>
+    <div class="note" style="margin-bottom:10px">
+      One observation per symbol per completed 4H close. <b>Market choice is not an entry signal.</b>
+      HELD means the choice was recorded while a position was open; no entry detector ran and no fill was queued.
+      NO_DATA/STALE is a feed problem, not a market NO_TRADE.
+    </div>
+    <div id="observations"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const URLS = {
+    chooser: 'data/chooser.json',
+    daily: 'data/v2.json',
+    h4: 'data/v2_4h.json',
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
+  const money = (v) => (Number.isFinite(v) ? '$' + fmt(v, 2) : '—');
+  const signed = (v, d = 2) => (Number.isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(d) : '—');
+  const shortTime = (t) => (t && Number.isFinite(Date.parse(t)) ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '—');
+  const state = { data: {}, errors: [] };
+
+  async function fetchJson(url) {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(url + ' -> HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function load() {
+    const entries = Object.entries(URLS);
+    const results = await Promise.allSettled(entries.map(([, url]) => fetchJson(url)));
+    const errors = [];
+    results.forEach((r, i) => {
+      const key = entries[i][0];
+      if (r.status === 'fulfilled') state.data[key] = r.value;
+      else errors.push(key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable'));
+    });
+    state.errors = errors;
+    render();
+  }
+
+  const ACC = {
+    chooser: { key: 'chooser', name: 'Chooser', note: 'Market-choice paper account. Chooser trades come from this payload only.' },
+    h4: { key: 'h4', name: 'Fixed 4H', note: 'Fixed Donchian 20/10 4H bot. Separate account and state from the chooser.' },
+    daily: { key: 'daily', name: 'Daily Core', note: 'Daily-core paper account. Historical simulation.' },
+  };
+
+  function accountPayload(key) {
+    const d = state.data[key];
+    if (!d) return null;
+    if (key === 'chooser') {
+      return { ...d, closed: d.closed || [], open: d.open || [], pending: d.pending || [], stats: d.stats || {}, equity: d.equity };
+    }
+    return d;
+  }
+
+  function renderAccounts() {
+    $('accounts').innerHTML = Object.values(ACC).map((a) => {
+      const d = accountPayload(a.key);
+      if (!d) return '<div class="card stale"><h2>' + esc(a.name) + '</h2><div class="empty">Payload unavailable.</div></div>';
+      const s = d.stats || {};
+      const ageMin = a.key === 'chooser' && d.updatedAt ? (Date.now() - Date.parse(d.updatedAt)) / 60000 : 0;
+      const stale = a.key === 'chooser' && (d.dataCurrent === false || d.status !== 'OK' || ageMin > 20);
+      return '<div class="card' + (stale ? ' stale' : '') + '"><div class="top"><div><h2 style="margin:0">' + esc(a.name) +
+        '</h2><div class="fine">' + esc(a.note) + '</div></div><span class="badge ' + (stale ? 'stale' : 'ok') + '">' +
+        esc(stale ? 'LAST GOOD' : (a.key === 'chooser' && d.status ? d.status : 'REPLAY')) + '</span></div>' +
+        '<div class="strip" style="margin-top:10px">' +
+        '<div><div class="k">Equity</div><div class="v">' + money(d.equity) + '</div><div class="s">net ' + money(s.netPnlUsd) + '</div></div>' +
+        '<div><div class="k">Closed / open</div><div class="v">' + (s.closed ?? (d.closed || []).length) + ' / ' + (s.open ?? (d.open || []).length) + '</div><div class="s">sample ' + esc(s.sampleStatus || '—') + '</div></div>' +
+        '<div><div class="k">Total R</div><div class="v">' + signed(s.totalR) + '</div><div class="s">expectancy ' + signed(s.expectancyR) + 'R</div></div>' +
+        '<div><div class="k">Max DD</div><div class="v">' + fmt(s.maxDDPct, 2) + '%</div><div class="s">open risk ' + money(s.openRiskUsd) + '</div></div>' +
+        '</div>' +
+        '<div class="fine">Updated ' + esc(shortTime(d.updatedAt || d.lastGoodAt)) + ' · replay-derived, not a broker statement.</div></div>';
+    }).join('');
+  }
+
+  function positionTable(rows) {
+    if (!rows.length) return '<div class="empty">No open positions.</div>';
+    return '<div class="scroll"><table><thead><tr><th>Account</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Stop</th><th>Mark</th><th>Qty</th><th>Risk</th><th>Unreal</th><th>Opened</th><th>Managed by</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td>' + esc(r.account) + '</td><td>' + esc(r.p.sym) + '</td><td>' + esc(r.p.side) + '</td><td class="n">' + fmt(r.p.entry) +
+        '</td><td class="n">' + (Number.isFinite(r.p.stop) ? fmt(r.p.stop) : '<span class="muted">not published</span>') +
+        '</td><td class="n">' + fmt(r.p.mark) + '</td><td class="n">' + fmt(r.p.qty, 6) + '</td><td class="n">' + money(r.p.riskUsd) +
+        '</td><td class="n">' + money(r.p.unrealUsd) + ' (' + signed(r.p.unrealR) + 'R)</td><td class="n">' + esc(shortTime(r.p.openedAt)) +
+        '</td><td>' + esc(r.p.strategy || (r.account === 'Chooser' ? 'account strategy' : 'fixed bot')) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function renderOpen() {
+    const rows = [];
+    for (const a of Object.values(ACC)) {
+      const d = accountPayload(a.key);
+      if (!d) continue;
+      for (const p of d.open || []) rows.push({ account: a.name, p });
+    }
+    $('openPositions').innerHTML = positionTable(rows) +
+      '<div class="fine" style="margin-top:8px">The same audited ETH short can exist in both the Chooser and Fixed 4H accounts with different size and risk. They are separate accounts; the chart-first page draws only the selected one, so the trade is not double-counted.</div>';
+  }
+
+  function renderClosed() {
+    const rows = [];
+    for (const a of Object.values(ACC)) {
+      const d = accountPayload(a.key);
+      if (!d) continue;
+      for (const t of d.closed || []) rows.push({ account: a.name, t });
+    }
+    rows.sort((x, y) => Date.parse(y.t.closedAt) - Date.parse(x.t.closedAt));
+    if (!rows.length) { $('closedTrades').innerHTML = '<div class="empty">No closed paper trades published.</div>'; return; }
+    $('closedTrades').innerHTML = '<div class="scroll"><table><thead><tr><th>Account</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Exit rule</th><th>R</th><th>P&amp;L</th><th>Opened</th><th>Closed</th><th>Managed by</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td>' + esc(r.account) + '</td><td>' + esc(r.t.sym) + '</td><td>' + esc(r.t.side) + '</td><td class="n">' + fmt(r.t.entry) +
+        '</td><td class="n">' + (Number.isFinite(r.t.stop) ? fmt(r.t.stop) : '<span class="muted">not published</span>') +
+        '</td><td class="n">' + fmt(r.t.exit) + '</td><td>' + esc(r.t.reason) + '</td><td class="n">' + signed(r.t.r) + '</td><td class="n">' + money(r.t.pnlUsd) +
+        '</td><td class="n">' + esc(shortTime(r.t.openedAt)) + '</td><td class="n">' + esc(shortTime(r.t.closedAt)) +
+        '</td><td>' + esc(r.t.strategy || (r.account === 'Chooser' ? 'account strategy' : 'fixed bot')) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="fine" style="margin-top:8px">A legacy closed record without a published stop keeps “not published”. No stop is inferred from the exit fill, and old SIGNAL records are not relabelled as MAXHOLD.</div>';
+  }
+
+  function renderObservations() {
+    const ch = state.data.chooser;
+    const decisions = ch && Array.isArray(ch.decisions) ? ch.decisions.slice().reverse() : [];
+    $('obsMeta').textContent = ch
+      ? (decisions.length + ' observations · ' + (ch.observationProgress ? Object.values(ch.observationProgress).reduce((a, p) => a + p.observations, 0) : 0) + ' in progress counter · updated ' + shortTime(ch.updatedAt))
+      : 'chooser.json unavailable';
+    if (!decisions.length) { $('observations').innerHTML = '<div class="empty">No observations published.</div>'; return; }
+    $('observations').innerHTML = '<div class="scroll"><table><thead><tr><th>Close</th><th>Symbol</th><th>Market choice</th><th>Reason</th><th>Data</th><th>Entry check</th><th>Entry result</th><th>Blocked by</th><th>State</th><th>Catch-up</th></tr></thead><tbody>' +
+      decisions.map((d) => '<tr><td class="n">' + esc(shortTime(d.at)) + '</td><td>' + esc(d.sym) + '</td><td>' + esc(d.strategy || '—') +
+        '</td><td>' + esc(d.reason_code || '—') + '</td><td>' + esc(d.dataStatus || '—') + '</td><td>' + esc(d.entryCheckStatus || '—') +
+        '</td><td>' + esc(d.entryResult || '—') + '</td><td>' + esc(d.blockedBy || '—') + '</td><td>' + esc(d.signalState || '—') +
+        '</td><td>' + (d.catchUp ? '<span class="badge replay">historical</span>' : '—') + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function renderFoot() {
+    const ch = state.data.chooser;
+    const ageMin = ch && ch.updatedAt ? (Date.now() - Date.parse(ch.updatedAt)) / 60000 : Infinity;
+    const tooOld = !(ageMin <= 20);
+    $('built').textContent = 'Chooser ' + shortTime(ch && ch.updatedAt) + (tooOld ? ' (stale)' : '') + ' · Fixed 4H ' + shortTime(state.data.h4 && state.data.h4.updatedAt) +
+      ' · Daily ' + shortTime(state.data.daily && state.data.daily.updatedAt) + (state.errors.length ? ' · refresh errors: ' + state.errors.join('; ') : '');
+    const bad = state.errors.length > 0 || !ch || ch.status !== 'OK' || ch.dataCurrent === false || tooOld;
+    $('dataBadge').className = 'badge ' + (bad ? 'stale' : 'ok');
+    $('dataBadge').textContent = bad ? 'STALE / PARTIAL' : 'CURRENT SNAPSHOT';
+    $('foot').textContent = 'Paper only · read-only. All accounts are replay-derived historical simulations. No live orders, no model calls.';
+  }
+
+  function render() {
+    renderAccounts();
+    renderOpen();
+    renderClosed();
+    renderObservations();
+    renderFoot();
+  }
+
+  render();
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

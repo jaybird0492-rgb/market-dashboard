@@ -110,12 +110,18 @@ function mergeDecisions(prior = [], incoming = [], now = Date.now()) {
       const conflict = existing.entryResult !== d.entryResult
         || existing.strategy !== d.strategy
         || existing.reason_code !== d.reason_code;
-      map.set(key, {
+      const merged = {
         ...existing,
         processedInRun: false,
         conflict: conflict || existing.conflict === true,
         lastSeenAt: iso(now),
-      });
+      };
+      // Add fields that older records did not carry (observation/entry-check
+      // metadata). Never overwrite the first-seen choice.
+      for (const k of ['dataStatus', 'entryEvaluated', 'entryCheckStatus', 'blockedBy', 'fillsAt', 'entryDirection']) {
+        if (merged[k] === undefined && d[k] !== undefined) merged[k] = d[k];
+      }
+      map.set(key, merged);
     }
   }
   const decisions = [...map.values()].sort((a, b) => {
@@ -133,11 +139,17 @@ function maxCloseBySym(decisions) {
   return out;
 }
 
-// PENDING / FILLED / BLOCKED / NO_SIGNAL / WAIT for one decision.
-// nextOpen == decision.at: a decision at a bar's close fills at the next open,
-// which is the same instant. The paper engine processes that open when the
-// next bar is present in the closed-bar replay.
+// HELD / PENDING / FILLED / BLOCKED / NO_SIGNAL / WAIT / NO_DATA for one
+// observation. A market observation is not an entry signal. nextOpen ==
+// decision.at: a decision at a bar's close fills at the next open, which is the
+// same instant. The paper engine processes that open when the next bar is
+// present in the closed-bar replay.
 function inferSignalState(decision, { pending = [], open = [], closed = [], hasNextBar = false }) {
+  // Data problem is surfaced separately; it is not a market NO_TRADE.
+  if (decision.outcome === 'NO_DATA' || (decision.dataStatus && decision.dataStatus !== 'OK')) return 'NO_DATA';
+  // A held observation records the market choice but no entry evaluation.
+  if (decision.blockedBy === 'POSITION' || decision.entryCheckStatus === 'HELD_POSITION') return 'HELD';
+  if (decision.blockedBy === 'PENDING_ENTRY' || decision.entryCheckStatus === 'HELD_PENDING') return 'PENDING';
   if (decision.strategy === 'NO_TRADE') return 'WAIT';
   if (decision.entryResult === 'NO_SIGNAL' || decision.entryResult === null) return 'NO_SIGNAL';
   const fillAt = decision.at;
@@ -158,13 +170,39 @@ function decorateDecisions(decisions, { payload, barsBySym, now }) {
     const bars = barsBySym[d.sym] || [];
     const nextOpenMs = Date.parse(d.at);
     const hasNextBar = bars.some((b) => b.t === nextOpenMs);
-    const signalState = inferSignalState(d, { pending, open, closed, hasNextBar });
-    return {
+
+    // Normalise legacy records written before the observation split. A record
+    // with an entryResult was an entry check; a NO_TRADE had no detector.
+    const dataStatus = d.dataStatus || (d.outcome === 'NO_DATA' ? 'INSUFFICIENT' : 'OK');
+    const entryEvaluated = d.entryEvaluated !== undefined
+      ? d.entryEvaluated
+      : (d.strategy && d.strategy !== 'NO_TRADE' && d.entryResult !== null);
+    const blockedBy = d.blockedBy || null;
+    const entryCheckStatus = d.entryCheckStatus || (
+      dataStatus !== 'OK' ? 'NO_DATA'
+        : blockedBy === 'POSITION' ? 'HELD_POSITION'
+          : blockedBy === 'PENDING_ENTRY' ? 'HELD_PENDING'
+            : d.strategy === 'NO_TRADE' ? 'NO_TRADE'
+              : entryEvaluated ? 'EVALUATED' : 'PENDING_EVALUATION'
+    );
+    const normalised = {
       ...d,
+      dataStatus,
+      entryEvaluated,
+      entryCheckStatus,
+      blockedBy,
+    };
+    const signalState = inferSignalState(normalised, { pending, open, closed, hasNextBar });
+    return {
+      ...normalised,
       chooserVersion: d.chooserVersion || CHOOSER_VERSION,
       signalState,
       catchUp: Date.parse(d.at) < now - H4,
       side: d.entryResult === 'LONG' ? 'LONG' : d.entryResult === 'SHORT' ? 'SHORT' : null,
+      // The market choice is kept separate from the entry result in the view.
+      marketChoice: d.strategy === null || d.strategy === undefined
+        ? null
+        : { strategy: d.strategy, outcome: d.outcome || null, reason_code: d.reason_code || null },
     };
   });
 }
@@ -186,6 +224,32 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
     : latest
       ? latest.signalState
       : 'WAIT';
+  const entryCheck = latest ? {
+    status: latest.entryCheckStatus,
+    evaluated: latest.entryEvaluated === true,
+    result: latest.entryResult,
+    blockedBy: latest.blockedBy || null,
+    note: latest.blockedBy === 'POSITION'
+      ? 'No new entry evaluated: a position is already open.'
+      : latest.blockedBy === 'PENDING_ENTRY'
+        ? 'No new entry evaluated: an entry is pending.'
+        : latest.dataStatus !== 'OK'
+          ? 'No entry evaluated: stale or insufficient closed-candle data.'
+          : latest.strategy === 'NO_TRADE'
+            ? 'Market choice is NO_TRADE; no entry detector ran.'
+            : latest.entryEvaluated
+              ? 'Chosen strategy was checked against its own entry rules.'
+              : 'Entry check has not run yet.',
+  } : null;
+  const marketChoiceNow = latest ? {
+    at: latest.at,
+    strategy: latest.strategy,
+    outcome: latest.outcome,
+    reason_code: latest.reason_code,
+    reason: latest.reason,
+    dataStatus: latest.dataStatus,
+    catchUp: latest.catchUp,
+  } : null;
   return {
     sym,
     status,
@@ -203,6 +267,7 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
       dailyStale: context.freshness.dailyStale,
     } : null,
     context: chooserContextSummary(context),
+    // Latest market observation (kept under `decision` for older clients).
     decision: latest ? {
       key: latest.key,
       at: latest.at,
@@ -211,24 +276,63 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
       reason_code: latest.reason_code,
       reason: latest.reason,
       entryResult: latest.entryResult,
+      entryEvaluated: latest.entryEvaluated,
+      entryCheckStatus: latest.entryCheckStatus,
+      blockedBy: latest.blockedBy || null,
+      dataStatus: latest.dataStatus,
       side: latest.side,
       signalState: latest.signalState,
       catchUp: latest.catchUp,
       chooserVersion: latest.chooserVersion,
     } : null,
+    latestObservation: marketChoiceNow,
+    marketChoiceNow,
+    entryCheck,
     position,
+    openTradeManagedBy: position ? (position.strategy || null) : null,
     pending,
     recent: symDecisions.slice(-PER_SYMBOL_LIMIT).map((d) => ({
       key: d.key,
       at: d.at,
       strategy: d.strategy,
+      outcome: d.outcome,
       reason_code: d.reason_code,
       entryResult: d.entryResult,
+      entryEvaluated: d.entryEvaluated,
+      entryCheckStatus: d.entryCheckStatus,
+      blockedBy: d.blockedBy || null,
+      dataStatus: d.dataStatus,
       side: d.side,
       signalState: d.signalState,
       catchUp: d.catchUp,
     })),
   };
+}
+
+function observationProgressBySym(decisions) {
+  const out = {};
+  for (const d of decisions) {
+    const p = out[d.sym] || (out[d.sym] = {
+      sym: d.sym,
+      observations: 0,
+      entryEvaluated: 0,
+      held: 0,
+      noData: 0,
+      latestAt: null,
+      latestStrategy: null,
+      latestSignalState: null,
+    });
+    p.observations++;
+    if (d.entryEvaluated) p.entryEvaluated++;
+    if (d.blockedBy === 'POSITION' || d.entryCheckStatus === 'HELD_POSITION') p.held++;
+    if (d.dataStatus && d.dataStatus !== 'OK') p.noData++;
+    if (!p.latestAt || Date.parse(d.at) >= Date.parse(p.latestAt)) {
+      p.latestAt = d.at;
+      p.latestStrategy = d.strategy;
+      p.latestSignalState = d.signalState;
+    }
+  }
+  return out;
 }
 
 function buildChooserPayload({
@@ -267,12 +371,31 @@ function buildChooserPayload({
       freshness,
       processedCloses,
       decisionsAddedThisRun: added,
+      observationsAddedThisRun: added,
+      observationStart: new Date(startMs).toISOString(),
+      executionStart: new Date(startMs).toISOString(),
+      observationPolicy: {
+        cadence: 'one observation per symbol per completed 4H bar',
+        runsWhileOpen: true,
+        entryDetectorWhileOpen: false,
+        note: 'A market observation is not an entry signal. When a position is open or an entry is pending, the choice is recorded but the entry check is not evaluated and no fill is queued. Observation progress is derived from this log; execution still replays every closed bar in order.',
+      },
+      observationProgress: observationProgressBySym(decisions),
+      execution: {
+        openPositions: (res.openPositions || []).length,
+        closedTrades: (res.trades || []).length,
+        pendingEntries: (res.pending || []).length,
+        finalEquity: r2(res.finalEquity),
+        mtmEquity: r2(res.mtmEquity),
+        note: 'Execution checkpoint is separate from observation progress.',
+      },
       decisions,
       recentDecisions: decisions.slice(-RECENT_LIMIT),
       catchUp: {
+        observations: (decisions || []).filter((d) => Date.parse(d.at) < now - H4).length,
         count: (res.trades || []).filter((t) => t.entryT < now - H4).length
           + (res.openPositions || []).filter((p) => p.entryT < now - H4).length,
-        note: 'A fill whose entry is older than the latest completed 4H close was reconstructed by the closed-bar replay after its close. It is a catch-up simulation, not a live fill.',
+        note: 'An observation or fill whose timestamp is older than the latest completed 4H close was reconstructed by the closed-bar replay after its close. Reconstructed fills are catch-up simulations, not live fills.',
       },
       runMeta,
     },
@@ -288,10 +411,14 @@ function buildChooserPayload({
     catchUpSimulation: Date.parse(t.openedAt) < now - H4,
   }));
 
+  payload.dataCurrent = true;
   payload.symbols = {};
   for (const sym of ['BTC', 'ETH']) {
     payload.symbols[sym] = symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload });
   }
+  payload.lastObservations = Object.fromEntries(
+    Object.entries(payload.symbols).map(([sym, s]) => [sym, s.marketChoiceNow]),
+  );
   return payload;
 }
 
@@ -304,11 +431,14 @@ function buildStaleView({ freshness, now, previousState }) {
       ...(s || { sym, lastCandle: null, context: null, decision: null, position: null, pending: null, recent: [] }),
       stale: true,
       status: 'STALE',
+      marketChoiceNow: s && s.marketChoiceNow ? { ...s.marketChoiceNow, current: false } : null,
+      entryCheck: s && s.entryCheck ? { ...s.entryCheck, current: false } : null,
     };
   }
   return {
     schema: 1,
     status: 'STALE_DATA',
+    dataCurrent: false,
     experimental: true,
     paperOnly: true,
     unvalidated: true,
@@ -362,12 +492,17 @@ function runChooser({
 
   const incoming = [];
   for (const sym of Object.keys(strategies)) {
-    for (const d of strategies[sym].decisions || []) {
+    // observations is the canonical log; decisions is kept for compatibility
+    // with strategy factories that predate the observation split.
+    for (const d of strategies[sym].observations || strategies[sym].decisions || []) {
       incoming.push({ ...d, key: decisionKey(sym, d.at), chooserVersion: CHOOSER_VERSION });
     }
   }
   const merged = mergeDecisions(previousState && previousState.decisions ? previousState.decisions : [], incoming, now);
-  const processedCloses = maxCloseBySym(merged.decisions);
+  // The latest processed candle is what this replay actually saw, not a union
+  // with older stored observations. Observation progress still uses the merged
+  // log, so a gap can be caught up without losing history.
+  const processedCloses = maxCloseBySym(incoming);
 
   // Build once to know the fills, then decorate the decisions with the states.
   const draft = buildChooserPayload({
@@ -406,13 +541,16 @@ function summarize(payload) {
     maxDDPct: s.maxDDPct,
     halted: payload.halted,
     decisions: (payload.decisions || []).length,
+    observations: (payload.decisions || []).length,
     symbols: Object.fromEntries(Object.entries(payload.symbols || {}).map(([k, v]) => [k, {
       status: v.status,
       strategy: v.decision ? v.decision.strategy : null,
       reason_code: v.decision ? v.decision.reason_code : null,
       entryResult: v.decision ? v.decision.entryResult : null,
+      entryCheckStatus: v.entryCheck ? v.entryCheck.status : null,
       signalState: v.decision ? v.decision.signalState : null,
       closeT: v.lastCandle ? v.lastCandle.closeT : null,
+      openTradeManagedBy: v.openTradeManagedBy || null,
     }])),
   };
 }
@@ -427,6 +565,8 @@ function writeOutputs({ payload, decisions, processedCloses, now, statePath = ST
     lastStatus: 'OK',
     lastGoodAt: iso(now),
     processedCloses,
+    observationProgress: payload.observationProgress || null,
+    execution: payload.execution || null,
     decisions,
     payload,
   };
@@ -465,20 +605,36 @@ function verifyPayload(payload) {
   if (!payload.symbols || !payload.symbols.BTC || !payload.symbols.ETH) fail('symbols must contain BTC and ETH');
   const decisions = payload.decisions || [];
   const keys = new Set();
+  const allowedStrategies = [...CHOOSER_STRATEGIES, null];
+  const allowedEntryResults = ['LONG', 'SHORT', 'NO_SIGNAL', null];
+  const allowedSignalStates = ['WAIT', 'NO_SIGNAL', 'PENDING', 'FILLED', 'BLOCKED', 'HELD', 'NO_DATA'];
+  const allowedEntryCheck = ['EVALUATED', 'NO_TRADE', 'HELD_POSITION', 'HELD_PENDING', 'NO_DATA', 'PENDING_EVALUATION'];
   for (const d of decisions) {
     if (!d.key) fail(`decision missing key: ${d.sym} ${d.at}`);
+    if (!d.sym || !d.at) fail(`decision missing sym/at: ${d.key}`);
     if (keys.has(d.key)) fail(`duplicate decision key ${d.key}`);
     keys.add(d.key);
-    if (!CHOOSER_STRATEGIES.includes(d.strategy)) fail(`bad strategy ${d.strategy} at ${d.key}`);
-    if (!['LONG', 'SHORT', 'NO_SIGNAL', null].includes(d.entryResult)) fail(`bad entryResult ${d.entryResult} at ${d.key}`);
-    if (!['WAIT', 'NO_SIGNAL', 'PENDING', 'FILLED', 'BLOCKED'].includes(d.signalState)) fail(`bad signalState ${d.signalState} at ${d.key}`);
-    if (d.strategy === 'NO_TRADE' && d.entryResult !== 'NO_SIGNAL') fail(`NO_TRADE must not carry an entry at ${d.key}`);
-    if (d.strategy !== 'NO_TRADE' && d.entryResult !== null && !['LONG', 'SHORT', 'NO_SIGNAL'].includes(d.entryResult)) fail(`bad selected entryResult at ${d.key}`);
+    if (!allowedStrategies.includes(d.strategy)) fail(`bad strategy ${d.strategy} at ${d.key}`);
+    if (!allowedEntryResults.includes(d.entryResult)) fail(`bad entryResult ${d.entryResult} at ${d.key}`);
+    if (!allowedSignalStates.includes(d.signalState)) fail(`bad signalState ${d.signalState} at ${d.key}`);
+    if (d.entryCheckStatus && !allowedEntryCheck.includes(d.entryCheckStatus)) fail(`bad entryCheckStatus ${d.entryCheckStatus} at ${d.key}`);
+    if (d.dataStatus && !['OK', 'STALE', 'INSUFFICIENT'].includes(d.dataStatus)) fail(`bad dataStatus ${d.dataStatus} at ${d.key}`);
+    if (d.strategy === 'NO_TRADE' && !['NO_SIGNAL', null].includes(d.entryResult)) fail(`NO_TRADE must not carry an entry at ${d.key}`);
+    if (d.strategy === null && d.outcome !== 'NO_DATA') fail(`null strategy must be NO_DATA at ${d.key}`);
+    if (d.strategy === null && d.entryResult !== null) fail(`NO_DATA observation must not carry an entry at ${d.key}`);
+    if (d.strategy !== null && d.strategy !== 'NO_TRADE' && d.entryResult !== null && !['LONG', 'SHORT', 'NO_SIGNAL'].includes(d.entryResult)) fail(`bad selected entryResult at ${d.key}`);
+    if (d.entryEvaluated === true && d.entryResult === null) fail(`evaluated observation missing entryResult at ${d.key}`);
+    if ((d.blockedBy === 'POSITION' || d.blockedBy === 'PENDING_ENTRY' || String(d.entryCheckStatus || '').startsWith('HELD')) && d.entryEvaluated === true) {
+      fail(`held observation must not mark entry evaluated at ${d.key}`);
+    }
   }
   if (payload.status === 'OK') {
     if (!payload.stats) fail('OK payload missing stats');
     if (!Number.isFinite(payload.equity)) fail('OK payload missing finite equity');
     if (!payload.updatedAt || !payload.paperStart) fail('OK payload missing timestamps');
+    if (payload.dataCurrent !== true) fail('OK payload must set dataCurrent=true');
+    if (!payload.processedCloses || !payload.processedCloses.BTC || !payload.processedCloses.ETH) fail('OK payload missing processedCloses for BTC/ETH');
+    if (!payload.observationProgress || !payload.observationProgress.BTC || !payload.observationProgress.ETH) fail('OK payload missing observationProgress for BTC/ETH');
   }
   if (payload.status === 'STALE_DATA') {
     if (!payload.freshness || !Array.isArray(payload.reasons)) fail('STALE_DATA payload must carry freshness + reasons');

@@ -19,6 +19,15 @@
 //   5. exitHit keeps the exit rules of the strategy that actually opened the
 //      current position.
 //
+// Observation vs execution (2026-12-04 release):
+//   - `observe(i, meta)` records the market choice for every completed bar,
+//     including bars where a trade is open or an entry is pending. It never
+//     runs an entry detector and never queues a fill.
+//   - `entryDir(i)` runs only when the account is eligible to enter. It reuses
+//     the observation already made for that bar and appends the entry check.
+//   - `runPortfolio` calls observe() on every bar and entryDir() only when
+//     flat, so advancing the observation log cannot skip a fill or exit.
+//
 // FROZEN RULES: scripts/v2_market_context.js, written 2026-11-27 before the
 // A/S/M comparison was run. Do not retune after seeing the comparison.
 
@@ -41,58 +50,115 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
   const stratDonchian = makeDonchian(bars, ind);
   const stratRev = makeReversal(bars, ind);
 
-  const decisions = [];
-  let winner = null; // strategy that opened the current/last position
+  const observations = [];
+  const byIndex = new Map();
+  let winner = null; // strategy object that opened the current/last position
+  let winnerName = null; // its chooser label, for the published position row
   let lastDecision = null;
+
+  function dataStatusOf(ctx) {
+    if (!ctx) return 'INSUFFICIENT';
+    if (ctx.sufficient !== false) return 'OK';
+    const f = ctx.freshness || {};
+    return f.h4Stale || f.dailyStale ? 'STALE' : 'INSUFFICIENT';
+  }
+
+  // Record the market observation for completed bar i. This is deliberately
+  // separate from the entry detector: it is safe to call for every bar.
+  function observe(i, meta = {}) {
+    if (byIndex.has(i)) return byIndex.get(i);
+
+    const utcMs = bars[i].t + H4;
+    // The context builder cannot see either strategy's setup. It is imported
+    // from v2_market_context.js, which does not import an entry detector.
+    const ctx = buildContext({ sym, bars4h: bars, bars1d: dailyBars, utcMs });
+    const dataStatus = dataStatusOf(ctx);
+    const raw = select(ctx);
+
+    // Insufficient/stale data is its own observation state. Do not turn a data
+    // problem into a market NO_TRADE.
+    const decision = dataStatus === 'OK'
+      ? raw
+      : { ...raw, strategy: null, outcome: 'NO_DATA' };
+
+    const blockedBy = meta.hasPosition ? 'POSITION'
+      : meta.pendingEntry ? 'PENDING_ENTRY'
+        : dataStatus !== 'OK' ? 'DATA'
+          : null;
+
+    const rec = {
+      i,
+      at: new Date(utcMs).toISOString(),
+      barOpenT: new Date(bars[i].t).toISOString(),
+      sym,
+      utcDay: ctx ? ctx.utcDay : null,
+      utcHour: ctx ? ctx.utcHour : null,
+      dataStatus,
+      context: decision.contextSummary || null,
+      strategy: decision.strategy,
+      outcome: decision.outcome,
+      chooserVersion: decision.chooserVersion || null,
+      reason_code: decision.reason_code,
+      reason: decision.reason,
+      // entry fields are appended only when the entry check actually runs.
+      entryEvaluated: false,
+      entryResult: null,
+      entryCheckStatus: dataStatus !== 'OK' ? 'NO_DATA'
+        : meta.hasPosition ? 'HELD_POSITION'
+          : meta.pendingEntry ? 'HELD_PENDING'
+            : 'PENDING_EVALUATION',
+      blockedBy,
+    };
+    observations.push(rec);
+    byIndex.set(i, rec);
+    lastDecision = rec;
+    return rec;
+  }
 
   const strat = {
     warmup: 225, // 200 for SMA200 + 24 for its slope + 1
+    observe,
     entryDir(i) {
-      const utcMs = bars[i].t + H4;
+      const rec = byIndex.get(i) || observe(i, {});
 
-      // 1. Market context first. This function cannot see either strategy's
-      // setup: it is imported from v2_market_context.js, which does not import
-      // or call any entry detector.
-      const ctx = buildContext({ sym, bars4h: bars, bars1d: dailyBars, utcMs });
+      // Idempotent: a bar is evaluated at most once.
+      if (rec.entryEvaluated) {
+        return rec.entryResult === 'LONG' ? 1 : rec.entryResult === 'SHORT' ? -1 : 0;
+      }
 
-      // 2. Choose from context alone.
-      const decision = select(ctx);
-
-      // 3. Record the choice and its context reason BEFORE the entry check.
-      const rec = {
-        i,
-        at: new Date(utcMs).toISOString(),
-        barOpenT: new Date(bars[i].t).toISOString(),
-        sym,
-        utcDay: ctx.utcDay,
-        utcHour: ctx.utcHour,
-        context: decision.contextSummary || null,
-        strategy: decision.strategy,
-        outcome: decision.outcome,
-        chooserVersion: decision.chooserVersion || null,
-        reason_code: decision.reason_code,
-        reason: decision.reason,
-        entryResult: null, // appended after the chosen strategy's entry check
-      };
-      decisions.push(rec);
-      lastDecision = rec;
-
-      const stratFor = decision.strategy === 'DONCHIAN_4H'
-        ? stratDonchian
-        : decision.strategy === 'FAILED_BREAKOUT_REVERSAL'
-          ? stratRev
-          : null;
-
-      // 4. NO_TRADE: no entry detector runs at all.
-      if (!stratFor) {
+      // Data problem: no detector runs and the state stays NO_DATA.
+      if (rec.dataStatus !== 'OK') {
+        rec.entryEvaluated = false;
+        rec.entryCheckStatus = 'NO_DATA';
+        rec.entryResult = 'NO_SIGNAL';
+        return 0;
+      }
+      // Market NO_TRADE: no detector runs.
+      if (!rec.strategy || rec.strategy === 'NO_TRADE') {
+        rec.entryEvaluated = false;
+        rec.entryCheckStatus = 'NO_TRADE';
         rec.entryResult = 'NO_SIGNAL';
         return 0;
       }
 
-      // 5. Run ONLY the chosen strategy's entry detector.
-      const d = stratFor.entryDir(i);
+      const stratFor = rec.strategy === 'DONCHIAN_4H'
+        ? stratDonchian
+        : rec.strategy === 'FAILED_BREAKOUT_REVERSAL'
+          ? stratRev
+          : null;
+
+      // Run ONLY the chosen strategy's entry detector. There is no fallback.
+      const d = stratFor ? stratFor.entryDir(i) : 0;
+      rec.entryEvaluated = true;
       rec.entryResult = d === 0 ? 'NO_SIGNAL' : d === 1 ? 'LONG' : 'SHORT';
-      if (d !== 0) winner = stratFor; // only a real entry changes whose exits apply
+      rec.entryCheckStatus = 'EVALUATED';
+      rec.blockedBy = null;
+      if (d !== 0) {
+        rec.entryDirection = d;
+        rec.fillsAt = rec.at; // next bar open, the same instant as this close
+        winner = stratFor; // only a real entry changes whose exits apply
+        winnerName = rec.strategy;
+      }
       return d;
     },
     exitHit(i, pos) {
@@ -103,7 +169,9 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
   };
 
   strat.lastDecision = () => lastDecision;
-  strat.decisions = decisions;
+  strat.decisions = observations; // backward-compatible name
+  strat.observations = observations;
+  strat.lastEntryStrategy = () => winnerName;
   return strat;
 }
 

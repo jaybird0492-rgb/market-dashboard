@@ -6,11 +6,16 @@
 const fs = require('fs');
 const path = require('path');
 
+const { verifyCandlePayload } = require('./v2_export_candles');
+
 const FILES = [
   ['daily', 'web/data/v2.json'],
   ['4h', 'web/data/v2_4h.json'],
   ['preview', 'web/data/preview_4h.json'],
 ];
+
+const CANDLES = 'web/data/candles.json';
+const CHOOSER = 'web/data/chooser.json';
 
 let failures = 0;
 const fail = (file, msg) => { failures++; console.error(`FAIL ${file}: ${msg}`); };
@@ -97,6 +102,36 @@ function verify(name, file) {
 }
 
 for (const [name, file] of FILES) verify(name, path.join(__dirname, '..', file));
+
+// Candle export: required by the chart-first home page, and it must describe
+// the same closed bars the chooser published. A chart that renders cannot make
+// older chooser data look current if these disagree.
+function verifyCandles() {
+  const root = path.join(__dirname, '..');
+  const file = path.join(root, CANDLES);
+  if (!fs.existsSync(file)) { fail(CANDLES, 'missing'); return; }
+  let candles;
+  try { candles = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { fail(CANDLES, 'invalid JSON: ' + e.message); return; }
+  for (const f of verifyCandlePayload(candles)) fail(CANDLES, f);
+
+  const chooserFile = path.join(root, CHOOSER);
+  if (!fs.existsSync(chooserFile)) return;
+  let chooser;
+  try { chooser = JSON.parse(fs.readFileSync(chooserFile, 'utf8')); } catch (e) { fail(CHOOSER, 'invalid JSON: ' + e.message); return; }
+  if (chooser.status !== 'OK') return;
+  for (const sym of ['BTC', 'ETH']) {
+    const c = candles.symbols[sym];
+    const s = chooser.symbols && chooser.symbols[sym];
+    const chooserClose = s && s.lastCandle ? s.lastCandle.closeT : null;
+    if (!chooserClose) { fail(CHOOSER, `${sym}: missing lastCandle.closeT`); continue; }
+    if (c.lastClose !== chooserClose) {
+      fail(CANDLES, `${sym}: candles lastClose ${c.lastClose} != chooser lastCandle ${chooserClose}`);
+    }
+  }
+  console.log(`ok candles: ${Object.values(candles.symbols).map((s) => `${s.sym} ${s.count} bars to ${s.lastClose}`).join(' | ')}`);
+}
+verifyCandles();
+
 if (failures) {
   console.error(`\n${failures} check(s) failed`);
   process.exit(1);
