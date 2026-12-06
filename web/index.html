@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTC/ETH paper dashboard</title>
-<link rel="stylesheet" href="styles.css?v=20261206">
+<link rel="stylesheet" href="styles.css?v=20261206b">
 </head>
 <body>
 <header>
@@ -31,7 +31,8 @@
   </div>
 
   <div class="cards" id="cards"></div>
-  <div id="charts"></div>
+  <section class="card entriescard" id="entries"></section>
+  <div class="charts" id="charts"></div>
 
   <section class="card helpcard">
     <details>
@@ -39,6 +40,7 @@
       <div class="body">
         <ul class="helplist">
           <li><b>Market choice</b> — what the chooser decided at the latest completed 4H close. It is recorded at every close, whether or not a trade is open.</li>
+          <li><b>Our entries</b> — the Chooser account’s actual entries, with entry price, stop and time. The same entries are marked on the charts.</li>
           <li><b>Entry check</b> — whether the chosen strategy’s own entry rule ran. It is deliberately skipped while a trade is already open.</li>
           <li><b>Paper position</b> — what the Chooser paper account actually holds. The strategy that opened a trade keeps managing its stop and exit.</li>
           <li><b>Charts</b> — the same 4H candles the engine used, with Chooser entries, exits and stops. They are not a live exchange feed.</li>
@@ -179,7 +181,7 @@ function refreshStatusText(state) {
   };
   const STALE_MS = 20 * 60000;
   const H4 = 144e5;
-  const CHART_BARS = 160;
+  const CHART_BARS = 100;
 
   const state = {
     data: {},
@@ -413,18 +415,62 @@ function refreshStatusText(state) {
     $('cards').innerHTML = ['BTC', 'ETH'].map(renderCard).join('');
   }
 
+  function renderEntries() {
+    const ch = chooser();
+    if (!ch) {
+      $('entries').innerHTML = '<div class="entrieshead"><div><h2>Our entries</h2><div class="fine">Waiting for the published chooser data…</div></div></div>' +
+        '<div class="empty">The entry list will appear when chooser.json is available.</div>';
+      return;
+    }
+    const open = ((ch && ch.open) || []).slice().sort((a, b) => Date.parse(b.openedAt) - Date.parse(a.openedAt));
+    const pending = (ch && ch.pending) || [];
+    const allClosed = (ch && ch.closed) || [];
+    const recentClosed = allClosed.slice().sort((a, b) => Date.parse(b.closedAt) - Date.parse(a.closedAt)).slice(0, 6);
+
+    const rows = [];
+    for (const p of pending) {
+      rows.push({ status: 'PENDING', sym: p.sym, side: p.side, when: p.fillsAt || p.signalAt, entry: null, stop: p.stop, strategy: p.strategy, result: 'Queued — not filled' });
+    }
+    for (const p of open) {
+      rows.push({ status: 'OPEN', sym: p.sym, side: p.side, when: p.openedAt, entry: p.entry, stop: p.stop, strategy: p.strategy, result: signed(p.unrealR) + 'R (' + money(p.unrealUsd) + ')' });
+    }
+    for (const t of recentClosed) {
+      rows.push({ status: 'CLOSED', sym: t.sym, side: t.side, when: t.openedAt, entry: t.entry, stop: t.stop, strategy: t.strategy, result: (t.reason || '—') + ' · ' + signed(t.r) + 'R (' + money(t.pnlUsd) + ')' });
+    }
+
+    const sub = 'Chooser paper account · ' + open.length + ' open · ' + pending.length + ' pending · ' + allClosed.length + ' closed' +
+      (allClosed.length > recentClosed.length ? ' (showing the latest ' + recentClosed.length + ' closed)' : '');
+    const head = '<div class="entrieshead"><div><h2>Our entries</h2><div class="fine">' + esc(sub) + '</div></div>' +
+      '<a class="btn alt" href="history.html">Full journal →</a></div>';
+
+    if (!rows.length) {
+      $('entries').innerHTML = head + '<div class="empty">No Chooser entries yet. An entry appears here when the chosen strategy’s own entry rule fires.</div>';
+      return;
+    }
+
+    $('entries').innerHTML = head + '<div class="scroll"><table class="entrytable"><thead><tr>' +
+      '<th>Status</th><th>Symbol</th><th>Side</th><th>Entry time</th><th>Entry price</th><th>Stop</th><th>Managed by</th><th>Result</th>' +
+      '</tr></thead><tbody>' + rows.map((r) =>
+        '<tr><td data-label="Status"><span class="status ' + r.status + '">' + r.status + '</span></td>' +
+        '<td data-label="Symbol"><b>' + esc(r.sym) + '</b></td><td data-label="Side">' + esc(r.side) + '</td><td data-label="Entry time" class="n">' + esc(shortTime(r.when)) + '</td>' +
+        '<td data-label="Entry price" class="n">' + (Number.isFinite(r.entry) ? money(r.entry) : '—') + '</td>' +
+        '<td data-label="Stop" class="n">' + (Number.isFinite(r.stop) ? money(r.stop) : '—') + '</td>' +
+        '<td data-label="Managed by">' + esc(r.strategy || '—') + '</td><td data-label="Result" class="n">' + esc(r.result) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
   function buildAnnotations(sym) {
     const ch = chooser() || {};
     const out = [];
     const notes = [];
     const addClosed = (t) => {
-      out.push({ type: 'entry', t: t.openedAt, price: t.entry, label: 'entry ' + t.side });
+      out.push({ type: 'entry', t: t.openedAt, price: t.entry, side: t.side, label: 'entry ' + t.side });
       if (Number.isFinite(t.stop)) out.push({ type: 'stop', t: t.openedAt, endT: t.closedAt, price: t.stop, label: 'stop ' + fmt(t.stop) });
       else notes.push('Closed ' + t.side + ' ' + shortTime(t.openedAt) + ': stop not published, so no stop line is drawn.');
       out.push({ type: 'exit', t: t.closedAt, price: t.exit, label: 'exit ' + t.reason + ' ' + signed(t.r) + 'R' });
     };
     const addOpen = (p) => {
-      out.push({ type: 'entry', t: p.openedAt, price: p.entry, label: 'open ' + p.side });
+      out.push({ type: 'entry', t: p.openedAt, price: p.entry, side: p.side, label: 'open ' + p.side });
       if (Number.isFinite(p.stop)) {
         const end = ch.processedCloses && ch.processedCloses[sym] ? ch.processedCloses[sym] : null;
         out.push({ type: 'stop', t: p.openedAt, endT: end, price: p.stop, label: 'stop ' + fmt(p.stop) });
@@ -453,7 +499,7 @@ function refreshStatusText(state) {
   function chart(candlesIn, annotations) {
     const bars = normalizeBars(candlesIn);
     if (!bars.length) return '<div class="empty">No closed candles available.</div>';
-    const W = 1040, H = 360, padL = 68, padR = 168, padT = 18, padB = 30;
+    const W = 640, H = 300, padL = 50, padR = 80, padT = 14, padB = 26;
     const n = bars.length;
     const prices = bars.flatMap((c) => [c.low, c.high]).concat(annotations.map((a) => a.price).filter(Number.isFinite));
     let lo = Math.min(...prices), hi = Math.max(...prices);
@@ -494,16 +540,19 @@ function refreshStatusText(state) {
         const lx = Math.max(X(i), X(j)) + 5, ly = Y(a.price);
         out += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="7.5" fill="#0a0d12" stroke="#ffb454" stroke-width="1.5"/>';
         out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="#ffb454" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">S</text>';
+        out += '<text x="' + (lx + 11).toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="#ffb454" font-size="9" font-weight="700" font-family="ui-monospace,monospace">' + fmt(a.price) + '</text>';
       } else if (a.type === 'entry') {
         const y = Y(a.price), x = X(i);
+        const leftSide = x > W * 0.72;
+        const tx = x + (leftSide ? -10 : 10);
         out += '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 7) + ' ' + (y + 6) + ' L' + (x - 7) + ' ' + (y + 6) + ' Z" fill="' + color + '" stroke="#0b0e13"/>';
-        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
-        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">E</text>';
+        out += '<text x="' + tx + '" y="' + (y - 10) + '" fill="' + color + '" font-size="9" font-weight="700" text-anchor="' + (leftSide ? 'end' : 'start') + '" font-family="ui-monospace,monospace">' + esc((a.side || 'ENTRY') + ' ' + fmt(a.price)) + '</text>';
       } else {
         const y = Y(a.price), x = X(i);
+        const leftSide = x > W * 0.72;
+        const tx = x + (leftSide ? -10 : 10);
         out += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" fill="none" stroke="' + color + '" stroke-width="2"/>';
-        out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
-        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">X</text>';
+        out += '<text x="' + tx + '" y="' + (y - 10) + '" fill="' + color + '" font-size="9" font-weight="700" text-anchor="' + (leftSide ? 'end' : 'start') + '" font-family="ui-monospace,monospace">X ' + fmt(a.price) + '</text>';
       }
     });
     out += '</svg>';
@@ -542,7 +591,7 @@ function refreshStatusText(state) {
       const meta = windowBars.length + ' closed 4H candles · ' + dayTime(new Date(firstT + H4).toISOString()) + ' → ' + dayTime(new Date(lastT).toISOString());
       return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H chart</h2><div class="meta">' + esc(meta) + '</div></div>' +
         chart(windowBars, inWindow) +
-        '<div class="legend"><span><i class="l-chooser"></i>Chooser entry / exit</span><span><i class="l-stop"></i>stop (published)</span><span>E entry · X exit · S stop</span></div>' +
+        '<div class="legend"><span><i class="l-chooser"></i>Chooser entry / exit</span><span><i class="l-stop"></i>stop (published)</span><span>▲ entry · ■ exit · S stop</span></div>' +
         annList(inWindow, notes) +
         '<div class="fine chartcaption">Same 4H candles the engine used, exported by the pipeline. Chooser paper trades only. Historical simulation, not a live exchange chart.</div></section>';
     }).join('');
@@ -559,6 +608,7 @@ function refreshStatusText(state) {
     renderHeader();
     renderTopNote();
     renderCards();
+    renderEntries();
     renderCharts();
     renderFoot();
   }
