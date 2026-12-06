@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper dashboard — BTC/ETH chart-first</title>
+<title>BTC/ETH paper dashboard</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
   <div class="bar">
     <div>
       <span class="badge paper">Paper only · read-only</span>
-      <h1>BTC/ETH — chart-first paper dashboard</h1>
-      <div class="sub" id="built">Loading current published data…</div>
+      <h1>BTC / ETH paper dashboard</h1>
+      <div class="sub" id="built">Loading published data…</div>
     </div>
     <div style="text-align:right">
       <span class="badge" id="dataBadge">LOADING</span>
@@ -27,34 +27,26 @@
 </header>
 <main>
   <div class="note" id="topNote">
-    <b>Loading.</b> The page reads the published paper payloads on load and every 60 seconds.
-  </div>
-
-  <div class="toolbar" id="accountBar">
-    <span class="fine">Chart account</span>
-    <button class="btn active" type="button" data-account="chooser">Chooser (default)</button>
-    <button class="btn" type="button" data-account="fixed4h">Fixed 4H</button>
-    <button class="btn" type="button" data-account="daily">Daily Core</button>
-    <span class="fine" id="accountNote"></span>
+    <b>Loading.</b> Reading the published paper data.
   </div>
 
   <div class="cards" id="cards"></div>
   <div id="charts"></div>
 
-  <section class="grid2" style="margin-top:18px">
-    <div class="card">
-      <h2>Data health &amp; publication</h2>
-      <div id="diagnostics"></div>
-    </div>
-    <div class="card">
-      <h2>Chooser rulebook &amp; exits</h2>
-      <div id="rulebook"></div>
-      <div class="fine" style="margin-top:10px">
-        Neither selectable strategy has a fixed take-profit. The actual exit is the strategy exit shown
-        by the engine (Donchian trail or failed-breakout level), plus the 2.5×ATR disaster stop and the
-        max-hold rule. A max-hold exit is labelled <span class="kbd">MAXHOLD</span> in new records.
+  <section class="card helpcard">
+    <details>
+      <summary>How to read this page</summary>
+      <div class="body">
+        <ul class="helplist">
+          <li><b>Market choice</b> — what the chooser decided at the latest completed 4H close. It is recorded at every close, whether or not a trade is open.</li>
+          <li><b>Entry check</b> — whether the chosen strategy’s own entry rule ran. It is deliberately skipped while a trade is already open.</li>
+          <li><b>Paper position</b> — what the Chooser paper account actually holds. The strategy that opened a trade keeps managing its stop and exit.</li>
+          <li><b>Charts</b> — the same 4H candles the engine used, with Chooser entries, exits and stops. They are not a live exchange feed.</li>
+          <li><b>Fixed 4H, Daily Core and the full journal</b> — on <a href="history.html">Accounts &amp; history</a>.</li>
+        </ul>
+        <div class="fine">A market choice is not an entry signal. Nothing here sends an order. The chooser rulebook and a frozen historical snapshot remain in <a href="preview.html">Chart preview</a>.</div>
       </div>
-    </div>
+    </details>
   </section>
 
   <div class="foot" id="foot"></div>
@@ -169,12 +161,12 @@ function applyFetchResult(prev, result, atMs) {
   };
 }
 function refreshStatusText(state) {
-  if (!state || state.attemptedAt == null) return 'Auto-refresh every 60 s while this tab is visible.';
+  if (!state || state.attemptedAt == null) return 'Auto-refresh every 60 s.';
   if (state.failed) {
     return 'Refresh failed at ' + stampHM(state.attemptedAt) + ' — showing the last good published data'
-      + (state.lastGoodAt != null ? ' (last successful refresh ' + stampHM(state.lastGoodAt) + ')' : '') + '. Retrying on the next 60 s tick.';
+      + (state.lastGoodAt != null ? ' (last success ' + stampHM(state.lastGoodAt) + ')' : '') + '. Retrying on the next tick.';
   }
-  return 'Refreshed ' + stampHM(state.attemptedAt) + ' — next automatic check in 60 s.';
+  return 'Refreshed ' + stampHM(state.attemptedAt) + ' — next check in 60 s.';
 }
 /* freshness-core:end */
 
@@ -184,18 +176,13 @@ function refreshStatusText(state) {
   const URLS = {
     chooser: 'data/chooser.json',
     candles: 'data/candles.json',
-    daily: 'data/v2.json',
-    h4: 'data/v2_4h.json',
-    signals: 'data/signals.json',
   };
-  const REFRESH_MS = 60000;
   const STALE_MS = 20 * 60000;
   const H4 = 144e5;
-  const CHART_BARS = 190;
+  const CHART_BARS = 160;
 
   const state = {
     data: {},
-    account: 'chooser',
     loading: true,
     lastLoad: null,
     errors: [],
@@ -207,10 +194,24 @@ function refreshStatusText(state) {
   const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
   const money = (v) => (Number.isFinite(v) ? '$' + fmt(v, 2) : '—');
   const signed = (v, d = 2) => (Number.isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(d) : '—');
-  const pct = (v, d = 2) => (Number.isFinite(v) ? (v * 100).toFixed(d) + '%' : '—');
   const shortTime = (t) => (t && Number.isFinite(Date.parse(t)) ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '—');
   const dayTime = (t) => (t && Number.isFinite(Date.parse(t)) ? new Date(t).toISOString().replace('T', ' ').slice(5, 16) + 'Z' : '—');
   const ageMin = (t) => (t && Number.isFinite(Date.parse(t)) ? Math.max(0, (Date.now() - Date.parse(t)) / 60000) : null);
+
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dayLabel(t) {
+    const ms = Date.parse(t);
+    if (!Number.isFinite(ms)) return '—';
+    const d = new Date(ms);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+  }
+
+  const STRAT_LABEL = {
+    DONCHIAN_4H: 'DONCHIAN_4H · trend',
+    FAILED_BREAKOUT_REVERSAL: 'FAILED_BREAKOUT_REVERSAL · reversal',
+    NO_TRADE: 'NO_TRADE',
+  };
+  const strategyLabel = (s) => STRAT_LABEL[s] || s || '—';
 
   async function fetchJson(url) {
     const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
@@ -233,16 +234,16 @@ function refreshStatusText(state) {
     state.loading = false;
     state.lastLoad = new Date();
 
-    // The published signals payload is the freshness feed. Its absence or a
-    // failed refresh is reported, and the last good data is kept on screen.
-    const sigResult = results[entries.findIndex(([k]) => k === 'signals')];
-    state.refresh = applyFetchResult(
-      state.refresh,
-      sigResult && sigResult.status === 'fulfilled'
-        ? { ok: true, data: sigResult.value }
-        : { ok: false, error: sigResult ? String(sigResult.reason && sigResult.reason.message || sigResult.reason) : 'signals unavailable' },
-      Date.now(),
-    );
+    // Refresh status follows the two payloads this page needs. A failed fetch
+    // keeps the last good data on screen and is reported in the header.
+    const failed = errors.length > 0;
+    state.refresh = {
+      ...state.refresh,
+      attemptedAt: Date.now(),
+      failed,
+      error: failed ? errors.join('; ') : null,
+      lastGoodAt: failed ? state.refresh.lastGoodAt : Date.now(),
+    };
     render();
   }
 
@@ -253,10 +254,8 @@ function refreshStatusText(state) {
     try { await load(); } finally { state.loading = false; }
   }
 
-  function chooser() { return state.data.chooser || null; }
-  function candles() { return state.data.candles || null; }
-  function daily() { return state.data.daily || null; }
-  function h4() { return state.data.h4 || null; }
+  const chooser = () => state.data.chooser || null;
+  const candles = () => state.data.candles || null;
 
   function symbolMismatch(sym) {
     const p = chooser() && chooser().processedCloses ? chooser().processedCloses[sym] : null;
@@ -291,82 +290,59 @@ function refreshStatusText(state) {
     return 'NO_DATA';
   }
 
-  function sign(v) { return Number.isFinite(v) ? (v > 0 ? 1 : v < 0 ? -1 : 0) : 0; }
+  function entryLabel(entry) {
+    if (!entry) return '—';
+    switch (String(entry.status || '').toUpperCase()) {
+      case 'HELD_POSITION': return 'Skipped — position open';
+      case 'HELD_PENDING': return 'Skipped — entry pending';
+      case 'NO_DATA': return 'Not checked — data problem';
+      case 'NO_TRADE': return 'Not checked — no-trade regime';
+      case 'EVALUATED':
+        return entry.result === 'NO_SIGNAL' || entry.result == null
+          ? 'Checked — no entry'
+          : 'Checked — ' + String(entry.result).toLowerCase() + ' signal';
+      case 'PENDING_EVALUATION': return 'Waiting to be checked';
+      default: return String(entry.status || '—');
+    }
+  }
 
-  function computeChecks(sym) {
-    const ch = chooser();
-    const s = ch && ch.symbols ? ch.symbols[sym] : null;
-    const c = s ? s.context : null;
-    if (!c) return null;
-    const R = (ch && ch.chooserRules) || {
-      trendSlopeMin: 0.0015, trendDailyDistMin: 0.02, trendDirectionalityMin: 0.35,
-      trendAtrRankMin: 0.15, trendAtrMin: 0.006, trendAtrMax: 0.06,
-      chopSlopeMax: 0.01, chopDirectionalityMax: 0.45, chopNearSmaMax: 0.06,
-      chopAtrRankMin: 0.05, chopAtrRankMax: 0.85, chopAtrMin: 0.008, chopAtrMax: 0.06,
-    };
-    const dailySign = sign(c.dailyCloseOverSma200Pct);
-    const maSign = sign(c.dailySma50OverSma200Pct);
-    const slopeSign = sign(c.sma200Slope24Pct);
-    const pxSign = sign(c.closeOverSma200Pct);
-    const aligned = dailySign !== 0 && dailySign === maSign && maSign === slopeSign && slopeSign === pxSign;
-    const ok = (v) => Number.isFinite(v);
-    const trend = {
-      aligned,
-      slope: ok(c.sma200Slope24Pct) && Math.abs(c.sma200Slope24Pct) >= R.trendSlopeMin,
-      daily: ok(c.dailyCloseOverSma200Pct) && Math.abs(c.dailyCloseOverSma200Pct) >= R.trendDailyDistMin,
-      directional: ok(c.directionality20) && c.directionality20 >= R.trendDirectionalityMin,
-      vol: ok(c.atrRank100) && ok(c.atrPct) && c.atrRank100 >= R.trendAtrRankMin && c.atrPct >= R.trendAtrMin && c.atrPct <= R.trendAtrMax,
-    };
-    trend.pass = trend.aligned && trend.slope && trend.daily && trend.directional && trend.vol;
-    const chop = {
-      notAligned: !aligned,
-      slope: ok(c.sma200Slope24Pct) && Math.abs(c.sma200Slope24Pct) < R.chopSlopeMax,
-      directional: ok(c.directionality20) && c.directionality20 <= R.chopDirectionalityMax,
-      near: ok(c.closeOverSma200Pct) && Math.abs(c.closeOverSma200Pct) <= R.chopNearSmaMax,
-      vol: ok(c.atrRank100) && ok(c.atrPct) && c.atrRank100 >= R.chopAtrRankMin && c.atrRank100 <= R.chopAtrRankMax && c.atrPct >= R.chopAtrMin && c.atrPct <= R.chopAtrMax,
-    };
-    chop.pass = chop.notAligned && chop.slope && chop.directional && chop.near && chop.vol;
-    const rows = [
-      ['Signs aligned: daily px vs SMA200, daily SMA50 vs SMA200, 4H slope, 4H px vs SMA200', [dailySign, maSign, slopeSign, pxSign].join(' / '), 'all equal, non-zero', aligned],
-      ['|4H SMA200 24-bar slope| (trend)', pct(c.sma200Slope24Pct), '>= ' + pct(R.trendSlopeMin), trend.slope],
-      ['|daily close / daily SMA200 − 1| (trend)', pct(c.dailyCloseOverSma200Pct), '>= ' + pct(R.trendDailyDistMin), trend.daily],
-      ['directionality20 (trend)', fmt(c.directionality20, 2), '>= ' + R.trendDirectionalityMin, trend.directional],
-      ['ATR% (trend band)', pct(c.atrPct), pct(R.trendAtrMin) + ' … ' + pct(R.trendAtrMax), ok(c.atrPct) && c.atrPct >= R.trendAtrMin && c.atrPct <= R.trendAtrMax],
-      ['ATR rank100 (trend)', Number.isFinite(c.atrRank100) ? Math.round(c.atrRank100 * 100) + '%' : '—', '>= 15%', trend.vol],
-      ['|4H SMA200 24-bar slope| (chop)', pct(c.sma200Slope24Pct), '< ' + pct(R.chopSlopeMax), chop.slope],
-      ['directionality20 (chop)', fmt(c.directionality20, 2), '<= ' + R.chopDirectionalityMax, chop.directional],
-      ['|4H close / 4H SMA200 − 1| (chop)', pct(c.closeOverSma200Pct), '<= ' + pct(R.chopNearSmaMax), chop.near],
-      ['ATR% (chop band)', pct(c.atrPct), pct(R.chopAtrMin) + ' … ' + pct(R.chopAtrMax), ok(c.atrPct) && c.atrPct >= R.chopAtrMin && c.atrPct <= R.chopAtrMax],
-      ['ATR rank100 (chop)', Number.isFinite(c.atrRank100) ? Math.round(c.atrRank100 * 100) + '%' : '—', '5% … 85%', chop.vol],
-    ].map(([label, value, threshold, pass]) => ({ label, value, threshold, pass: !!pass }));
-    return { rows, trend, chop, context: c };
+  function plainSentence(s, sym) {
+    const pos = s && s.position;
+    const pend = s && s.pending;
+    const obs = s && s.marketChoiceNow;
+    if (!s) return 'No published chooser record for ' + sym + ' yet.';
+    if (pos) return 'Holding a ' + String(pos.side || '').toLowerCase() + ' opened ' + dayLabel(pos.openedAt) + '. No new entry is checked while it is open.';
+    if (pend) return 'An entry is queued for ' + shortTime(pend.fillsAt) + '. It is not filled yet.';
+    if (s.status === 'NO_DATA') return 'No decision: the closed 4H data is stale or insufficient.';
+    if (!obs || !obs.strategy || obs.strategy === 'NO_TRADE') return 'No trade. The chooser does not see a usable trend or chop regime.';
+    if (s.status === 'NO_SIGNAL') return 'The chooser picked ' + strategyLabel(obs.strategy) + ', but the entry rule did not trigger.';
+    if (s.status === 'PENDING') return 'An entry is waiting for the next bar.';
+    if (s.status === 'FILLED') return 'The entry rule fired and a paper trade was filled.';
+    if (s.status === 'BLOCKED') return 'The entry rule fired, but the fill was blocked.';
+    return 'The chooser picked ' + strategyLabel(obs.strategy) + '.';
   }
 
   function renderHeader() {
     const ch = chooser();
     const cd = candles();
-    const d = daily();
-    const f = h4();
-    $('built').textContent = 'Chooser data ' + shortTime(ch && ch.updatedAt) +
+    $('built').textContent = 'Chooser ' + shortTime(ch && ch.updatedAt) +
       ' · candles ' + shortTime(cd && cd.updatedAt) +
-      ' · daily ' + shortTime(d && d.updatedAt) +
-      ' · 4H ' + shortTime(f && f.updatedAt) +
       (state.lastLoad ? ' · checked ' + shortTime(state.lastLoad.toISOString()) : '');
     const st = dataStale();
     const badge = $('dataBadge');
     badge.className = 'badge ' + (state.loading ? '' : st.stale ? 'stale' : 'ok');
     badge.textContent = state.loading ? 'LOADING' : st.stale ? 'STALE / NOT CURRENT' : 'CURRENT SNAPSHOT';
-    $('refreshed').textContent = 'Auto-refresh 60s · ' + (state.lastLoad ? 'last check ' + shortTime(state.lastLoad.toISOString()) : 'waiting');
-    $('reviewRefresh').textContent = refreshStatusText(state.refresh) + (state.refresh.sig ? ' Signals feed: ' + (feedStateAt(state.refresh.sig, Date.now()).state) + '.' : '');
+    $('refreshed').textContent = state.lastLoad ? 'Last checked ' + shortTime(state.lastLoad.toISOString()) : 'Waiting for the first load';
+    $('reviewRefresh').textContent = refreshStatusText(state.refresh);
   }
 
   function renderTopNote() {
     const st = dataStale();
     const ch = chooser();
     const parts = [];
-    parts.push('<b>Market choice is not an entry signal.</b> Each card records the chooser decision at every completed 4H close. When a trade is open, the choice is still recorded but the entry check is marked <span class="kbd">HELD</span> and no new entry is queued. An open trade keeps the strategy, stop and exit rules it entered with.');
+    parts.push('<b>Paper account, read-only.</b> One market choice is recorded at each completed 4H close. A choice does not open a trade; an entry is only checked when the account is flat.');
     if (st.stale) parts.push('<b>Not current:</b> ' + esc(st.reason));
-    if (state.errors.length) parts.push('<b>Refresh error:</b> ' + esc(state.errors.join('; ')) + ' The last good view is kept on screen.');
+    if (state.errors.length) parts.push('<b>Refresh problem:</b> ' + esc(state.errors.join('; ')) + ' The last good view is kept on screen.');
     if (ch && ch.status === 'STALE_DATA') parts.push(esc(ch.note || 'STALE_DATA is not NO_TRADE.'));
     $('topNote').className = 'note' + (st.stale ? ' warn' : '');
     $('topNote').innerHTML = parts.join(' ');
@@ -376,128 +352,90 @@ function refreshStatusText(state) {
     const ch = chooser();
     const cd = candles() && candles().symbols ? candles().symbols[sym] : null;
     const s = ch && ch.symbols ? ch.symbols[sym] : null;
-    const obs = s ? (s.marketChoiceNow || s.decision) : null;
-    const entry = s ? s.entryCheck : null;
-    const pos = s ? s.position : null;
+    if (!s) {
+      return '<div class="card stale"><div class="top"><div><div class="sym">' + esc(sym) +
+        '</div><div class="px">—</div><div class="fine">No chooser payload</div></div><span class="status NO_DATA">NO_DATA</span></div>' +
+        '<p class="plain">The published chooser data is not available. The last good view is kept when a refresh fails.</p></div>';
+    }
+
+    const obs = s.marketChoiceNow || s.decision;
+    const entry = s.entryCheck;
+    const pos = s.position;
+    const pend = s.pending;
     const processed = ch && ch.processedCloses ? ch.processedCloses[sym] : null;
-    const latestClose = (s && s.lastCandle && s.lastCandle.closeT) || (cd && cd.lastClose) || processed;
+    const latestClose = (s.lastCandle && s.lastCandle.closeT) || (cd && cd.lastClose) || processed;
+    const nextClose = Number.isFinite(Date.parse(latestClose)) ? new Date(Date.parse(latestClose) + H4).toISOString() : null;
     const mismatch = symbolMismatch(sym);
     const st = dataStale();
     const cardStale = st.stale || !!mismatch;
-    const checks = computeChecks(sym);
-    const price = cd ? cd.lastPrice : (s && s.lastCandle ? s.lastCandle.close : null);
+    const price = cd ? cd.lastPrice : (s.lastCandle ? s.lastCandle.close : null);
+    const statusText = s.status || 'NO_DATA';
 
-    const statusText = s ? s.status : 'NO_DATA';
-    const status = '<span class="status ' + statusClass(statusText) + '">' + esc(statusText) + '</span>';
+    const choiceValue = obs && obs.strategy ? strategyLabel(obs.strategy) : '—';
+    const choiceSub = obs
+      ? [obs.reason_code, shortTime(obs.at)].filter(Boolean).join(' · ')
+      : 'No observation recorded yet.';
 
-    const entryValue = entry
-      ? (entry.status || '—') + (entry.result ? ' · ' + entry.result : '')
-      : '—';
-    const entrySub = entry ? entry.note : 'No entry-check record.';
-
-    const pend = s ? s.pending : null;
-    const posValue = pos ? pos.side + ' ' + pos.sym + ' @ ' + fmt(pos.entry) : 'FLAT';
-    const posSub = pos
-      ? 'stop ' + money(pos.stop) + ' · ' + signed(pos.unrealR) + 'R · ' + money(pos.unrealUsd)
+    const posValue = pos
+      ? pos.side + ' ' + fmt(pos.qty, 4) + ' ' + pos.sym + ' @ ' + money(pos.entry)
       : pend
-        ? 'Queued ' + pend.side + ' entry fills ' + shortTime(pend.fillsAt) + ' — not a fill yet.'
-        : 'No open chooser position.';
-
-    const rowChecks = checks
-      ? checks.rows.map((r) => '<tr><td>' + esc(r.label) + '</td><td class="n">' + esc(r.value) +
-        '</td><td class="n">' + esc(r.threshold) + '</td><td class="' + (r.pass ? 'pass' : 'fail') + '">' +
-        (r.pass ? 'PASS' : 'FAIL') + '</td></tr>').join('')
-      : '';
-
-    const candidates = checks
-      ? '<div class="fine" style="margin-top:8px">' +
-        '<b>DONCHIAN_4H</b> trend branch: <span class="' + (checks.trend.pass ? 'pass' : 'fail') + '">' + (checks.trend.pass ? 'PASS' : 'FAIL') + '</span>' +
-        ' · <b>FAILED_BREAKOUT_REVERSAL</b> chop branch: <span class="' + (checks.chop.pass ? 'pass' : 'fail') + '">' + (checks.chop.pass ? 'PASS' : 'FAIL') + '</span>' +
-        (obs && obs.strategy ? ' · selected: <b>' + esc(obs.strategy) + '</b> (' + esc(obs.reason_code || '') + ')' : ' · selected: <b>NO_TRADE</b>') +
-        '</div>'
-      : '';
-
-    const recent = s && s.recent && s.recent.length
-      ? '<h3>Recent observations</h3><div class="scroll"><table><thead><tr><th>Close</th><th>Choice</th><th>Reason</th><th>Entry check</th><th>State</th></tr></thead><tbody>' +
-        s.recent.slice().reverse().map((d) => '<tr><td class="n">' + esc(shortTime(d.at)) + '</td><td>' + esc(d.strategy || 'NO_DATA') +
-          '</td><td>' + esc(d.reason_code || '') + '</td><td>' + esc(d.entryCheckStatus || '') +
-          (d.entryResult ? ' · ' + esc(d.entryResult) : '') + '</td><td>' + esc(d.signalState || '') + '</td></tr>').join('') +
-        '</tbody></table></div>'
-      : '';
+        ? 'Queued ' + pend.side
+        : 'Flat';
+    const posSub = pos
+      ? 'Managed by ' + (pos.strategy || 'strategy not recorded') + ' · stop ' + money(pos.stop) + ' · ' + signed(pos.unrealR) + 'R (' + money(pos.unrealUsd) + ')'
+      : pend
+        ? 'Fills ' + shortTime(pend.fillsAt) + ' — not a fill yet.'
+        : 'No open Chooser position.';
 
     const mismatchNote = mismatch
-      ? '<div class="fine fail" style="margin-top:6px">Chooser close ' + esc(shortTime(mismatch.processed)) +
-        ' does not match the candle export close ' + esc(shortTime(mismatch.candle)) + '. Treat the market choice as not current.</div>'
+      ? '<div class="fine fail" style="margin-top:8px">Chooser close ' + esc(shortTime(mismatch.processed)) +
+        ' does not match the candle export close ' + esc(shortTime(mismatch.candle)) + '. Treat this card as not current.</div>'
       : '';
 
     return '<div class="card' + (cardStale ? ' stale' : '') + '">' +
       '<div class="top"><div><div class="sym">' + esc(sym) + '</div><div class="px">' + money(price) + '</div>' +
-      '<div class="fine">last closed 4H ' + esc(shortTime(latestClose)) + (cd ? ' · ' + cd.count + ' exported bars' : '') + '</div></div>' +
-      '<div>' + status + '</div></div>' +
-      '<div class="strip">' +
-        '<div><div class="k">Last processed 4H close</div><div class="v">' + esc(shortTime(processed || latestClose)) + '</div><div class="s">Candle export ' + esc(shortTime(cd && cd.lastClose)) + '</div></div>' +
-        '<div><div class="k">Market choice now</div><div class="v">' + esc((obs && obs.strategy) || '—') + (obs && obs.reason_code ? ' · ' + esc(obs.reason_code) : '') + '</div><div class="s">' + esc(shortTime(obs && obs.at)) + (cardStale ? ' · NOT CURRENT' : '') + '</div></div>' +
-        '<div><div class="k">Entry check</div><div class="v">' + esc(entryValue) + '</div><div class="s">' + esc(entrySub) + '</div></div>' +
-        '<div><div class="k">Open paper position</div><div class="v">' + esc(posValue) + '</div><div class="s">' + esc(posSub) + '</div></div>' +
+      '<div class="fine">Last closed 4H ' + esc(shortTime(latestClose)) + (nextClose ? ' · next ' + esc(shortTime(nextClose)) : '') + '</div></div>' +
+      '<span class="status ' + statusClass(statusText) + '">' + esc(statusText) + '</span></div>' +
+      '<p class="plain">' + esc(plainSentence(s, sym)) + '</p>' +
+      '<div class="facts">' +
+        '<div class="fact"><div class="k">Market choice</div><div class="v">' + esc(choiceValue) + '</div><div class="s">' + esc(choiceSub) + '</div></div>' +
+        '<div class="fact"><div class="k">Entry check</div><div class="v">' + esc(entryLabel(entry)) + '</div><div class="s">' + esc(entry ? entry.note : 'No entry-check record.') + '</div></div>' +
+        '<div class="fact"><div class="k">Paper position</div><div class="v">' + esc(posValue) + '</div><div class="s">' + esc(posSub) + '</div></div>' +
       '</div>' +
-      (obs && obs.reason ? '<div class="reason">' + esc(obs.reason) + '</div>' : '<div class="reason">No market observation recorded yet.</div>') +
-      (pos
-        ? '<div class="pos">Open trade managed by <span class="by"><b>' + esc(pos.strategy || 'strategy not recorded') + '</b></span> · opened ' + esc(shortTime(pos.openedAt)) +
-          ' · stop ' + money(pos.stop) + ' (' + fmt(pos.stopDistPct) + '%) · mark ' + money(pos.mark) + ' (' + signed(pos.unrealR) + 'R)' +
-          (pos.catchUpSimulation ? ' · <span class="fine">reconstructed fill (catch-up simulation)</span>' : '') + '</div>'
-        : '<div class="pos">No open chooser position. The market choice above is the latest completed 4H close.</div>') +
+      (obs && obs.reason
+        ? '<details class="why"><summary>Why this market choice?</summary><div class="body"><p>' + esc(obs.reason) + '</p></div></details>'
+        : '') +
       mismatchNote +
-      '<details><summary>Signal details — ' + esc(sym) + '</summary><div class="body">' +
-        (checks
-          ? '<div class="fine" style="margin-bottom:7px">Context at ' + esc(shortTime(obs && obs.at)) + '. Trend branch needs every trend row; chop branch needs signs <i>not</i> aligned and every chop row. Otherwise NO_TRADE. The selected strategy still runs its own entry rules; there is no fallback.</div>' +
-            '<div class="scroll"><table><thead><tr><th>Condition</th><th>Value</th><th>Threshold</th><th>Result</th></tr></thead><tbody>' + rowChecks + '</tbody></table></div>' +
-            candidates +
-            '<div class="fine" style="margin-top:8px">Context: close ' + fmt(checks.context.close) + ' · ATR% ' + pct(checks.context.atrPct) +
-            ' · directionality ' + fmt(checks.context.directionality20, 2) + ' · 4H slope ' + pct(checks.context.sma200Slope24Pct) +
-            ' · daily distance ' + pct(checks.context.dailyCloseOverSma200Pct) + ' · ATR rank ' +
-            (Number.isFinite(checks.context.atrRank100) ? Math.round(checks.context.atrRank100 * 100) + '%' : '—') + '.</div>'
-          : '<div class="empty">No chooser context is published for ' + esc(sym) + '.</div>') +
-        recent +
-      '</div></details>' +
-    '</div>';
+      '</div>';
   }
 
   function renderCards() {
     $('cards').innerHTML = ['BTC', 'ETH'].map(renderCard).join('');
   }
 
-  function accountSeries(account) {
-    if (account === 'fixed4h') {
-      const d = h4() || {};
-      return { label: 'Fixed 4H', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'fixed4h' };
-    }
-    if (account === 'daily') {
-      const d = daily() || {};
-      return { label: 'Daily Core', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'daily' };
-    }
-    const d = chooser() || {};
-    return { label: 'Chooser', open: d.open || [], closed: d.closed || [], pending: d.pending || [], color: 'chooser' };
-  }
-
-  function buildAnnotations(sym, account) {
-    const src = accountSeries(account);
+  function buildAnnotations(sym) {
+    const ch = chooser() || {};
     const out = [];
     const notes = [];
     const addClosed = (t) => {
-      out.push({ type: 'entry', t: t.openedAt, price: t.entry, label: src.label + ' entry ' + t.side, source: src.color });
-      if (Number.isFinite(t.stop)) out.push({ type: 'stop', t: t.openedAt, endT: t.closedAt, price: t.stop, label: src.label + ' stop ' + fmt(t.stop), source: src.color });
-      else notes.push(src.label + ' closed ' + t.side + ' ' + shortTime(t.openedAt) + ': stop not published, so no stop line is drawn.');
-      out.push({ type: 'exit', t: t.closedAt, price: t.exit, label: src.label + ' exit ' + t.reason + ' ' + signed(t.r) + 'R', source: src.color });
+      out.push({ type: 'entry', t: t.openedAt, price: t.entry, label: 'entry ' + t.side });
+      if (Number.isFinite(t.stop)) out.push({ type: 'stop', t: t.openedAt, endT: t.closedAt, price: t.stop, label: 'stop ' + fmt(t.stop) });
+      else notes.push('Closed ' + t.side + ' ' + shortTime(t.openedAt) + ': stop not published, so no stop line is drawn.');
+      out.push({ type: 'exit', t: t.closedAt, price: t.exit, label: 'exit ' + t.reason + ' ' + signed(t.r) + 'R' });
     };
     const addOpen = (p) => {
-      out.push({ type: 'entry', t: p.openedAt, price: p.entry, label: src.label + ' open ' + p.side, source: src.color });
-      if (Number.isFinite(p.stop)) out.push({ type: 'stop', t: p.openedAt, endT: (chooser() && chooser().processedCloses && chooser().processedCloses[sym]) || (candles() && candles().symbols && candles().symbols[sym] ? candles().symbols[sym].lastClose : null), price: p.stop, label: src.label + ' stop ' + fmt(p.stop), source: src.color });
-      else notes.push(src.label + ' open ' + p.side + ': stop not published.');
+      out.push({ type: 'entry', t: p.openedAt, price: p.entry, label: 'open ' + p.side });
+      if (Number.isFinite(p.stop)) {
+        const end = ch.processedCloses && ch.processedCloses[sym] ? ch.processedCloses[sym] : null;
+        out.push({ type: 'stop', t: p.openedAt, endT: end, price: p.stop, label: 'stop ' + fmt(p.stop) });
+      } else {
+        notes.push('Open ' + p.side + ': stop not published.');
+      }
     };
-    (src.closed || []).filter((t) => t.sym === sym).forEach(addClosed);
-    (src.open || []).filter((p) => p.sym === sym).forEach(addOpen);
-    (src.pending || []).filter((p) => p.sym === sym).forEach((p) => {
-      notes.push(src.label + ' pending ' + p.side + ' fills ' + shortTime(p.fillsAt || p.signalAt) + '; it is not a fill.');
+    (ch.closed || []).filter((t) => t.sym === sym).forEach(addClosed);
+    (ch.open || []).filter((p) => p.sym === sym).forEach(addOpen);
+    (ch.pending || []).filter((p) => p.sym === sym).forEach((p) => {
+      notes.push('Pending ' + p.side + ' fills ' + shortTime(p.fillsAt || p.signalAt) + '; it is not a fill.');
     });
     return { annotations: out, notes };
   }
@@ -512,12 +450,12 @@ function refreshStatusText(state) {
     }));
   }
 
-  function chart(candlesIn, annotations, opts) {
-    const candles = normalizeBars(candlesIn);
-    if (!candles.length) return '<div class="empty">No closed candles available.</div>';
+  function chart(candlesIn, annotations) {
+    const bars = normalizeBars(candlesIn);
+    if (!bars.length) return '<div class="empty">No closed candles available.</div>';
     const W = 1040, H = 360, padL = 68, padR = 168, padT = 18, padB = 30;
-    const n = candles.length;
-    const prices = candles.flatMap((c) => [c.low, c.high]).concat(annotations.map((a) => a.price).filter(Number.isFinite));
+    const n = bars.length;
+    const prices = bars.flatMap((c) => [c.low, c.high]).concat(annotations.map((a) => a.price).filter(Number.isFinite));
     let lo = Math.min(...prices), hi = Math.max(...prices);
     const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
     const X = (i) => padL + (i / Math.max(1, n - 1)) * (W - padL - padR);
@@ -525,18 +463,18 @@ function refreshStatusText(state) {
     const idxOf = (t) => {
       let best = 0, bd = Infinity;
       const target = Date.parse(t);
-      for (let i = 0; i < n; i++) { const d = Math.abs(Date.parse(candles[i].t) - target); if (d < bd) { bd = d; best = i; } }
+      for (let i = 0; i < n; i++) { const d = Math.abs(Date.parse(bars[i].t) - target); if (d < bd) { bd = d; best = i; } }
       return best;
     };
     const bw = Math.max(2, Math.min(9, (W - padL - padR) / n * 0.62));
-    let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BTC/ETH 4H candles with paper trades">';
+    let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="4H candles with Chooser paper trades">';
     for (let g = 0; g <= 4; g++) {
       const p = lo + (hi - lo) * g / 4, y = Y(p);
       out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#1b2331"/>';
       out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#5f6b80" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">' + Math.round(p).toLocaleString('en-US') + '</text>';
     }
     for (let i = 0; i < n; i++) {
-      const c = candles[i], x = X(i), up = c.close >= c.open;
+      const c = bars[i], x = X(i), up = c.close >= c.open;
       const col = up ? '#3fd68f' : '#ff6b6b';
       out += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + Y(c.high).toFixed(1) + '" y2="' + Y(c.low).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
       const y1 = Y(Math.max(c.open, c.close)), y2 = Y(Math.min(c.open, c.close));
@@ -544,28 +482,28 @@ function refreshStatusText(state) {
     }
     for (let g = 0; g <= 4; g++) {
       const i = Math.round((n - 1) * g / 4), x = X(i);
-      out += '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" fill="#5f6b80" font-size="10" text-anchor="' + (g === 0 ? 'start' : g === 4 ? 'end' : 'middle') + '" font-family="ui-monospace,monospace">' + dayTime(candles[i].t) + '</text>';
+      const closeLabel = dayTime(new Date(Date.parse(bars[i].t) + H4).toISOString());
+      out += '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" fill="#5f6b80" font-size="10" text-anchor="' + (g === 0 ? 'start' : g === 4 ? 'end' : 'middle') + '" font-family="ui-monospace,monospace">' + closeLabel + '</text>';
     }
-    annotations.forEach((a, k) => {
-      const color = a.source === 'fixed4h' ? '#3fd68f' : a.source === 'daily' ? '#c084fc' : '#7aa2ff';
+    annotations.forEach((a) => {
+      const color = '#7aa2ff';
       const i = idxOf(a.t);
-      const num = k + 1;
       if (a.type === 'stop') {
         const j = idxOf(a.endT || a.t);
         out += '<line x1="' + X(Math.min(i, j)).toFixed(1) + '" x2="' + X(Math.max(i, j)).toFixed(1) + '" y1="' + Y(a.price).toFixed(1) + '" y2="' + Y(a.price).toFixed(1) + '" stroke="#ffb454" stroke-width="1.6" stroke-dasharray="6 4"/>';
         const lx = Math.max(X(i), X(j)) + 5, ly = Y(a.price);
         out += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="7.5" fill="#0a0d12" stroke="#ffb454" stroke-width="1.5"/>';
-        out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="#ffb454" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+        out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3.5).toFixed(1) + '" fill="#ffb454" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">S</text>';
       } else if (a.type === 'entry') {
         const y = Y(a.price), x = X(i);
         out += '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 7) + ' ' + (y + 6) + ' L' + (x - 7) + ' ' + (y + 6) + ' Z" fill="' + color + '" stroke="#0b0e13"/>';
         out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
-        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">E</text>';
       } else {
         const y = Y(a.price), x = X(i);
         out += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" fill="none" stroke="' + color + '" stroke-width="2"/>';
         out += '<circle cx="' + (x + 10) + '" cy="' + (y - 12) + '" r="7.5" fill="#0a0d12" stroke="' + color + '" stroke-width="1.5"/>';
-        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">' + num + '</text>';
+        out += '<text x="' + (x + 10) + '" y="' + (y - 8.5) + '" fill="' + color + '" font-size="9.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">X</text>';
       }
     });
     out += '</svg>';
@@ -573,118 +511,48 @@ function refreshStatusText(state) {
   }
 
   function annList(annotations, notes) {
-    const color = (s) => s === 'fixed4h' ? '#3fd68f' : s === 'daily' ? '#c084fc' : '#7aa2ff';
-    return '<div class="annlist">' + annotations.map((a, i) => {
+    if (!annotations.length && !notes.length) return '';
+    const rows = annotations.map((a) => {
       const when = a.type === 'stop' ? shortTime(a.t) + ' → ' + shortTime(a.endT) : shortTime(a.t);
-      return '<div class="ann"><span class="annnum" style="color:' + color(a.source) + ';border-color:' + color(a.source) + '">' + (i + 1) + '</span>' +
-        '<span class="anntxt"><b>' + esc(a.type.toUpperCase()) + '</b> ' + esc(a.label) + '<span class="anntime">' + esc(when) + '</span></span></div>';
-    }).join('') + '</div>' +
-    (notes && notes.length ? '<div class="fine" style="margin-top:8px">' + notes.map(esc).join('<br>') + '</div>' : '');
+      const letter = a.type === 'stop' ? 'S' : a.type === 'entry' ? 'E' : 'X';
+      return '<div class="ann"><span class="annnum">' + letter + '</span><span class="anntxt"><b>' + esc(a.type.toUpperCase()) + '</b> ' + esc(a.label) + '<span class="anntime">' + esc(when) + '</span></span></div>';
+    }).join('');
+    return (rows ? '<details class="markers"><summary>Trade markers on this chart</summary><div class="body"><div class="annlist">' + rows + '</div></div></details>' : '') +
+      (notes && notes.length ? '<div class="fine" style="margin-top:8px">' + notes.map(esc).join('<br>') + '</div>' : '');
   }
 
   function renderCharts() {
-    const src = accountSeries(state.account);
-    const label = src.label;
-    $('accountNote').textContent = label + ': ' + (src.open || []).length + ' open, ' + (src.closed || []).length + ' closed. ' +
-      'The audited ETH short appears in both Chooser and Fixed 4H with different sizes; only the selected account is drawn.';
     $('charts').innerHTML = ['BTC', 'ETH'].map((sym) => {
       const cd = candles() && candles().symbols ? candles().symbols[sym] : null;
       if (!cd || !cd.bars || !cd.bars.length) {
-        return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H price</h2><div class="meta">' + esc(label) + '</div></div>' +
+        return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H chart</h2><div class="meta">Chooser paper trades</div></div>' +
           '<div class="empty">Candle export unavailable for ' + esc(sym) + '. The chart is not drawn; this is not an empty market.</div></section>';
       }
-      const all = cd.bars;
-      const windowBars = all.slice(-CHART_BARS);
+      const windowBars = cd.bars.slice(-CHART_BARS);
       const firstT = Date.parse(windowBars[0].t);
       const lastT = Date.parse(windowBars[windowBars.length - 1].t) + H4;
-      const built = buildAnnotations(sym, state.account);
+      const built = buildAnnotations(sym);
       const inWindow = built.annotations.filter((a) => {
         const t = Date.parse(a.t);
         return t >= firstT - H4 && t <= lastT + H4;
       });
       const outside = built.annotations.length - inWindow.length;
       const notes = built.notes.slice();
-      if (outside) notes.push(outside + ' annotation(s) are outside the visible chart window; they are still in the account data.');
-      const legend = [
-        '<span><i class="l-' + state.account + '"></i>' + esc(label) + ' entry</span>',
-        '<span><i class="l-' + state.account + '"></i>' + esc(label) + ' exit</span>',
-        '<span><i class="l-stop"></i>stop (published)</span>',
-      ].join('');
-      const meta = windowBars.length + ' closed 4H candles · ' + dayTime(windowBars[0].t) + ' → ' + dayTime(windowBars[windowBars.length - 1].t);
-      return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H price</h2><div class="meta">' + esc(meta) + ' · ' + esc(label) + '</div></div>' +
-        chart(windowBars, inWindow, { sym }) +
-        '<div class="legend">' + legend + '</div>' + annList(inWindow, notes) +
-        '<div class="fine" style="margin-top:8px">Markers are filtered to <b>' + esc(label) + '</b>. Chooser markers come from <span class="kbd">chooser.json</span>, Fixed 4H from <span class="kbd">v2_4h.json</span>, Daily Core from <span class="kbd">v2.json</span>. ' +
-        'A closed trade without a published stop is shown without a stop line; nothing is inferred from the exit fill.</div></section>';
+      if (outside) notes.push(outside + ' marker(s) are outside the visible chart window; they remain in the account data.');
+      const meta = windowBars.length + ' closed 4H candles · ' + dayTime(new Date(firstT + H4).toISOString()) + ' → ' + dayTime(new Date(lastT).toISOString());
+      return '<section class="chartblock"><div class="charthead"><h2>' + esc(sym) + ' · 4H chart</h2><div class="meta">' + esc(meta) + '</div></div>' +
+        chart(windowBars, inWindow) +
+        '<div class="legend"><span><i class="l-chooser"></i>Chooser entry / exit</span><span><i class="l-stop"></i>stop (published)</span><span>E entry · X exit · S stop</span></div>' +
+        annList(inWindow, notes) +
+        '<div class="fine chartcaption">Same 4H candles the engine used, exported by the pipeline. Chooser paper trades only. Historical simulation, not a live exchange chart.</div></section>';
     }).join('');
-  }
-
-  function renderDiagnostics() {
-    const ch = chooser();
-    const cd = candles();
-    const st = dataStale();
-    const rows = [];
-    rows.push(['Chooser status', ch ? ch.status : 'missing']);
-    rows.push(['Chooser updated', shortTime(ch && ch.updatedAt)]);
-    rows.push(['Data current', st.stale ? 'NO — ' + st.reason : 'YES']);
-    rows.push(['Candle cutoff', cd ? shortTime(cd.cutoff) + ' (' + (cd.cutoffSource || '?') + ')' : 'missing']);
-    rows.push(['Candle export updated', shortTime(cd && cd.updatedAt)]);
-    for (const sym of ['BTC', 'ETH']) {
-      const m = symbolMismatch(sym);
-      rows.push([sym + ' agreement', m ? 'MISMATCH: chooser ' + shortTime(m.processed) + ' vs candles ' + shortTime(m.candle) : 'match']);
-    }
-    if (ch && ch.freshness) {
-      rows.push(['Freshness', ch.freshness.status || '—']);
-      const reasons = ch.freshness.reasons || ch.reasons || [];
-      if (reasons.length) rows.push(['Freshness details', reasons.join('; ')]);
-    }
-    if (ch && ch.observationProgress) {
-      for (const sym of ['BTC', 'ETH']) {
-        const p = ch.observationProgress[sym];
-        if (p) rows.push([sym + ' observations', p.observations + ' total · ' + p.entryEvaluated + ' entry-checked · ' + p.held + ' held · latest ' + shortTime(p.latestAt) + ' (' + (p.latestStrategy || 'NO_DATA') + ')']);
-      }
-    }
-    if (ch && ch.execution) {
-      rows.push(['Execution checkpoint', ch.execution.closedTrades + ' closed · ' + ch.execution.openPositions + ' open · ' + ch.execution.pendingEntries + ' pending · equity ' + money(ch.execution.finalEquity)]);
-    }
-    rows.push(['Signals payload', state.data.signals ? shortTime(state.data.signals.updatedAt) : 'missing']);
-    if (state.errors.length) rows.push(['Refresh errors', state.errors.join('; ')]);
-    $('diagnostics').innerHTML = '<div class="scroll"><table><tbody>' + rows.map(([k, v]) =>
-      '<tr><td class="muted">' + esc(k) + '</td><td class="n">' + esc(v) + '</td></tr>').join('') + '</tbody></table></div>' +
-      '<div class="fine" style="margin-top:8px">Diagnostics are read-only. The full journal and all decisions are on <a href="history.html">Accounts &amp; history</a>; ' +
-      '<a href="signals.html">Signals Engine detail</a> and <a href="signal-status.html">Feed status</a> remain separate. ' +
-      '<a href="preview.html">Chart preview (historical snapshot)</a> is static and not live.</div>';
-  }
-
-  function renderRulebook() {
-    const R = (chooser() && chooser().chooserRules) || {};
-    const rows = [
-      ['DONCHIAN_4H · trend', 'Signs all equal and non-zero', 'daily px vs SMA200 = daily SMA50 vs SMA200 = 4H slope = 4H px vs SMA200'],
-      ['DONCHIAN_4H · trend', '|4H SMA200 24-bar slope|', '>= ' + pct(R.trendSlopeMin === undefined ? 0.0015 : R.trendSlopeMin)],
-      ['DONCHIAN_4H · trend', '|daily close / daily SMA200 − 1|', '>= ' + pct(R.trendDailyDistMin === undefined ? 0.02 : R.trendDailyDistMin)],
-      ['DONCHIAN_4H · trend', 'directionality20', '>= ' + (R.trendDirectionalityMin === undefined ? 0.35 : R.trendDirectionalityMin)],
-      ['DONCHIAN_4H · trend', 'ATR%', pct(R.trendAtrMin === undefined ? 0.006 : R.trendAtrMin) + ' … ' + pct(R.trendAtrMax === undefined ? 0.06 : R.trendAtrMax)],
-      ['DONCHIAN_4H · trend', 'ATR rank100', '>= 15%'],
-      ['FAILED_BREAKOUT_REVERSAL · chop', 'Signs not all aligned', '—'],
-      ['FAILED_BREAKOUT_REVERSAL · chop', '|4H SMA200 24-bar slope|', '< ' + pct(R.chopSlopeMax === undefined ? 0.01 : R.chopSlopeMax)],
-      ['FAILED_BREAKOUT_REVERSAL · chop', 'directionality20', '<= ' + (R.chopDirectionalityMax === undefined ? 0.45 : R.chopDirectionalityMax)],
-      ['FAILED_BREAKOUT_REVERSAL · chop', '|4H close / 4H SMA200 − 1|', '<= ' + pct(R.chopNearSmaMax === undefined ? 0.06 : R.chopNearSmaMax)],
-      ['FAILED_BREAKOUT_REVERSAL · chop', 'ATR%', pct(R.chopAtrMin === undefined ? 0.008 : R.chopAtrMin) + ' … ' + pct(R.chopAtrMax === undefined ? 0.06 : R.chopAtrMax)],
-      ['FAILED_BREAKOUT_REVERSAL · chop', 'ATR rank100', '5% … 85%'],
-      ['NO_TRADE', 'Neither branch matches', '—'],
-    ];
-    $('rulebook').innerHTML = '<div class="fine" style="margin-bottom:8px">Data gate: ≥225 closed 4H bars, ≥200 closed daily bars, 4H close age ≤4h, daily close age ≤24h. Insufficient or stale data is published as <span class="kbd">NO_DATA</span>/<span class="kbd">STALE</span>, never as a market NO_TRADE.</div>' +
-      '<div class="scroll"><table><thead><tr><th>Branch</th><th>Condition</th><th>Threshold</th></tr></thead><tbody>' +
-      rows.map(([b, c, t]) => '<tr><td>' + esc(b) + '</td><td>' + esc(c) + '</td><td class="n">' + esc(t) + '</td></tr>').join('') +
-      '</tbody></table></div>' +
-      '<div class="fine" style="margin-top:8px">Branch order: trend first, chop second, otherwise NO_TRADE. The chooser never calls an entry detector; the selected strategy’s own gate/entry filter still runs and may return NO_SIGNAL.</div>';
   }
 
   function renderFoot() {
     const ch = chooser();
-    $('foot').textContent = 'Paper only · read-only · no orders, no model calls. Data: chooser ' + shortTime(ch && ch.updatedAt) +
-      ', candles ' + shortTime(candles() && candles().updatedAt) + '. This page refreshes from published JSON; it is not a live exchange feed. ' +
-      'Historical snapshots and replays are labelled as such.';
+    $('foot').textContent = 'Paper only · read-only · no orders, no model calls. Chooser ' + shortTime(ch && ch.updatedAt) +
+      ' · candles ' + shortTime(candles() && candles().updatedAt) +
+      '. This page refreshes every 60 seconds from published JSON. Fixed 4H, Daily Core and the full journal are on Accounts & history.';
   }
 
   function render() {
@@ -692,18 +560,9 @@ function refreshStatusText(state) {
     renderTopNote();
     renderCards();
     renderCharts();
-    renderDiagnostics();
-    renderRulebook();
     renderFoot();
   }
 
-  document.querySelectorAll('#accountBar [data-account]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.account = btn.getAttribute('data-account');
-      document.querySelectorAll('#accountBar [data-account]').forEach((b) => b.classList.toggle('active', b === btn));
-      renderCharts();
-    });
-  });
   $('refresh').addEventListener('click', () => refreshPublished());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') refreshPublished();

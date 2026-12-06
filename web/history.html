@@ -17,7 +17,7 @@
     <div style="text-align:right">
       <span class="badge" id="dataBadge">LOADING</span>
       <div class="sub" id="refreshed"></div>
-      <div style="margin-top:7px"><a class="btn" href="index.html">← Chart-first dashboard</a></div>
+      <div style="margin-top:7px"><a class="btn" href="index.html">← Dashboard</a></div>
     </div>
   </div>
 </header>
@@ -151,7 +151,7 @@
       for (const p of d.open || []) rows.push({ account: a.name, p });
     }
     $('openPositions').innerHTML = positionTable(rows) +
-      '<div class="fine" style="margin-top:8px">The same audited ETH short can exist in both the Chooser and Fixed 4H accounts with different size and risk. They are separate accounts; the chart-first page draws only the selected one, so the trade is not double-counted.</div>';
+      '<div class="fine" style="margin-top:8px">The same audited ETH short can exist in both the Chooser and Fixed 4H accounts with different size and risk. They are separate accounts; the main dashboard draws the Chooser account only, so the trade is not double-counted.</div>';
   }
 
   function renderClosed() {
