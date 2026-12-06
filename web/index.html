@@ -293,10 +293,10 @@ function refreshStatusText(state) {
   function entryLabel(entry) {
     if (!entry) return '—';
     switch (String(entry.status || '').toUpperCase()) {
-      case 'HELD_POSITION': return 'Skipped — position open';
+      case 'HELD_POSITION': return 'Skipped — trade open';
       case 'HELD_PENDING': return 'Skipped — entry pending';
-      case 'NO_DATA': return 'Not checked — data problem';
-      case 'NO_TRADE': return 'Not checked — no-trade regime';
+      case 'NO_DATA': return 'Not checked — no data';
+      case 'NO_TRADE': return 'Not checked — no trade';
       case 'EVALUATED':
         return entry.result === 'NO_SIGNAL' || entry.result == null
           ? 'Checked — no entry'
@@ -377,7 +377,7 @@ function refreshStatusText(state) {
       : 'No observation recorded yet.';
 
     const posValue = pos
-      ? pos.side + ' ' + fmt(pos.qty, 4) + ' ' + pos.sym + ' @ ' + money(pos.entry)
+      ? pos.side + ' ' + pos.sym + ' @ ' + money(pos.entry)
       : pend
         ? 'Queued ' + pend.side
         : 'Flat';
