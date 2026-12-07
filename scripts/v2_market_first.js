@@ -35,6 +35,8 @@ const { loadBars } = require('./v2_backtest');
 const { dailyGateFactory, dualGateStrat } = require('./v2_timeframes');
 const { failedBreakoutStrat } = require('./v2_failedbreakout');
 const { pullbackTrendStrat } = require('./v2_pullback');
+const { squeezeBreakoutStrat } = require('./v2_squeeze');
+const { rangeFadeStrat } = require('./v2_rangefade');
 const { buildMarketContext, selectFromMarket, H4 } = require('./v2_market_context');
 
 function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
@@ -42,6 +44,8 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
     makeDonchian = (b, i) => dualGateStrat(sym)(b, i),
     makeReversal = (b, i) => failedBreakoutStrat(b, i, dailyGateFactory(sym)),
     makePullback = (b, i) => pullbackTrendStrat(b, i, dailyGateFactory(sym)),
+    makeSqueeze = (b, i) => squeezeBreakoutStrat(b, i),
+    makeRangeFade = (b, i) => rangeFadeStrat(b, i),
     buildContext = buildMarketContext,
     select = selectFromMarket,
     dailyBars = loadBars(sym, '1d'),
@@ -54,6 +58,8 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
     FAILED_BREAKOUT_REVERSAL: makeReversal(bars, ind),
   };
   if (typeof makePullback === 'function') strategies.PULLBACK_TREND = makePullback(bars, ind);
+  if (typeof makeSqueeze === 'function') strategies.SQUEEZE_BREAKOUT = makeSqueeze(bars, ind);
+  if (typeof makeRangeFade === 'function') strategies.RANGE_FADE = makeRangeFade(bars, ind);
 
   const observations = [];
   const byIndex = new Map();

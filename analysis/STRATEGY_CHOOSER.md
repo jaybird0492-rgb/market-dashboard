@@ -10,6 +10,9 @@ Chooser version: **`chooser@2026-11-29-v1`** (v1 binary rules, archived)
 Scored chooser: **`chooser@2026-12-07-v2`** — see
 `analysis/STRATEGY_CHOOSER_V2.md` for the 0–100 scoring layer and
 `PULLBACK_TREND`.
+Current: **`chooser@2026-12-07-v3`** — see
+`analysis/STRATEGY_CHOOSER_V3.md` for the v3 scoring components that add
+`SQUEEZE_BREAKOUT` and `RANGE_FADE`.
 Pre-registered: **2026-11-29**, before the first forward chooser decision.
 Scoring pre-registered: **2026-12-07**, before the first v2 forward decision.
 Code: `scripts/v2_chooser.js` (pure context + choice),

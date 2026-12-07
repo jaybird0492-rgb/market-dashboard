@@ -22,11 +22,19 @@ const require = createRequire(import.meta.url);
 const {
   MIN_SCORE,
   TIE_BAND,
+  SCORING_VERSION,
   STRATEGIES,
+  DEFAULT_ENABLED,
+  normalizeEnabled,
   scoreStrategies,
   selectScored,
   trendAgreement,
   trendDirection,
+  scoreDonchian,
+  scorePullback,
+  scoreReversal,
+  scoreSqueeze,
+  scoreRangeFade,
 } = require('../scripts/v2_scores.js');
 const { PULLBACK, pullbackSetupAt, pullbackTrendStrat } = require('../scripts/v2_pullback.js');
 const { makeChooserStrat } = require('../scripts/v2_chooser_strat.js');
@@ -124,6 +132,41 @@ test('selection picks the highest score only when it clears the threshold', () =
   // Exactly at the threshold is enough; one point above is not.
   assert.equal(selectScored(TREND, { minScore: trend.chosenScore }).strategy, 'DONCHIAN_4H');
   assert.equal(selectScored(TREND, { minScore: trend.chosenScore + 1 }).strategy, 'NO_TRADE');
+});
+
+test('v3 scores all five selectable strategies; new sleeves have own components', () => {
+  const scored = scoreStrategies(TREND);
+  assert.deepEqual(Object.keys(scored).sort(), [...STRATEGIES].sort());
+  for (const name of STRATEGIES) {
+    const s = scored[name];
+    assert.ok(Number.isInteger(s.score), `${name} score must be an integer`);
+    assert.ok(s.score >= 0 && s.score <= 100, `${name} score out of bounds: ${s.score}`);
+    assert.ok(Math.abs(Object.values(s.components).reduce((a, b) => a + b, 0) - s.score) <= 1, `${name} components do not add up`);
+  }
+
+  // The two new sleeves are scored, not hard-coded to zero, in their regimes.
+  assert.ok(Number.isFinite(scored.SQUEEZE_BREAKOUT.score));
+  assert.ok(Number.isFinite(scored.RANGE_FADE.score));
+  assert.equal(scored.RANGE_FADE.score, 0, 'range fade is a chop/weak-trend sleeve and cannot score in a trend');
+
+  // The squeeze score is driven by compression and tight bandwidth.
+  const tight = scoreSqueeze({ ...TREND, atrRank100: 0.10, atrPct: 0.008, range20Pct: 0.005, directionality20: 0.10 });
+  const loose = scoreSqueeze({ ...TREND, atrRank100: 0.50, atrPct: 0.02, range20Pct: 0.08, directionality20: 0.70 });
+  assert.ok(tight.score > loose.score, 'the tighter the compression, the better the squeeze score');
+  assert.equal(scoreSqueeze({ ...TREND, atrRank100: 0.80 }).score, 0, 'an expanding-volatility context is not a squeeze');
+});
+
+test('disabling the new sleeves restores the previous v2-style selection', () => {
+  const disabled = selectScored(TREND, {
+    enabled: { ...DEFAULT_ENABLED, SQUEEZE_BREAKOUT: false, RANGE_FADE: false },
+  });
+  assert.deepEqual(Object.keys(disabled.scores).sort(), ['DONCHIAN_4H', 'FAILED_BREAKOUT_REVERSAL', 'PULLBACK_TREND']);
+  assert.equal(disabled.strategy, 'DONCHIAN_4H');
+  assert.equal(disabled.scoringVersion, 'chooser-scoring@2026-12-07-v2');
+
+  const onlyDonchian = selectScored(TREND, { enabled: { DONCHIAN_4H: true, PULLBACK_TREND: false, FAILED_BREAKOUT_REVERSAL: false, SQUEEZE_BREAKOUT: false, RANGE_FADE: false } });
+  assert.deepEqual(Object.keys(onlyDonchian.scores), ['DONCHIAN_4H']);
+  assert.equal(onlyDonchian.strategy, 'DONCHIAN_4H');
 });
 
 test('near ties are published without changing the deterministic winner', () => {
@@ -267,7 +310,7 @@ test('a high score only makes a strategy eligible; its own entry rule still deci
   const rec = strat.lastDecision();
   assert.equal(rec.strategy, 'DONCHIAN_4H');
   assert.equal(rec.entryResult, 'NO_SIGNAL');
-  assert.equal(rec.scoringVersion, 'chooser-scoring@2026-12-07-v1');
+  assert.equal(rec.scoringVersion, 'chooser-scoring@2026-12-07-v2');
   assert.ok(rec.scores);
   assert.equal(rec.chosenScore, rec.scores.DONCHIAN_4H);
   assert.equal(calls.don.length, 1);

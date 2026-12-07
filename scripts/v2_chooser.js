@@ -28,7 +28,8 @@
 //   chooseStrategy(context) -> { strategy, outcome, reason_code, reason,
 //                                contextSummary }
 //   strategy: 'DONCHIAN_4H' | 'PULLBACK_TREND' |
-//             'FAILED_BREAKOUT_REVERSAL' | 'NO_TRADE'
+//             'FAILED_BREAKOUT_REVERSAL' | 'SQUEEZE_BREAKOUT' |
+//             'RANGE_FADE' | 'NO_TRADE'
 //   outcome : 'SELECTED' | 'NO_TRADE'
 //
 // The selected strategy's own entry filters still run afterwards. A selected
@@ -39,12 +40,11 @@ const { smaArr, atrArr, priorHigh, priorLow } = require('./v2_backtest');
 const H4 = 144e5;
 const DAY = 864e5;
 
-const CHOOSER_VERSION = 'chooser@2026-12-07-v2';
+const CHOOSER_VERSION = 'chooser@2026-12-07-v3';
 const CHOOSER_V1_VERSION = 'chooser@2026-11-29-v1';
 
 const RULES = Object.freeze({
   version: CHOOSER_VERSION,
-
   // Data sufficiency (closed bars only).
   min4hBars: 225, // 200 for SMA200 + 24 for its slope + 1
   minDailyBars: 200,
@@ -194,6 +194,8 @@ function buildChooserContext({ sym, bars4h, bars1d, utcMs }) {
     range20Pct,
     ret20Pct,
     directionality20: range20Pct !== null && range20Pct > 0 ? Math.abs(ret20Pct) / range20Pct : null,
+    rangePos20: range20Pct !== null && range20Pct > 0 ? ((last.close - lo20) / (hi20 - lo20)) : null,
+    edgeProximity20: range20Pct !== null && range20Pct > 0 ? Math.min((last.close - lo20) / (hi20 - lo20), (hi20 - last.close) / (hi20 - lo20)) : null,
     vol20: stdev(rets20),
     dailyClose: dLast.close,
     dailySma50: dSma50,
@@ -208,6 +210,8 @@ function buildChooserContext({ sym, bars4h, bars1d, utcMs }) {
     && ctx.directionality20 !== null
     && ctx.sma20_4h !== null
     && ctx.closeOverSma20Pct !== null
+    && ctx.rangePos20 !== null
+    && ctx.edgeProximity20 !== null
     && ctx.dailySma200 !== null
     && ctx.dailyCloseOverSma200Pct !== null
     && ctx.dailySma50OverSma200Pct !== null;
@@ -230,6 +234,8 @@ function chooserContextSummary(c) {
     closeOverSma20Pct: c.closeOverSma20Pct ?? null,
     dailyCloseOverSma200Pct: c.dailyCloseOverSma200Pct ?? null,
     dailySma50OverSma200Pct: c.dailySma50OverSma200Pct ?? null,
+    rangePos20: c.rangePos20 ?? null,
+    edgeProximity20: c.edgeProximity20 ?? null,
     utcDay: c.utcDay ?? null,
     utcHour: c.utcHour ?? null,
     h4Bars: c.freshness ? c.freshness.h4Bars : null,

@@ -9,14 +9,19 @@ on forward results.
 Supersedes the v1 choice layer in `analysis/STRATEGY_CHOOSER.md`. The v1 binary
 rules and their forward decision log are kept for audit; they are not rewritten.
 
-- Scoring version: **`chooser-scoring@2026-12-07-v1`**
-- Chooser version: **`chooser@2026-12-07-v2`**
+> **v3:** `analysis/STRATEGY_CHOOSER_V3.md` registers the chooser
+> `chooser@2026-12-07-v3`, scoring `chooser-scoring@2026-12-07-v2`, and the
+> scoring components for the squeeze and range-fade sleeves described below.
+> This document remains the v2 pre-registration record.
+
+- Scoring version: **`chooser-scoring@2026-12-07-v1`** (v2), **`chooser-scoring@2026-12-07-v2`** in v3
+- Chooser version: **`chooser@2026-12-07-v2`** → v3 **`chooser@2026-12-07-v3`**
 - v1 chooser version (archived): `chooser@2026-11-29-v1`
 - Pullback version: **`pullback-trend@2026-12-07-v1`**
-- Squeeze version: **`squeeze-breakout@2026-12-07-v1`** (standalone, not yet
-  selectable)
-- Range-fade version: **`range-fade@2026-12-07-v1`** (standalone, not yet
-  selectable)
+- Squeeze version: **`squeeze-breakout@2026-12-07-v1`** (standalone, now scored in
+  v3 via `chooser@2026-12-07-v3`).
+- Range-fade version: **`range-fade@2026-12-07-v1`** (standalone, now scored in
+  v3 via `chooser@2026-12-07-v3`).
 - Forward start (unchanged account): **2026-11-29T00:00:00Z** (first 4H bar
   evaluated; decision at its 04:00Z close)
 - Scoring pre-registration: **2026-12-07**, before any v2 forward decision
@@ -148,7 +153,10 @@ Stop and exits are not changed by this strategy:
 
 ## 5. Selection
 
-- Compute all three scores from the same context.
+- Compute all five scores from the same context (v3): `DONCHIAN_4H`,
+  `PULLBACK_TREND`, `FAILED_BREAKOUT_REVERSAL`, `SQUEEZE_BREAKOUT`, and
+  `RANGE_FADE`. See `analysis/STRATEGY_CHOOSER_V3.md` for the frozen components
+  of the two new sleeves.
 - Rank by score; exact ties break deterministically in this order:
   `DONCHIAN_4H`, `PULLBACK_TREND`, `FAILED_BREAKOUT_REVERSAL`.
 - Select the top strategy only if its score is **at least 65** (the default
@@ -171,7 +179,9 @@ Stop and exits are not changed by this strategy:
 - Scoring v2 is a rule change, not a silent rewrite. The account keeps its
   original 2026-11-29 start and continuous equity, but the v1 decision log is
   archived under `supersededDecisionLog` in the state file and is not rewritten.
-  The published decision log starts fresh for `chooser@2026-12-07-v2`.
+  The published decision log starts fresh for `chooser@2026-12-07-v2`. In v3
+  (`chooser@2026-12-07-v3`) the log starts fresh for the v3 version; the v2 log
+  is archived under `supersededDecisionLog`.
 - `PULLBACK_TREND` has a separate standalone paper account
   (`scripts/v2_paper_pullback.js`) writing only
   `data/v2/paper_pullback_state.json` and
@@ -189,8 +199,9 @@ Stop and exits are not changed by this strategy:
 
 ## 7. Standalone pre-registration: volatility-squeeze breakout (2026-12-07)
 
-Frozen before the first forward trade. The strategy is **not selectable** by the
-chooser yet; it must build its own forward record first.
+Frozen before the first forward trade. The strategy was **not selectable** by the
+chooser yet; it must build its own forward record first. (It has since built one
+as a standalone account and is now selectable in v3; see the v3 doc.)
 
 - Version: `squeeze-breakout@2026-12-07-v1`.
 - Timeframe: closed 4H bars, BTC and ETH, one shared paper account.
@@ -211,8 +222,9 @@ chooser yet; it must build its own forward record first.
 
 ## 8. Standalone pre-registration: range fade (2026-12-07)
 
-Frozen before the first forward trade. The strategy is **not selectable** by the
-chooser yet; it must build its own forward record first.
+Frozen before the first forward trade. The strategy was **not selectable** by the
+chooser yet; it must build its own forward record first. (It has since built one
+as a standalone account and is now selectable in v3; see the v3 doc.)
 
 - Version: `range-fade@2026-12-07-v1`.
 - Timeframe: closed 4H bars, BTC and ETH, one shared paper account.
@@ -235,11 +247,12 @@ chooser yet; it must build its own forward record first.
 
 ## 9. What is deliberately not enabled yet
 
-Volatility-squeeze breakout and range fade are implemented as standalone paper
-accounts but remain unselectable until each has a forward record. Enabling
-either in the chooser requires a new pre-registered scoring component, a
-separate decision-log version, and its own tests; it must not silently change
-the current v2 replay.
+Volatility-squeeze breakout and range fade were implemented as standalone paper
+accounts and are now selectable in v3 (`chooser@2026-12-07-v3`). Before enabling,
+each required a new pre-registered scoring component and a new decision-log version
+to be frozen; that pre-registration is recorded in
+`analysis/STRATEGY_CHOOSER_V3.md`. They must still build forward records before
+their results are judged.
 
 ## 10. Verification
 

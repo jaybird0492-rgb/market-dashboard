@@ -52,8 +52,8 @@ const {
   buildChooserContext,
   chooserContextSummary,
 } = require('./v2_chooser');
-const { MIN_SCORE, TIE_BAND, SCORING_VERSION } = require('./v2_scores');
-const { makeChooserStrat, CHOOSER_STRATEGIES } = require('./v2_chooser_strat');
+const { MIN_SCORE, TIE_BAND, SCORING_VERSION, DEFAULT_ENABLED, STRATEGIES } = require('./v2_scores');
+const { makeChooserStrat, CHOOSER_STRATEGIES, normalizeEnabled } = require('./v2_chooser_strat');
 
 const LIVE_DIR = path.join(__dirname, '..', 'data', 'live');
 const STATE_PATH = path.join(__dirname, '..', 'data', 'v2', 'chooser_state.json');
@@ -367,11 +367,13 @@ function buildChooserPayload({
   added,
   runMeta = {},
   scoring = true,
+  minScore = MIN_SCORE,
+  enabled = DEFAULT_ENABLED,
   decisionLogReset = null,
 }) {
   const payload = buildPayload(res, {
-    strategy: 'Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs NO_TRADE (paper only)',
-    rules: 'Chooser v2: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy\'s own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.',
+    strategy: 'Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs SQUEEZE_BREAKOUT vs RANGE_FADE vs NO_TRADE (paper only)',
+    rules: 'Chooser v3: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65, configurable); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy\'s own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. SQUEEZE_BREAKOUT = 6 closed bars of ATR%/bandwidth compression then close beyond the prior 10-bar range; exit on opposite 10-bar channel or 180 bars. RANGE_FADE = weak trend + close near a 40-60 bar range edge + rejection candle; exit at range midpoint or 120 bars. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.',
     paperStart: new Date(startMs).toISOString(),
     startEquity: START_EQUITY,
     killRule: 'Experimental, unvalidated. Review at 30 closed trades; halt if drawdown > 25% or 15 consecutive losers. No retuning on forward results.',
@@ -388,13 +390,13 @@ function buildChooserPayload({
       scoring: {
         version: scoring ? SCORING_VERSION : null,
         mode: scoring ? 'scored' : 'binary',
-        minScore: scoring ? MIN_SCORE : null,
+        minScore: scoring ? minScore : null,
         tieBand: TIE_BAND,
-        strategies: CHOOSER_STRATEGIES.filter((s) => s !== 'NO_TRADE'),
+        strategies: scoring ? STRATEGIES.filter((s) => enabled[s] !== false) : null,
         note: 'Every selectable strategy is scored 0-100 from the same closed-bar context. The highest score at or above minScore is selected; near-ties are published. A score only makes a strategy eligible - its own entry rules still have to fire.',
       },
       decisionLogReset,
-      preRegistration: scoring ? 'analysis/STRATEGY_CHOOSER_V2.md' : 'analysis/STRATEGY_CHOOSER.md',
+      preRegistration: scoring ? 'analysis/STRATEGY_CHOOSER_V3.md' : 'analysis/STRATEGY_CHOOSER.md',
       universe: ['BTC', 'ETH'],
       timeframe: '4H',
       costs: { ...FUT },
@@ -496,6 +498,8 @@ function runChooser({
   previousState = null,
   strategyFactory = null,
   scoring = true,
+  enabled = DEFAULT_ENABLED,
+  minScore = MIN_SCORE,
   runMeta = {},
 } = {}) {
   const freshness = freshnessReport({ barsBySym, dailyBySym, now, fileMtimes });
@@ -533,7 +537,12 @@ function runChooser({
       return s;
     }
     : (sym, bars, ind) => {
-      const s = makeChooserStrat(sym, bars, ind, { dailyBars: dailyBySym[sym], scoring: effectiveScoring });
+      const s = makeChooserStrat(sym, bars, ind, {
+        dailyBars: dailyBySym[sym],
+        scoring: effectiveScoring,
+        enabled,
+        minScore,
+      });
       strategies[sym] = s;
       return s;
     };
@@ -835,7 +844,29 @@ function main() {
 
   const previousState = readJson(STATE_PATH, null);
   const scoring = !process.argv.includes('--binary');
-  const out = runChooser({ now, barsBySym, dailyBySym, fileMtimes, previousState, scoring });
+  const enabledOverride = process.argv.includes('--enable-all')
+    ? DEFAULT_ENABLED
+    : (() => {
+      const next = { ...DEFAULT_ENABLED };
+      const raw = argValue('--disable');
+      if (raw) for (const s of raw.split(',').map((x) => x.trim()).filter(Boolean)) next[s] = false;
+      const rawAll = argValue('--enable');
+      if (rawAll) for (const s of STRATEGIES) next[s] = rawAll.split(',').map((x) => x.trim()).includes(s);
+      const rawOnly = argValue('--only');
+      if (rawOnly) for (const s of STRATEGIES) next[s] = rawOnly.split(',').map((x) => x.trim()).includes(s);
+      return next;
+    })();
+  const minScoreOverride = argValue('--min-score');
+  const out = runChooser({
+    now,
+    barsBySym,
+    dailyBySym,
+    fileMtimes,
+    previousState,
+    scoring,
+    enabled: enabledOverride,
+    minScore: minScoreOverride !== null ? Number(minScoreOverride) : MIN_SCORE,
+  });
   if (out.status !== 'OK') {
     console.error('STALE_DATA');
     printFreshness(out.freshness);

@@ -6,13 +6,19 @@
 // market context and lets the best one win if it clears a threshold.
 //
 // Contract:
-//   scoreStrategies(context) -> {
+//   scoreStrategies(context, { enabled }) -> {
 //     DONCHIAN_4H: { score, components },
 //     PULLBACK_TREND: { score, components },
 //     FAILED_BREAKOUT_REVERSAL: { score, components },
+//     SQUEEZE_BREAKOUT: { score, components },
+//     RANGE_FADE: { score, components },
 //   }
-//   selectScored(context, { minScore }) -> same shape as chooseStrategy() in
-//     v2_chooser.js, plus:
+//   `enabled` is a map of strategy -> boolean. A false entry removes that
+//   strategy from scoring and selection, which is how a sleeve is disabled
+//   without changing the code or the other scores.
+//
+//   selectScored(context, { minScore, enabled }) -> same shape as
+//     chooseStrategy() in v2_chooser.js, plus:
 //       scores        { strategy: integer 0..100 }
 //       scoreDetails  { strategy: { component: number } }
 //       chosenScore   integer
@@ -28,32 +34,66 @@
 //   - Scores are integer 0..100. Components are rounded to one decimal so a
 //     published score can be audited back to its parts.
 //
-// Frozen scoring v1 — registered 2026-12-07 in analysis/STRATEGY_CHOOSER_V2.md
-// before any v2 forward decision. Do not retune on forward results.
+// Frozen scoring v2 — registered 2026-12-07 in analysis/STRATEGY_CHOOSER_V3.md
+// before any v3 forward decision. Do not retune on forward results.
 
 const { chooserContextSummary } = require('./v2_chooser');
 
-const SCORING_VERSION = 'chooser-scoring@2026-12-07-v1';
+const SCORING_VERSION = 'chooser-scoring@2026-12-07-v2';
 const MIN_SCORE = 65;
 const TIE_BAND = 5;
 
-const STRATEGIES = Object.freeze(['DONCHIAN_4H', 'PULLBACK_TREND', 'FAILED_BREAKOUT_REVERSAL']);
+const STRATEGIES = Object.freeze([
+  'DONCHIAN_4H',
+  'PULLBACK_TREND',
+  'FAILED_BREAKOUT_REVERSAL',
+  'SQUEEZE_BREAKOUT',
+  'RANGE_FADE',
+]);
+
+// Config switch: set any strategy to false to remove it from scoring and
+// selection. The defaults enable all five. A caller may override the whole map
+// or just the entries it wants to change.
+const DEFAULT_ENABLED = Object.freeze({
+  DONCHIAN_4H: true,
+  PULLBACK_TREND: true,
+  FAILED_BREAKOUT_REVERSAL: true,
+  SQUEEZE_BREAKOUT: true,
+  RANGE_FADE: true,
+});
 
 // Deterministic tie-break: the incumbent Donchian layer wins an exact tie,
-// then the pullback layer, then the reversal sleeve. Near-ties are logged.
-const PRIORITY = Object.freeze({ DONCHIAN_4H: 0, PULLBACK_TREND: 1, FAILED_BREAKOUT_REVERSAL: 2 });
+// then pullback, then the reversal sleeve, then the two newer sleeves in the
+// order they were registered. Near-ties are logged.
+const PRIORITY = Object.freeze({
+  DONCHIAN_4H: 0,
+  PULLBACK_TREND: 1,
+  FAILED_BREAKOUT_REVERSAL: 2,
+  SQUEEZE_BREAKOUT: 3,
+  RANGE_FADE: 4,
+});
 
 const REGIME_CODE = Object.freeze({
   DONCHIAN_4H: 'TREND_ALIGNED',
   PULLBACK_TREND: 'PULLBACK_IN_TREND',
   FAILED_BREAKOUT_REVERSAL: 'RANGE_CHOP',
+  SQUEEZE_BREAKOUT: 'VOLATILITY_SQUEEZE',
+  RANGE_FADE: 'RANGE_EDGE',
 });
 
 const REGIME_TEXT = Object.freeze({
   DONCHIAN_4H: 'trend-following breakout regime',
   PULLBACK_TREND: 'trend continuation after a pullback',
   FAILED_BREAKOUT_REVERSAL: 'range / mean-reversion regime',
+  SQUEEZE_BREAKOUT: 'volatility compression before a breakout',
+  RANGE_FADE: 'range edge fade in a weak trend',
 });
+
+function normalizeEnabled(enabled) {
+  const out = {};
+  for (const s of STRATEGIES) out[s] = !(enabled && enabled[s] === false);
+  return out;
+}
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const num = (v) => (Number.isFinite(v) ? v : null);
@@ -113,6 +153,8 @@ function trendDirection(c) {
 const ZERO_PULLBACK = Object.freeze({ alignment: 0, proximityToSma20: 0, trendIntegrity: 0, volatility: 0 });
 const ZERO_REVERSAL = Object.freeze({ nonTrend: 0, flatSlope: 0, lowDirectionality: 0, nearMean: 0, volatility: 0 });
 const ZERO_DONCHIAN = Object.freeze({ alignment: 0, slope: 0, directionality: 0, dailyDistance: 0, volatility: 0 });
+const ZERO_SQUEEZE = Object.freeze({ compression: 0, bandwidth: 0, lowDirectionality: 0 });
+const ZERO_RANGE_FADE = Object.freeze({ nonTrend: 0, flatSlope: 0, nearEdge: 0, nearMean: 0, volatility: 0 });
 
 // --- DONCHIAN_4H -----------------------------------------------------------
 // Ideal: all four trend signs agree, the move is directional, price is a
@@ -166,40 +208,87 @@ function scoreReversal(c) {
   return { score: Math.round(nonTrend + flat + direction + near + vol), components, aligned: false, direction: 0 };
 }
 
-function scoreStrategies(c) {
+// --- SQUEEZE_BREAKOUT ------------------------------------------------------
+// Ideal: volatility is compressed relative to its own recent history, the
+// 20-bar range is tight in ATR units, and the market has not already run. The
+// breakout itself is the entry detector's job; this score only asks whether a
+// squeeze regime is present.
+// 55 compression + 25 tight bandwidth + 20 low directionality.
+function scoreSqueeze(c) {
+  const rank = num(c.atrRank100);
+  // An expanding-volatility context is not a squeeze. Hard gate so this sleeve
+  // cannot outrank a trend or range strategy on the same bar.
+  if (rank === null || rank > 0.75) return { score: 0, components: { ...ZERO_SQUEEZE }, aligned: false, direction: 0 };
+
+  const compression = 55 * (1 - ramp(rank, 0.15, 0.60));
+  const atr = num(c.atrPct);
+  const ratio = atr !== null && atr > 0 && Number.isFinite(c.range20Pct) ? c.range20Pct / atr : null;
+  const bandwidth = ratio === null ? 0 : 25 * (1 - ramp(ratio, 4, 12));
+  const direction = 20 * (1 - ramp(c.directionality20, 0.15, 0.55));
+  const components = { compression: r1(compression), bandwidth: r1(bandwidth), lowDirectionality: r1(direction) };
+  return { score: Math.round(compression + bandwidth + direction), components, aligned: false, direction: 0 };
+}
+
+// --- RANGE_FADE ------------------------------------------------------------
+// Ideal: no aligned trend, a flat 4H slope, price pressed against the edge of
+// its 20-bar range, near its 4H mean, with enough (but not extreme) volatility.
+// 30 non-trend + 20 flat slope + 30 near edge + 10 near mean + 10 vol.
+function scoreRangeFade(c) {
+  const agree = trendAgreement(c);
+  // A fade score in a trending context is a false match. Return zero so it can
+  // never outrank a trend strategy on the same bar.
+  if (agree >= 3) return { score: 0, components: { ...ZERO_RANGE_FADE }, aligned: false, direction: 0 };
+
+  const edge = num(c.edgeProximity20);
+  const nonTrend = 30;
+  const flat = 20 * (1 - ramp(Math.abs(c.sma200Slope24Pct), 0.002, 0.012));
+  const nearEdge = edge === null ? 0 : 30 * (1 - ramp(edge, 0.10, 0.40));
+  const nearMean = 10 * (1 - ramp(Math.abs(c.closeOverSma200Pct), 0.01, 0.06));
+  const vol = 10 * band(c.atrPct, 0.006, 0.06, 0.5) * band(c.atrRank100, 0.05, 0.85, 0.5);
+  const components = { nonTrend: r1(nonTrend), flatSlope: r1(flat), nearEdge: r1(nearEdge), nearMean: r1(nearMean), volatility: r1(vol) };
+  return { score: Math.round(nonTrend + flat + nearEdge + nearMean + vol), components, aligned: false, direction: 0 };
+}
+
+function scoreStrategies(c, { enabled = DEFAULT_ENABLED } = {}) {
   if (!c || c.sufficient === false) return null;
-  return {
+  const on = normalizeEnabled(enabled);
+  const all = {
     DONCHIAN_4H: scoreDonchian(c),
     PULLBACK_TREND: scorePullback(c),
     FAILED_BREAKOUT_REVERSAL: scoreReversal(c),
+    SQUEEZE_BREAKOUT: scoreSqueeze(c),
+    RANGE_FADE: scoreRangeFade(c),
   };
+  return Object.fromEntries(STRATEGIES.filter((s) => on[s]).map((s) => [s, all[s]]));
 }
 
-function scoreMap(scored) {
+function scoreMap(scored, list) {
   if (!scored) return null;
-  return Object.fromEntries(STRATEGIES.map((s) => [s, scored[s].score]));
+  return Object.fromEntries(list.map((s) => [s, scored[s].score]));
 }
 
-function scoreDetailMap(scored) {
+function scoreDetailMap(scored, list) {
   if (!scored) return null;
-  return Object.fromEntries(STRATEGIES.map((s) => [s, { ...scored[s].components }]));
+  return Object.fromEntries(list.map((s) => [s, { ...scored[s].components }]));
 }
 
-function ranked(scored) {
-  return STRATEGIES
+function ranked(scored, list) {
+  return list
     .map((strategy) => ({ strategy, score: scored[strategy].score }))
     .sort((a, b) => (b.score - a.score) || (PRIORITY[a.strategy] - PRIORITY[b.strategy]));
 }
 
-function formatScores(scores) {
-  return STRATEGIES.map((s) => `${s} ${scores[s]}`).join(', ');
+function formatScores(scores, list) {
+  return list.map((s) => `${s} ${scores[s]}`).join(', ');
 }
 
 // Same data-status semantics as chooseStrategy(): stale/insufficient context is
 // a data problem, not a market NO_TRADE.
 function selectScored(c, opts = {}) {
   const minScore = Number.isFinite(opts.minScore) ? opts.minScore : MIN_SCORE;
-  const scored = scoreStrategies(c);
+  const enabled = normalizeEnabled(opts.enabled);
+  const list = STRATEGIES.filter((s) => enabled[s]);
+  const scored = scoreStrategies(c, { enabled });
 
   if (!scored) {
     const fresh = c && c.freshness ? c.freshness : null;
@@ -222,12 +311,29 @@ function selectScored(c, opts = {}) {
     };
   }
 
-  const table = ranked(scored);
+  if (list.length === 0) {
+    return {
+      strategy: 'NO_TRADE',
+      outcome: 'NO_TRADE',
+      scoringVersion: SCORING_VERSION,
+      reason_code: 'NO_STRATEGIES_ENABLED',
+      reason: 'every strategy is disabled in the chooser config',
+      scores: {},
+      scoreDetails: {},
+      chosenScore: null,
+      minScore,
+      nearTie: false,
+      runnerUp: null,
+      contextSummary: chooserContextSummary(c),
+    };
+  }
+
+  const table = ranked(scored, list);
   const best = table[0];
-  const second = table[1];
-  const nearTie = (best.score - second.score) <= TIE_BAND;
-  const scores = scoreMap(scored);
-  const scoreDetails = scoreDetailMap(scored);
+  const second = table[1] || null;
+  const nearTie = !!second && (best.score - second.score) <= TIE_BAND;
+  const scores = scoreMap(scored, list);
+  const scoreDetails = scoreDetailMap(scored, list);
   const summary = {
     ...chooserContextSummary(c),
     trendAgreement: trendAgreement(c),
@@ -245,7 +351,7 @@ function selectScored(c, opts = {}) {
       outcome: 'SELECTED',
       scoringVersion: SCORING_VERSION,
       reason_code: REGIME_CODE[best.strategy],
-      reason: `${REGIME_TEXT[best.strategy]} is the best match: ${formatScores(scores)} (min ${minScore})`
+      reason: `${REGIME_TEXT[best.strategy]} is the best match: ${formatScores(scores, list)} (min ${minScore})`
         + (nearTie ? `; near tie with ${second.strategy} ${second.score}` : ''),
       scores,
       scoreDetails,
@@ -262,7 +368,7 @@ function selectScored(c, opts = {}) {
     outcome: 'NO_TRADE',
     scoringVersion: SCORING_VERSION,
     reason_code: 'BELOW_THRESHOLD',
-    reason: `no strategy cleared the ${minScore}-point threshold; best was ${best.strategy} at ${best.score} (${formatScores(scores)})`,
+    reason: `no strategy cleared the ${minScore}-point threshold; best was ${best.strategy} at ${best.score} (${formatScores(scores, list)})`,
     scores,
     scoreDetails,
     chosenScore: best.score,
@@ -278,8 +384,10 @@ module.exports = {
   MIN_SCORE,
   TIE_BAND,
   STRATEGIES,
+  DEFAULT_ENABLED,
   PRIORITY,
   REGIME_CODE,
+  normalizeEnabled,
   ramp,
   band,
   trendAgreement,
@@ -287,6 +395,8 @@ module.exports = {
   scoreDonchian,
   scorePullback,
   scoreReversal,
+  scoreSqueeze,
+  scoreRangeFade,
   scoreStrategies,
   selectScored,
 };

@@ -135,11 +135,11 @@ test('context uses only closed bars', () => {
 // --- 3. Frozen rules + reachable branches ----------------------------------
 
 test('chooser version and rules are frozen and documented', () => {
-  assert.equal(CHOOSER_VERSION, 'chooser@2026-12-07-v2');
+  assert.equal(CHOOSER_VERSION, 'chooser@2026-12-07-v3');
   assert.equal(CHOOSER_V1_VERSION, 'chooser@2026-11-29-v1');
   assert.ok(Object.isFrozen(RULES));
   assert.deepEqual({ ...RULES }, {
-    version: 'chooser@2026-12-07-v2',
+    version: 'chooser@2026-12-07-v3',
     min4hBars: 225,
     minDailyBars: 200,
     trendSlopeMin: 0.0015,

@@ -21,9 +21,11 @@
 const { stratA, smaArr } = require('./v2_backtest');
 const { failedBreakoutStrat } = require('./v2_failedbreakout');
 const { pullbackTrendStrat } = require('./v2_pullback');
+const { squeezeBreakoutStrat } = require('./v2_squeeze');
+const { rangeFadeStrat } = require('./v2_rangefade');
 const { makeMarketFirstStrat } = require('./v2_market_first');
 const { buildChooserContext, chooseStrategy, CHOOSER_VERSION } = require('./v2_chooser');
-const { selectScored, SCORING_VERSION } = require('./v2_scores');
+const { selectScored, SCORING_VERSION, DEFAULT_ENABLED, normalizeEnabled } = require('./v2_scores');
 
 const DAY = 864e5;
 
@@ -31,6 +33,8 @@ const CHOOSER_STRATEGIES = Object.freeze([
   'DONCHIAN_4H',
   'PULLBACK_TREND',
   'FAILED_BREAKOUT_REVERSAL',
+  'SQUEEZE_BREAKOUT',
+  'RANGE_FADE',
   'NO_TRADE',
 ]);
 
@@ -86,12 +90,15 @@ function makeChooserStrat(sym, bars, ind, opts = {}) {
   const {
     dailyBars = [],
     buildContext = buildChooserContext,
+    enabled = DEFAULT_ENABLED,
     scoring = false,
     minScore,
-    select = scoring ? (ctx) => selectScored(ctx, { minScore }) : chooseStrategy,
+    select = scoring ? (ctx) => selectScored(ctx, { minScore, enabled }) : chooseStrategy,
     makeDonchian = null,
     makeReversal = null,
     makePullback = null,
+    makeSqueeze = null,
+    makeRangeFade = null,
   } = opts;
 
   const gateAt = buildDailyGate(dailyBars);
@@ -102,10 +109,13 @@ function makeChooserStrat(sym, bars, ind, opts = {}) {
     makeDonchian: makeDonchian || ((b, i) => makeDonchianWithGate(b, i, gateAt)),
     makeReversal: makeReversal || ((b, i) => failedBreakoutStrat(b, i, gateAt)),
     makePullback: makePullback || ((b, i) => pullbackTrendStrat(b, i, gateAt)),
+    makeSqueeze: makeSqueeze || ((b, i) => squeezeBreakoutStrat(b, i)),
+    makeRangeFade: makeRangeFade || ((b, i) => rangeFadeStrat(b, i)),
   });
   strat.chooserVersion = CHOOSER_VERSION;
   strat.scoringVersion = scoring ? SCORING_VERSION : null;
   strat.selectionMode = scoring ? 'scored' : 'binary';
+  strat.enabledStrategies = normalizeEnabled(enabled);
   return strat;
 }
 
@@ -114,4 +124,5 @@ module.exports = {
   buildDailyGate,
   makeDonchianWithGate,
   makeChooserStrat,
+  normalizeEnabled,
 };
