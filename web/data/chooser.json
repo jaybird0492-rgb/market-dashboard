@@ -1,8 +1,8 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-07T10:41:58.777Z",
+  "updatedAt": "2026-12-07T10:47:19.771Z",
   "strategy": "Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs NO_TRADE (paper only)",
-  "rules": "Chooser v2: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy's own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.25xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.",
+  "rules": "Chooser v2: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy's own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.",
   "paperStart": "2026-11-29T00:00:00.000Z",
   "startEquity": 10000,
   "equity": 10176.8,
@@ -35,7 +35,7 @@
       "unrealR": 2.83,
       "openedAt": "2026-12-03T08:00:00.000Z",
       "barsHeld": 23,
-      "holdHours": 98.7,
+      "holdHours": 98.79,
       "mfeR": 5.24,
       "maeR": -0.11,
       "catchUpSimulation": true
@@ -347,7 +347,7 @@
       "equity": 10176.8
     },
     {
-      "t": "2026-12-07T10:41:58.777Z",
+      "t": "2026-12-07T10:47:19.771Z",
       "equity": 10176.8
     }
   ],
@@ -403,13 +403,7 @@
     ],
     "note": "Every selectable strategy is scored 0-100 from the same closed-bar context. The highest score at or above minScore is selected; near-ties are published. A score only makes a strategy eligible - its own entry rules still have to fire."
   },
-  "decisionLogReset": {
-    "from": "chooser@2026-11-29-v1",
-    "to": "chooser@2026-12-07-v2",
-    "at": "2026-12-07T10:41:58.777Z",
-    "archivedDecisions": 90,
-    "reason": "chooser rule set changed; the previous decision log is archived in state and not rewritten"
-  },
+  "decisionLogReset": null,
   "preRegistration": "analysis/STRATEGY_CHOOSER_V2.md",
   "universe": [
     "BTC",
@@ -430,7 +424,7 @@
   },
   "freshness": {
     "status": "OK",
-    "checkedAt": "2026-12-07T10:41:58.777Z",
+    "checkedAt": "2026-12-07T10:47:19.771Z",
     "expected": {
       "h4": "2026-12-07T04:00:00.000Z",
       "daily": "2026-12-06T00:00:00.000Z"
@@ -445,7 +439,7 @@
           "latest": "2026-12-07T04:00:00.000Z",
           "latestClose": "2026-12-07T08:00:00.000Z",
           "expected": "2026-12-07T04:00:00.000Z",
-          "fileMtime": "2026-12-07T10:41:32.555Z",
+          "fileMtime": "2026-12-07T10:47:16.472Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -459,7 +453,7 @@
           "latest": "2026-12-06T00:00:00.000Z",
           "latestClose": "2026-12-07T00:00:00.000Z",
           "expected": "2026-12-06T00:00:00.000Z",
-          "fileMtime": "2026-12-07T10:41:33.890Z",
+          "fileMtime": "2026-12-07T10:47:17.138Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -475,7 +469,7 @@
           "latest": "2026-12-07T04:00:00.000Z",
           "latestClose": "2026-12-07T08:00:00.000Z",
           "expected": "2026-12-07T04:00:00.000Z",
-          "fileMtime": "2026-12-07T10:41:35.750Z",
+          "fileMtime": "2026-12-07T10:47:18.472Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -489,7 +483,7 @@
           "latest": "2026-12-06T00:00:00.000Z",
           "latestClose": "2026-12-07T00:00:00.000Z",
           "expected": "2026-12-06T00:00:00.000Z",
-          "fileMtime": "2026-12-07T10:41:36.660Z",
+          "fileMtime": "2026-12-07T10:47:19.135Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -503,8 +497,8 @@
     "BTC": "2026-12-07T08:00:00.000Z",
     "ETH": "2026-12-07T08:00:00.000Z"
   },
-  "decisionsAddedThisRun": 100,
-  "observationsAddedThisRun": 100,
+  "decisionsAddedThisRun": 0,
+  "observationsAddedThisRun": 0,
   "observationStart": "2026-11-29T00:00:00.000Z",
   "executionStart": "2026-11-29T00:00:00.000Z",
   "observationPolicy": {
@@ -629,7 +623,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-29T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -637,7 +631,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1449,
@@ -724,7 +720,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-29T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -732,7 +728,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1450,
@@ -819,7 +817,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-29T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -827,7 +825,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1450,
@@ -914,7 +914,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-29T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -922,7 +922,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1451,
@@ -1009,7 +1011,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-29T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1017,7 +1019,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1451,
@@ -1104,7 +1108,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-29T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1112,7 +1116,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1452,
@@ -1205,7 +1211,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-29T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1213,7 +1219,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1452,
@@ -1306,7 +1314,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-29T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1314,7 +1322,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1453,
@@ -1407,7 +1417,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-29T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1415,7 +1425,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1453,
@@ -1508,7 +1520,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-29T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1516,7 +1528,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1454,
@@ -1603,7 +1617,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-30T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1611,7 +1625,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1454,
@@ -1704,7 +1720,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-30T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1712,7 +1728,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1455,
@@ -1805,7 +1823,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-30T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1813,7 +1831,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1455,
@@ -1906,7 +1926,7 @@
       "blockedBy": null,
       "key": "ETH@2026-11-30T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -1914,7 +1934,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1456,
@@ -2007,7 +2029,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-30T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -2015,7 +2037,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1456,
@@ -2104,7 +2128,7 @@
       "fillsAt": "2026-11-30T08:00:00.000Z",
       "key": "ETH@2026-11-30T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "FILLED",
       "catchUp": true,
       "side": "SHORT",
@@ -2112,7 +2136,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1457,
@@ -2199,7 +2225,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-30T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -2207,7 +2233,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1457,
@@ -2300,7 +2328,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-11-30T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2308,7 +2336,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1458,
@@ -2395,7 +2425,7 @@
       "blockedBy": null,
       "key": "BTC@2026-11-30T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -2403,7 +2433,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1458,
@@ -2490,7 +2522,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-11-30T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2498,7 +2530,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1459,
@@ -2587,7 +2621,7 @@
       "fillsAt": "2026-11-30T20:00:00.000Z",
       "key": "BTC@2026-11-30T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "FILLED",
       "catchUp": true,
       "side": "SHORT",
@@ -2595,7 +2629,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1459,
@@ -2682,7 +2718,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-11-30T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2690,7 +2726,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1460,
@@ -2777,7 +2815,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-01T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2785,7 +2823,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1460,
@@ -2878,7 +2918,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-01T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2886,7 +2926,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1461,
@@ -2973,7 +3015,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-01T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -2981,7 +3023,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1461,
@@ -3068,7 +3112,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-01T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -3076,7 +3120,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1462,
@@ -3163,7 +3209,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-01T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3171,7 +3217,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1462,
@@ -3258,7 +3306,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-01T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3266,7 +3314,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1463,
@@ -3353,7 +3403,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-01T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3361,7 +3411,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1463,
@@ -3448,7 +3500,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-01T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3456,7 +3508,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1464,
@@ -3543,7 +3597,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-01T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3551,7 +3605,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1464,
@@ -3638,7 +3694,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-01T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3646,7 +3702,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1465,
@@ -3733,7 +3791,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-01T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3741,7 +3799,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1465,
@@ -3828,7 +3888,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-01T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3836,7 +3896,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1466,
@@ -3923,7 +3985,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -3931,7 +3993,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1466,
@@ -4024,7 +4088,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4032,7 +4096,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1467,
@@ -4119,7 +4185,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4127,7 +4193,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1467,
@@ -4220,7 +4288,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4228,7 +4296,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1468,
@@ -4321,7 +4391,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4329,7 +4399,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1468,
@@ -4422,7 +4494,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4430,7 +4502,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1469,
@@ -4517,7 +4591,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4525,7 +4599,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1469,
@@ -4618,7 +4694,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4626,7 +4702,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1470,
@@ -4719,7 +4797,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4727,7 +4805,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1470,
@@ -4820,7 +4900,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4828,7 +4908,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1471,
@@ -4915,7 +4997,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-02T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -4923,7 +5005,9 @@
         "strategy": "PULLBACK_TREND",
         "outcome": "SELECTED",
         "reason_code": "PULLBACK_IN_TREND"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1471,
@@ -5016,7 +5100,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-02T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -5024,7 +5108,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1472,
@@ -5111,7 +5197,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-03T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -5119,7 +5205,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1472,
@@ -5206,7 +5294,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-03T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -5214,7 +5302,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1473,
@@ -5307,7 +5397,7 @@
       "blockedBy": null,
       "key": "BTC@2026-12-03T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -5315,7 +5405,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1473,
@@ -5408,7 +5500,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-03T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": true,
       "side": null,
@@ -5416,7 +5508,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1474,
@@ -5505,7 +5599,7 @@
       "fillsAt": "2026-12-03T08:00:00.000Z",
       "key": "BTC@2026-12-03T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "FILLED",
       "catchUp": true,
       "side": "SHORT",
@@ -5513,7 +5607,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1474,
@@ -5602,7 +5698,7 @@
       "fillsAt": "2026-12-03T08:00:00.000Z",
       "key": "ETH@2026-12-03T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "FILLED",
       "catchUp": true,
       "side": "SHORT",
@@ -5610,7 +5706,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1475,
@@ -5697,7 +5795,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-03T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -5705,7 +5803,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1475,
@@ -5792,7 +5892,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-03T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -5800,7 +5900,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1476,
@@ -5887,7 +5989,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-03T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -5895,7 +5997,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1476,
@@ -5982,7 +6086,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-03T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -5990,7 +6094,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1477,
@@ -6077,7 +6183,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-03T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6085,7 +6191,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1477,
@@ -6172,7 +6280,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-03T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6180,7 +6288,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1478,
@@ -6267,7 +6377,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6275,7 +6385,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1478,
@@ -6362,7 +6474,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6370,7 +6482,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1479,
@@ -6457,7 +6571,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6465,7 +6579,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1479,
@@ -6552,7 +6668,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6560,7 +6676,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1480,
@@ -6647,7 +6765,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6655,7 +6773,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1480,
@@ -6742,7 +6862,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6750,7 +6870,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1481,
@@ -6837,7 +6959,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6845,7 +6967,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1481,
@@ -6932,7 +7056,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -6940,7 +7064,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1482,
@@ -7027,7 +7153,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7035,7 +7161,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1482,
@@ -7122,7 +7250,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7130,7 +7258,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1483,
@@ -7217,7 +7347,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7225,7 +7355,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1483,
@@ -7312,7 +7444,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7320,7 +7452,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1484,
@@ -7407,7 +7541,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7415,7 +7549,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1484,
@@ -7502,7 +7638,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7510,7 +7646,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1485,
@@ -7597,7 +7735,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7605,7 +7743,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1485,
@@ -7692,7 +7832,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7700,7 +7840,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1486,
@@ -7787,7 +7929,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7795,7 +7937,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1486,
@@ -7882,7 +8026,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7890,7 +8034,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1487,
@@ -7977,7 +8123,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -7985,7 +8131,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1487,
@@ -8072,7 +8220,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8080,7 +8228,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1488,
@@ -8167,7 +8317,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8175,7 +8325,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1488,
@@ -8262,7 +8414,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8270,7 +8422,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1489,
@@ -8357,7 +8511,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8365,7 +8519,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1489,
@@ -8452,7 +8608,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8460,7 +8616,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1490,
@@ -8547,7 +8705,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8555,7 +8713,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1490,
@@ -8642,7 +8802,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8650,7 +8810,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1491,
@@ -8737,7 +8899,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8745,7 +8907,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1491,
@@ -8832,7 +8996,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8840,7 +9004,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1492,
@@ -8927,7 +9093,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -8935,7 +9101,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1492,
@@ -9022,7 +9190,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9030,7 +9198,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1493,
@@ -9117,7 +9287,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9125,7 +9295,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1493,
@@ -9212,7 +9384,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9220,7 +9392,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1494,
@@ -9307,7 +9481,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9315,7 +9489,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1494,
@@ -9402,7 +9578,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9410,7 +9586,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1495,
@@ -9497,7 +9675,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9505,7 +9683,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1495,
@@ -9592,7 +9772,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9600,7 +9780,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1496,
@@ -9687,7 +9869,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9695,7 +9877,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1496,
@@ -9782,7 +9966,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-07T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9790,7 +9974,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1497,
@@ -9877,7 +10063,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9885,7 +10071,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1497,
@@ -9972,7 +10160,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-07T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -9980,7 +10168,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1498,
@@ -10067,15 +10257,17 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
-      "catchUp": true,
+      "catchUp": false,
       "side": null,
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1498,
@@ -10162,7 +10354,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-07T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": false,
       "side": null,
@@ -10170,7 +10362,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     }
   ],
   "recentDecisions": [
@@ -10259,7 +10453,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10267,7 +10461,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1479,
@@ -10354,7 +10550,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10362,7 +10558,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1480,
@@ -10449,7 +10647,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10457,7 +10655,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1480,
@@ -10544,7 +10744,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10552,7 +10752,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1481,
@@ -10639,7 +10841,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10647,7 +10849,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1481,
@@ -10734,7 +10938,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10742,7 +10946,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1482,
@@ -10829,7 +11035,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10837,7 +11043,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1482,
@@ -10924,7 +11132,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -10932,7 +11140,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1483,
@@ -11019,7 +11229,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-04T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11027,7 +11237,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1483,
@@ -11114,7 +11326,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-04T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11122,7 +11334,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1484,
@@ -11209,7 +11423,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11217,7 +11431,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1484,
@@ -11304,7 +11520,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11312,7 +11528,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1485,
@@ -11399,7 +11617,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11407,7 +11625,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1485,
@@ -11494,7 +11714,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11502,7 +11722,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1486,
@@ -11589,7 +11811,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11597,7 +11819,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1486,
@@ -11684,7 +11908,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11692,7 +11916,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1487,
@@ -11779,7 +12005,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11787,7 +12013,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1487,
@@ -11874,7 +12102,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11882,7 +12110,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1488,
@@ -11969,7 +12199,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -11977,7 +12207,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1488,
@@ -12064,7 +12296,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12072,7 +12304,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1489,
@@ -12159,7 +12393,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-05T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12167,7 +12401,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1489,
@@ -12254,7 +12490,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-05T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12262,7 +12498,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1490,
@@ -12349,7 +12587,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12357,7 +12595,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1490,
@@ -12444,7 +12684,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12452,7 +12692,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1491,
@@ -12539,7 +12781,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12547,7 +12789,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1491,
@@ -12634,7 +12878,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12642,7 +12886,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1492,
@@ -12729,7 +12975,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12737,7 +12983,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1492,
@@ -12824,7 +13072,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12832,7 +13080,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1493,
@@ -12919,7 +13169,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -12927,7 +13177,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1493,
@@ -13014,7 +13266,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T12:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13022,7 +13274,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1494,
@@ -13109,7 +13363,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13117,7 +13371,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1494,
@@ -13204,7 +13460,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T16:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13212,7 +13468,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1495,
@@ -13299,7 +13557,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-06T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13307,7 +13565,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1495,
@@ -13394,7 +13654,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-06T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13402,7 +13662,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1496,
@@ -13489,7 +13751,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13497,7 +13759,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1496,
@@ -13584,7 +13848,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-07T00:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13592,7 +13856,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1497,
@@ -13679,7 +13945,7 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13687,7 +13953,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1497,
@@ -13774,7 +14042,7 @@
       "blockedBy": "POSITION",
       "key": "ETH@2026-12-07T04:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
       "catchUp": true,
       "side": null,
@@ -13782,7 +14050,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1498,
@@ -13869,15 +14139,17 @@
       "blockedBy": "POSITION",
       "key": "BTC@2026-12-07T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "HELD",
-      "catchUp": true,
+      "catchUp": false,
       "side": null,
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     },
     {
       "i": 1498,
@@ -13964,7 +14236,7 @@
       "blockedBy": null,
       "key": "ETH@2026-12-07T08:00:00.000Z",
       "firstSeenAt": "2026-12-07T10:41:58.777Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
       "catchUp": false,
       "side": null,
@@ -13972,7 +14244,9 @@
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-07T10:47:19.771Z"
     }
   ],
   "catchUp": {
@@ -14155,7 +14429,7 @@
         "unrealR": 2.83,
         "openedAt": "2026-12-03T08:00:00.000Z",
         "barsHeld": 23,
-        "holdHours": 98.7,
+        "holdHours": 98.79,
         "mfeR": 5.24,
         "maeR": -0.11,
         "catchUpSimulation": true
