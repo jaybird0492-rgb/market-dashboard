@@ -2,8 +2,9 @@
 
 Status: **paper only, experimental, unvalidated.** This document is the
 pre-registration for chooser scoring v2, the `PULLBACK_TREND` strategy, and the
-standalone `SQUEEZE_BREAKOUT` paper account, written **2026-12-07 before any v2
-forward result existed**. Do not retune these rules on forward results.
+standalone `SQUEEZE_BREAKOUT` and `RANGE_FADE` paper accounts, written
+**2026-12-07 before any v2 forward result existed**. Do not retune these rules
+on forward results.
 
 Supersedes the v1 choice layer in `analysis/STRATEGY_CHOOSER.md`. The v1 binary
 rules and their forward decision log are kept for audit; they are not rewritten.
@@ -13,6 +14,8 @@ rules and their forward decision log are kept for audit; they are not rewritten.
 - v1 chooser version (archived): `chooser@2026-11-29-v1`
 - Pullback version: **`pullback-trend@2026-12-07-v1`**
 - Squeeze version: **`squeeze-breakout@2026-12-07-v1`** (standalone, not yet
+  selectable)
+- Range-fade version: **`range-fade@2026-12-07-v1`** (standalone, not yet
   selectable)
 - Forward start (unchanged account): **2026-11-29T00:00:00Z** (first 4H bar
   evaluated; decision at its 04:00Z close)
@@ -31,6 +34,9 @@ Code:
 - `scripts/v2_squeeze.js` — closed-bar squeeze entry/exit detectors.
 - `scripts/v2_paper_squeeze.js` — standalone squeeze forward account (not yet
   selectable).
+- `scripts/v2_rangefade.js` — closed-bar range-fade entry/exit detectors.
+- `scripts/v2_paper_rangefade.js` — standalone range-fade forward account (not
+  yet selectable).
 
 ## 1. Why scoring replaces binary gates
 
@@ -174,6 +180,10 @@ Stop and exits are not changed by this strategy:
   (`scripts/v2_paper_squeeze.js`) writing only
   `data/v2/paper_squeeze_state.json` and
   `data/v2/paper_squeeze_runs.jsonl`. It does not write `web/data`.
+- `RANGE_FADE` has a separate standalone paper account
+  (`scripts/v2_paper_rangefade.js`) writing only
+  `data/v2/paper_rangefade_state.json` and
+  `data/v2/paper_rangefade_runs.jsonl`. It does not write `web/data`.
 - Disabling scoring (`scoring: false`) restores the v1 binary chooser and the
   old replay. The regression test pins that replay.
 
@@ -199,29 +209,58 @@ chooser yet; it must build its own forward record first.
 - Review at 30 closed trades; continue only if net R > 0 and ex-top-3 avg R > 0.
   No retuning on forward data.
 
-## 8. What is deliberately not enabled yet
+## 8. Standalone pre-registration: range fade (2026-12-07)
 
-Range fade is specified but **not implemented**. It will be added as a
-standalone paper account first, with its own frozen version, before it can be
-scored or selected. Volatility-squeeze breakout is implemented as a standalone
-account but remains unselectable until it has a forward record.
+Frozen before the first forward trade. The strategy is **not selectable** by the
+chooser yet; it must build its own forward record first.
 
-## 9. Verification
+- Version: `range-fade@2026-12-07-v1`.
+- Timeframe: closed 4H bars, BTC and ETH, one shared paper account.
+- Weak trend: `|SMA50 - SMA200| / SMA200 <= 1.5%` and
+  `|close - SMA200| / SMA200 <= 5.0%`.
+- Range: the prior 50 closed bars (inside the 40-60 bar spec).
+- Edge: the close is within 15% of the range width of the low edge (long) or
+  the high edge (short), and still inside the range. A close outside the range
+  is a breakout, not a fade.
+- Rejection candle: bullish body with a lower wick >= 35% of the bar range and a
+  close in the top half (long); exact mirror for short.
+- Stop fit: the range extreme is within 2.0 x ATR14 of the close. The engine's
+  unchanged 2.5 x ATR14 stop then sits beyond the range extreme.
+- Exit: close reaches the midpoint of the current prior 50-bar range, or the
+  runner's 120-bar time exit.
+- Stop and sizing are the engine's unchanged rules: 2.5 x ATR14 stop, 0.75%
+  risk/trade, max 2 positions, futures costs.
+- Review at 30 closed trades; continue only if net R > 0 and ex-top-3 avg R > 0.
+  No retuning on forward data.
+
+## 9. What is deliberately not enabled yet
+
+Volatility-squeeze breakout and range fade are implemented as standalone paper
+accounts but remain unselectable until each has a forward record. Enabling
+either in the chooser requires a new pre-registered scoring component, a
+separate decision-log version, and its own tests; it must not silently change
+the current v2 replay.
+
+## 10. Verification
 
 ```bash
 node --test test/v2_scores.test.mjs
 node --test test/v2_squeeze.test.mjs
+node --test test/v2_rangefade.test.mjs
 node --test test/v2_chooser.test.mjs
 node --test test/observation_split.test.mjs
 node --test test/*.mjs
 node scripts/v2_chooser_paper.js --verify
 node scripts/v2_paper_pullback.js --check
 node scripts/v2_paper_squeeze.js --check
+node scripts/v2_paper_rangefade.js --check
 ```
 
 The scoring tests pin score bounds and component sums, regime exclusivity,
 threshold selection, near-tie publication, the data-state distinction, the
 pullback long/short/mirror/rejection/gate/exit rules, and that a high score does
 not create an entry. The squeeze tests pin the compression gate, the breakout,
-the closed-bar boundary, the mirror, and the channel exit. The observation-split
+the closed-bar boundary, the mirror, and the channel exit. The range-fade tests
+pin the weak-trend gate, the edge, the rejection candle, the breakout
+exclusion, the stop fit, the mirror, and the midpoint exit. The observation-split
 test pins the unchanged binary replay when scoring is disabled.

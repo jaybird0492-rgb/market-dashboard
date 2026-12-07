@@ -1,0 +1,173 @@
+{
+  "schema": 3,
+  "updatedAt": "2026-12-07T10:53:33.708Z",
+  "strategy": "Range fade, 4H, BTC+ETH shared paper account (standalone forward test)",
+  "rules": "4H range fade in a weak trend: |SMA50-SMA200|/SMA200 <= 1.5% and |close-SMA200|/SMA200 <= 5.0%; prior 50-bar range; close within 15% of the range width of an edge and still inside it; rejection candle with a wick >= 35% of the bar range and a close in the fade half; close within 2.0xATR14 of the edge; exit at the range midpoint or at 120 bars; 2.5xATR14 stop; 0.75% risk/trade; max 2 positions; futures costs",
+  "paperStart": "2026-12-07T00:00:00.000Z",
+  "startEquity": 10000,
+  "equity": 10000,
+  "realizedEquity": 10000,
+  "openRiskUsd": 0,
+  "openRiskPct": 0,
+  "openNotionalUsd": 0,
+  "drawdownFromPeak": 0,
+  "losingStreak": 0,
+  "halted": false,
+  "killRule": "Review at 30 closed trades; continue only if net R > 0 and ex-top-3 avg R > 0; halt if drawdown > 25% or 15 consecutive losers; no retuning",
+  "daysElapsed": 1,
+  "daysTotal": 90,
+  "open": [],
+  "pending": [],
+  "closed": [],
+  "stats": {
+    "closed": 0,
+    "open": 0,
+    "wins": 0,
+    "losses": 0,
+    "winRatePct": null,
+    "avgWinR": null,
+    "avgLossR": null,
+    "expectancyR": null,
+    "profitFactor": null,
+    "totalR": null,
+    "totalPnlUsd": 0,
+    "netPnlUsd": 0,
+    "maxDDPct": 0,
+    "currentStreak": 0,
+    "bestR": null,
+    "worstR": null,
+    "avgHoldHours": null,
+    "openRiskUsd": 0,
+    "since": "2026-12-07T00:00:00.000Z",
+    "lastTradeAt": null,
+    "sampleStatus": "insufficient"
+  },
+  "equityCurve": [
+    {
+      "t": "2026-12-07T00:00:00.000Z",
+      "equity": 10000
+    },
+    {
+      "t": "2026-12-07T04:00:00.000Z",
+      "equity": 10000
+    },
+    {
+      "t": "2026-12-07T10:53:33.708Z",
+      "equity": 10000
+    }
+  ],
+  "reference": {
+    "label": "No historical standalone range-fade result. This is a forward-only test; do not infer an edge from it.",
+    "development": null,
+    "holdout": null,
+    "note": "30 closed trades is a review checkpoint, not proof of an edge. Judge on ex-top-3."
+  },
+  "candidate": "RANGE_FADE",
+  "strategyVersion": "range-fade@2026-12-07-v1",
+  "strategyFile": "scripts/v2_rangefade.js",
+  "strategyFileSha256": "ccf094fa79c1793e90ac8281fd2cb25b50bc140313726eab7aeecad22e916f47",
+  "preRegistration": "analysis/STRATEGY_CHOOSER_V2.md",
+  "reviewCheckpointTrades": 30,
+  "rBasis": "actual (pnl / capital actually risked); no historical reference table",
+  "universe": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "4H",
+  "costs": {
+    "feeSide": 0.0005,
+    "slipSide": 0.0002,
+    "fundingDay": 0.0003
+  },
+  "sizing": {
+    "riskFrac": 0.0075,
+    "maxPositions": 2,
+    "totalRiskCap": 0.015,
+    "notionalCap": 0.6,
+    "maxHoldBars": 120
+  },
+  "topWinnerDependence": {
+    "n": 0,
+    "totalR": 0,
+    "top1R": null,
+    "top3R": null,
+    "top1ContributionPct": null,
+    "top3ContributionPct": null,
+    "exTop1AvgR": null,
+    "exTop3AvgR": null,
+    "netRWithoutTop1": null,
+    "netRWithoutTop3": null
+  },
+  "freshness": {
+    "status": "OK",
+    "checkedAt": "2026-12-07T10:53:33.708Z",
+    "expected": {
+      "h4": "2026-12-07T04:00:00.000Z",
+      "daily": "2026-12-06T00:00:00.000Z"
+    },
+    "symbols": {
+      "BTC": {
+        "h4": {
+          "sym": "BTC",
+          "tf": "4h",
+          "rows": 1499,
+          "minBars": 225,
+          "latest": "2026-12-07T04:00:00.000Z",
+          "latestClose": "2026-12-07T08:00:00.000Z",
+          "expected": "2026-12-07T04:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:32.555Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        },
+        "daily": {
+          "sym": "BTC",
+          "tf": "1d",
+          "rows": 1499,
+          "minBars": 200,
+          "latest": "2026-12-06T00:00:00.000Z",
+          "latestClose": "2026-12-07T00:00:00.000Z",
+          "expected": "2026-12-06T00:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:33.890Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        }
+      },
+      "ETH": {
+        "h4": {
+          "sym": "ETH",
+          "tf": "4h",
+          "rows": 1499,
+          "minBars": 225,
+          "latest": "2026-12-07T04:00:00.000Z",
+          "latestClose": "2026-12-07T08:00:00.000Z",
+          "expected": "2026-12-07T04:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:35.750Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        },
+        "daily": {
+          "sym": "ETH",
+          "tf": "1d",
+          "rows": 1499,
+          "minBars": 200,
+          "latest": "2026-12-06T00:00:00.000Z",
+          "latestClose": "2026-12-07T00:00:00.000Z",
+          "expected": "2026-12-06T00:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:36.660Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        }
+      }
+    },
+    "reasons": []
+  },
+  "stateFile": "data/v2/paper_rangefade_state.json"
+}

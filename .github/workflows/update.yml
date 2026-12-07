@@ -75,6 +75,8 @@ jobs:
           node scripts/v2_paper_pullback.js || echo "pullback standalone not advanced (stale or error)"
           # Standalone squeeze forward account. Not selectable by the chooser yet.
           node scripts/v2_paper_squeeze.js || echo "squeeze standalone not advanced (stale or error)"
+          # Standalone range-fade forward account. Not selectable yet.
+          node scripts/v2_paper_rangefade.js || echo "range-fade standalone not advanced (stale or error)"
           node scripts/v2_signals.js
           node scripts/v2_events.js
       - name: Export bounded 4H candles for the chart page
