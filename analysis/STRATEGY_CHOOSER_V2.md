@@ -1,9 +1,9 @@
 # Strategy Chooser v2 — scored regimes + pullback in trend
 
 Status: **paper only, experimental, unvalidated.** This document is the
-pre-registration for chooser scoring v2 and the `PULLBACK_TREND` strategy,
-written **2026-12-07 before any v2 forward result existed**. Do not retune these
-rules on forward results.
+pre-registration for chooser scoring v2, the `PULLBACK_TREND` strategy, and the
+standalone `SQUEEZE_BREAKOUT` paper account, written **2026-12-07 before any v2
+forward result existed**. Do not retune these rules on forward results.
 
 Supersedes the v1 choice layer in `analysis/STRATEGY_CHOOSER.md`. The v1 binary
 rules and their forward decision log are kept for audit; they are not rewritten.
@@ -12,6 +12,8 @@ rules and their forward decision log are kept for audit; they are not rewritten.
 - Chooser version: **`chooser@2026-12-07-v2`**
 - v1 chooser version (archived): `chooser@2026-11-29-v1`
 - Pullback version: **`pullback-trend@2026-12-07-v1`**
+- Squeeze version: **`squeeze-breakout@2026-12-07-v1`** (standalone, not yet
+  selectable)
 - Forward start (unchanged account): **2026-11-29T00:00:00Z** (first 4H bar
   evaluated; decision at its 04:00Z close)
 - Scoring pre-registration: **2026-12-07**, before any v2 forward decision
@@ -26,6 +28,9 @@ Code:
 - `scripts/v2_market_first.js` — decision-before-entry wrapper.
 - `scripts/v2_chooser_paper.js` — scored paper runner + exporter.
 - `scripts/v2_paper_pullback.js` — standalone pullback forward account.
+- `scripts/v2_squeeze.js` — closed-bar squeeze entry/exit detectors.
+- `scripts/v2_paper_squeeze.js` — standalone squeeze forward account (not yet
+  selectable).
 
 ## 1. Why scoring replaces binary gates
 
@@ -165,29 +170,58 @@ Stop and exits are not changed by this strategy:
   (`scripts/v2_paper_pullback.js`) writing only
   `data/v2/paper_pullback_state.json` and
   `data/v2/paper_pullback_runs.jsonl`. It does not write `web/data`.
+- `SQUEEZE_BREAKOUT` has a separate standalone paper account
+  (`scripts/v2_paper_squeeze.js`) writing only
+  `data/v2/paper_squeeze_state.json` and
+  `data/v2/paper_squeeze_runs.jsonl`. It does not write `web/data`.
 - Disabling scoring (`scoring: false`) restores the v1 binary chooser and the
   old replay. The regression test pins that replay.
 
-## 7. What is deliberately not enabled yet
+## 7. Standalone pre-registration: volatility-squeeze breakout (2026-12-07)
 
-Volatility-squeeze breakout and range fade are specified but **not
-implemented**. They will be added as standalone paper accounts first, with their
-own frozen versions, before they can be scored or selected. This document does
-not pre-register their thresholds.
+Frozen before the first forward trade. The strategy is **not selectable** by the
+chooser yet; it must build its own forward record first.
 
-## 8. Verification
+- Version: `squeeze-breakout@2026-12-07-v1`.
+- Timeframe: closed 4H bars, BTC and ETH, one shared paper account.
+- Compression, for each of the 6 closed bars before the breakout:
+  - ATR14% (`ATR14 / close`) at or below 80% of its mean over the previous 50
+    closed bars;
+  - 20-bar bandwidth (`(prior 20-bar high - low) / close`) at or below 80% of
+    its mean over the previous 50 closed bars.
+- Breakout: the latest closed bar closes above the prior 10-bar high (long) or
+  below the prior 10-bar low (short).
+- No trend filter and no daily gate in v1. The squeeze itself defines the setup.
+- Exit: close through the opposite 10-bar channel (trailing channel), or the
+  runner's 180-bar time exit.
+- Stop and sizing are the engine's unchanged rules: 2.5 x ATR14 stop (inside the
+  1.5-2.5 x ATR14 spec), 0.75% risk/trade, max 2 positions, futures costs.
+- Review at 30 closed trades; continue only if net R > 0 and ex-top-3 avg R > 0.
+  No retuning on forward data.
+
+## 8. What is deliberately not enabled yet
+
+Range fade is specified but **not implemented**. It will be added as a
+standalone paper account first, with its own frozen version, before it can be
+scored or selected. Volatility-squeeze breakout is implemented as a standalone
+account but remains unselectable until it has a forward record.
+
+## 9. Verification
 
 ```bash
 node --test test/v2_scores.test.mjs
+node --test test/v2_squeeze.test.mjs
 node --test test/v2_chooser.test.mjs
 node --test test/observation_split.test.mjs
 node --test test/*.mjs
 node scripts/v2_chooser_paper.js --verify
 node scripts/v2_paper_pullback.js --check
+node scripts/v2_paper_squeeze.js --check
 ```
 
 The scoring tests pin score bounds and component sums, regime exclusivity,
 threshold selection, near-tie publication, the data-state distinction, the
 pullback long/short/mirror/rejection/gate/exit rules, and that a high score does
-not create an entry. The observation-split test pins the unchanged binary replay
-when scoring is disabled.
+not create an entry. The squeeze tests pin the compression gate, the breakout,
+the closed-bar boundary, the mirror, and the channel exit. The observation-split
+test pins the unchanged binary replay when scoring is disabled.

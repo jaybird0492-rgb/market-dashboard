@@ -1,0 +1,173 @@
+{
+  "schema": 3,
+  "updatedAt": "2026-12-07T10:49:52.763Z",
+  "strategy": "Volatility-squeeze breakout, 4H, BTC+ETH shared paper account (standalone forward test)",
+  "rules": "4H volatility squeeze then breakout: for the 6 closed bars before the breakout, ATR14% and the 20-bar bandwidth each had to sit at or below 80% of their own 50-bar mean; the latest closed bar closes above the prior 10-bar high (long) or below the prior 10-bar low (short); exit on close through the opposite 10-bar channel or at 180 bars; 2.5xATR14 stop; 0.75% risk/trade; max 2 positions; futures costs",
+  "paperStart": "2026-12-07T00:00:00.000Z",
+  "startEquity": 10000,
+  "equity": 10000,
+  "realizedEquity": 10000,
+  "openRiskUsd": 0,
+  "openRiskPct": 0,
+  "openNotionalUsd": 0,
+  "drawdownFromPeak": 0,
+  "losingStreak": 0,
+  "halted": false,
+  "killRule": "Review at 30 closed trades; continue only if net R > 0 and ex-top-3 avg R > 0; halt if drawdown > 25% or 15 consecutive losers; no retuning",
+  "daysElapsed": 1,
+  "daysTotal": 90,
+  "open": [],
+  "pending": [],
+  "closed": [],
+  "stats": {
+    "closed": 0,
+    "open": 0,
+    "wins": 0,
+    "losses": 0,
+    "winRatePct": null,
+    "avgWinR": null,
+    "avgLossR": null,
+    "expectancyR": null,
+    "profitFactor": null,
+    "totalR": null,
+    "totalPnlUsd": 0,
+    "netPnlUsd": 0,
+    "maxDDPct": 0,
+    "currentStreak": 0,
+    "bestR": null,
+    "worstR": null,
+    "avgHoldHours": null,
+    "openRiskUsd": 0,
+    "since": "2026-12-07T00:00:00.000Z",
+    "lastTradeAt": null,
+    "sampleStatus": "insufficient"
+  },
+  "equityCurve": [
+    {
+      "t": "2026-12-07T00:00:00.000Z",
+      "equity": 10000
+    },
+    {
+      "t": "2026-12-07T04:00:00.000Z",
+      "equity": 10000
+    },
+    {
+      "t": "2026-12-07T10:49:52.763Z",
+      "equity": 10000
+    }
+  ],
+  "reference": {
+    "label": "No historical standalone squeeze result. This is a forward-only test; do not infer an edge from it.",
+    "development": null,
+    "holdout": null,
+    "note": "30 closed trades is a review checkpoint, not proof of an edge. Judge on ex-top-3."
+  },
+  "candidate": "SQUEEZE_BREAKOUT",
+  "strategyVersion": "squeeze-breakout@2026-12-07-v1",
+  "strategyFile": "scripts/v2_squeeze.js",
+  "strategyFileSha256": "4ee06a70fbef5cb389638b1d39ba50bd86d69a36bca83175d014466c7d9cb91a",
+  "preRegistration": "analysis/STRATEGY_CHOOSER_V2.md",
+  "reviewCheckpointTrades": 30,
+  "rBasis": "actual (pnl / capital actually risked); no historical reference table",
+  "universe": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "4H",
+  "costs": {
+    "feeSide": 0.0005,
+    "slipSide": 0.0002,
+    "fundingDay": 0.0003
+  },
+  "sizing": {
+    "riskFrac": 0.0075,
+    "maxPositions": 2,
+    "totalRiskCap": 0.015,
+    "notionalCap": 0.6,
+    "maxHoldBars": 180
+  },
+  "topWinnerDependence": {
+    "n": 0,
+    "totalR": 0,
+    "top1R": null,
+    "top3R": null,
+    "top1ContributionPct": null,
+    "top3ContributionPct": null,
+    "exTop1AvgR": null,
+    "exTop3AvgR": null,
+    "netRWithoutTop1": null,
+    "netRWithoutTop3": null
+  },
+  "freshness": {
+    "status": "OK",
+    "checkedAt": "2026-12-07T10:49:52.763Z",
+    "expected": {
+      "h4": "2026-12-07T04:00:00.000Z",
+      "daily": "2026-12-06T00:00:00.000Z"
+    },
+    "symbols": {
+      "BTC": {
+        "h4": {
+          "sym": "BTC",
+          "tf": "4h",
+          "rows": 1499,
+          "minBars": 225,
+          "latest": "2026-12-07T04:00:00.000Z",
+          "latestClose": "2026-12-07T08:00:00.000Z",
+          "expected": "2026-12-07T04:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:32.555Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        },
+        "daily": {
+          "sym": "BTC",
+          "tf": "1d",
+          "rows": 1499,
+          "minBars": 200,
+          "latest": "2026-12-06T00:00:00.000Z",
+          "latestClose": "2026-12-07T00:00:00.000Z",
+          "expected": "2026-12-06T00:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:33.890Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        }
+      },
+      "ETH": {
+        "h4": {
+          "sym": "ETH",
+          "tf": "4h",
+          "rows": 1499,
+          "minBars": 225,
+          "latest": "2026-12-07T04:00:00.000Z",
+          "latestClose": "2026-12-07T08:00:00.000Z",
+          "expected": "2026-12-07T04:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:35.750Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        },
+        "daily": {
+          "sym": "ETH",
+          "tf": "1d",
+          "rows": 1499,
+          "minBars": 200,
+          "latest": "2026-12-06T00:00:00.000Z",
+          "latestClose": "2026-12-07T00:00:00.000Z",
+          "expected": "2026-12-06T00:00:00.000Z",
+          "fileMtime": "2026-12-07T10:41:36.660Z",
+          "stale": false,
+          "reasons": [],
+          "gaps": [],
+          "duplicates": []
+        }
+      }
+    },
+    "reasons": []
+  },
+  "stateFile": "data/v2/paper_squeeze_state.json"
+}
