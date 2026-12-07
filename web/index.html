@@ -210,6 +210,7 @@ function refreshStatusText(state) {
 
   const STRAT_LABEL = {
     DONCHIAN_4H: 'DONCHIAN_4H · trend',
+    PULLBACK_TREND: 'PULLBACK_TREND · pullback',
     FAILED_BREAKOUT_REVERSAL: 'FAILED_BREAKOUT_REVERSAL · reversal',
     NO_TRADE: 'NO_TRADE',
   };
@@ -316,12 +317,37 @@ function refreshStatusText(state) {
     if (pos) return 'Holding a ' + String(pos.side || '').toLowerCase() + ' opened ' + dayLabel(pos.openedAt) + '. No new entry is checked while it is open.';
     if (pend) return 'An entry is queued for ' + shortTime(pend.fillsAt) + '. It is not filled yet.';
     if (s.status === 'NO_DATA') return 'No decision: the closed 4H data is stale or insufficient.';
-    if (!obs || !obs.strategy || obs.strategy === 'NO_TRADE') return 'No trade. The chooser does not see a usable trend or chop regime.';
+    if (!obs || !obs.strategy || obs.strategy === 'NO_TRADE') return 'No trade. No strategy cleared the score threshold this close.';
     if (s.status === 'NO_SIGNAL') return 'The chooser picked ' + strategyLabel(obs.strategy) + ', but the entry rule did not trigger.';
     if (s.status === 'PENDING') return 'An entry is waiting for the next bar.';
     if (s.status === 'FILLED') return 'The entry rule fired and a paper trade was filled.';
     if (s.status === 'BLOCKED') return 'The entry rule fired, but the fill was blocked.';
     return 'The chooser picked ' + strategyLabel(obs.strategy) + '.';
+  }
+
+  function scoreSummary(obs) {
+    if (!obs || !obs.scores || !Number.isFinite(obs.chosenScore)) return '';
+    if (obs.strategy === 'NO_TRADE') return 'best ' + obs.chosenScore + '/100 < min ' + obs.minScore;
+    return 'score ' + obs.chosenScore + '/100' + (obs.nearTie && obs.runnerUp
+      ? ' · near tie with ' + obs.runnerUp.strategy + ' ' + obs.runnerUp.score
+      : '');
+  }
+
+  function scoreDetailsHtml(obs) {
+    if (!obs || !obs.scores) return '';
+    const rows = Object.entries(obs.scores)
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, value]) => {
+        const detail = obs.scoreDetails && obs.scoreDetails[name];
+        const parts = detail
+          ? Object.entries(detail).map(([k, v]) => k + ' ' + v).join(', ')
+          : '';
+        return '<p><b>' + esc(name) + '</b> ' + esc(value) + '/100' + (parts ? ' <span class="fine">(' + esc(parts) + ')</span>' : '') + '</p>';
+      })
+      .join('');
+    const meta = 'Minimum ' + esc(obs.minScore) + '/100'
+      + (obs.nearTie && obs.runnerUp ? ' · near tie with ' + esc(obs.runnerUp.strategy) + ' at ' + esc(obs.runnerUp.score) : '');
+    return rows + '<p class="fine">' + meta + '. A score only makes a strategy eligible; its own entry rule still has to fire.</p>';
   }
 
   function renderHeader() {
@@ -374,8 +400,9 @@ function refreshStatusText(state) {
     const statusText = s.status || 'NO_DATA';
 
     const choiceValue = obs && obs.strategy ? strategyLabel(obs.strategy) : '—';
+    const scoreText = scoreSummary(obs);
     const choiceSub = obs
-      ? [obs.reason_code, shortTime(obs.at)].filter(Boolean).join(' · ')
+      ? [obs.reason_code, shortTime(obs.at), scoreText].filter(Boolean).join(' · ')
       : 'No observation recorded yet.';
 
     const posValue = pos
@@ -406,6 +433,9 @@ function refreshStatusText(state) {
       '</div>' +
       (obs && obs.reason
         ? '<details class="why"><summary>Why this market choice?</summary><div class="body"><p>' + esc(obs.reason) + '</p></div></details>'
+        : '') +
+      (obs && obs.scores
+        ? '<details class="why"><summary>All strategy scores this close</summary><div class="body">' + scoreDetailsHtml(obs) + '</div></details>'
         : '') +
       mismatchNote +
       '</div>';

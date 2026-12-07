@@ -3,21 +3,32 @@
 //
 // This module deliberately does NOT import or call any entry detector
 // (breakoutAt, failedBreakoutAt, stratA, dualGateStrat, failedBreakoutStrat,
-// entryDir, exitHit). It only reads closed candles and computes trend / range /
-// volatility / freshness facts. The choice is therefore made without knowing
-// whether either strategy's setup exists on the bar.
+// pullbackTrendStrat, entryDir, exitHit). It only reads closed candles and
+// computes trend / range / volatility / freshness facts. The choice is
+// therefore made without knowing whether any strategy's setup exists on the
+// bar.
+//
+// Two selection layers share the same context:
+//   - chooseStrategy()      — the frozen v1 binary gates (kept for the v1
+//                             forward record and for regression tests).
+//   - selectScored()        — v2 0–100 scoring in scripts/v2_scores.js. The
+//                             paper runner uses this by default from
+//                             2026-12-07. A score only makes a strategy
+//                             eligible; its own entry rules must still fire.
 //
 // It is a NEW rule set, not a reuse of the rejected frozen rules in
 // scripts/v2_market_context.js. The rejected rules and the reasons they were
-// rejected are recorded in analysis/MARKET_FIRST_SELECTOR.md. Thresholds here
-// were pre-registered on 2026-11-29 in analysis/STRATEGY_CHOOSER.md BEFORE any
-// chooser forward result was observed. Do not retune them on forward results.
+// rejected are recorded in analysis/MARKET_FIRST_SELECTOR.md. v1 thresholds
+// were pre-registered on 2026-11-29 in analysis/STRATEGY_CHOOSER.md; v2 scoring
+// and the pullback rules were pre-registered on 2026-12-07 in
+// analysis/STRATEGY_CHOOSER_V2.md. Do not retune either on forward results.
 //
 // Contract:
 //   buildChooserContext({ sym, bars4h, bars1d, utcMs }) -> context
 //   chooseStrategy(context) -> { strategy, outcome, reason_code, reason,
 //                                contextSummary }
-//   strategy: 'DONCHIAN_4H' | 'FAILED_BREAKOUT_REVERSAL' | 'NO_TRADE'
+//   strategy: 'DONCHIAN_4H' | 'PULLBACK_TREND' |
+//             'FAILED_BREAKOUT_REVERSAL' | 'NO_TRADE'
 //   outcome : 'SELECTED' | 'NO_TRADE'
 //
 // The selected strategy's own entry filters still run afterwards. A selected
@@ -28,7 +39,8 @@ const { smaArr, atrArr, priorHigh, priorLow } = require('./v2_backtest');
 const H4 = 144e5;
 const DAY = 864e5;
 
-const CHOOSER_VERSION = 'chooser@2026-11-29-v1';
+const CHOOSER_VERSION = 'chooser@2026-12-07-v2';
+const CHOOSER_V1_VERSION = 'chooser@2026-11-29-v1';
 
 const RULES = Object.freeze({
   version: CHOOSER_VERSION,
@@ -71,6 +83,7 @@ function prepareSeries(bars) {
     const closes = bars.map((b) => b.close);
     s = {
       closes,
+      sma20: smaArr(closes, 20),
       sma50: smaArr(closes, 50),
       sma200: smaArr(closes, 200),
       atr: atrArr(bars, 14),
@@ -138,6 +151,7 @@ function buildChooserContext({ sym, bars4h, bars1d, utcMs }) {
   const ds = prepareSeries(d1Bars);
   const sma200_4h = hs.sma200[i];
   const sma200Prev = hs.sma200[i - 24];
+  const sma20_4h = hs.sma20[i];
   const atr14 = hs.atr[i];
   const hi20 = priorHigh(h4Bars, i, 20);
   const lo20 = priorLow(h4Bars, i, 20);
@@ -171,6 +185,8 @@ function buildChooserContext({ sym, bars4h, bars1d, utcMs }) {
     closeT: new Date(last.t + H4).toISOString(),
     sma200_4h,
     closeOverSma200Pct: sma200_4h === null ? null : last.close / sma200_4h - 1,
+    sma20_4h,
+    closeOverSma20Pct: sma20_4h === null ? null : last.close / sma20_4h - 1,
     sma200Slope24Pct: sma200_4h === null || sma200Prev === null ? null : sma200_4h / sma200Prev - 1,
     atr14,
     atrPct,
@@ -190,6 +206,8 @@ function buildChooserContext({ sym, bars4h, bars1d, utcMs }) {
     && ctx.atrRank100 !== null
     && ctx.range20Pct !== null
     && ctx.directionality20 !== null
+    && ctx.sma20_4h !== null
+    && ctx.closeOverSma20Pct !== null
     && ctx.dailySma200 !== null
     && ctx.dailyCloseOverSma200Pct !== null
     && ctx.dailySma50OverSma200Pct !== null;
@@ -208,6 +226,8 @@ function chooserContextSummary(c) {
     ret20Pct: c.ret20Pct ?? null,
     sma200Slope24Pct: c.sma200Slope24Pct ?? null,
     closeOverSma200Pct: c.closeOverSma200Pct ?? null,
+    sma20_4h: c.sma20_4h ?? null,
+    closeOverSma20Pct: c.closeOverSma20Pct ?? null,
     dailyCloseOverSma200Pct: c.dailyCloseOverSma200Pct ?? null,
     dailySma50OverSma200Pct: c.dailySma50OverSma200Pct ?? null,
     utcDay: c.utcDay ?? null,
@@ -330,6 +350,7 @@ function chooseStrategy(c) {
 
 module.exports = {
   CHOOSER_VERSION,
+  CHOOSER_V1_VERSION,
   RULES,
   H4,
   DAY,

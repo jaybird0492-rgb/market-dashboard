@@ -20,12 +20,19 @@
 
 const { stratA, smaArr } = require('./v2_backtest');
 const { failedBreakoutStrat } = require('./v2_failedbreakout');
+const { pullbackTrendStrat } = require('./v2_pullback');
 const { makeMarketFirstStrat } = require('./v2_market_first');
 const { buildChooserContext, chooseStrategy, CHOOSER_VERSION } = require('./v2_chooser');
+const { selectScored, SCORING_VERSION } = require('./v2_scores');
 
 const DAY = 864e5;
 
-const CHOOSER_STRATEGIES = Object.freeze(['DONCHIAN_4H', 'FAILED_BREAKOUT_REVERSAL', 'NO_TRADE']);
+const CHOOSER_STRATEGIES = Object.freeze([
+  'DONCHIAN_4H',
+  'PULLBACK_TREND',
+  'FAILED_BREAKOUT_REVERSAL',
+  'NO_TRADE',
+]);
 
 // Same branch order as dailyGateFactory in scripts/v2_timeframes.js, but built
 // from the closed daily bars supplied by the caller (the live paper feed).
@@ -79,9 +86,12 @@ function makeChooserStrat(sym, bars, ind, opts = {}) {
   const {
     dailyBars = [],
     buildContext = buildChooserContext,
-    select = chooseStrategy,
+    scoring = false,
+    minScore,
+    select = scoring ? (ctx) => selectScored(ctx, { minScore }) : chooseStrategy,
     makeDonchian = null,
     makeReversal = null,
+    makePullback = null,
   } = opts;
 
   const gateAt = buildDailyGate(dailyBars);
@@ -91,8 +101,11 @@ function makeChooserStrat(sym, bars, ind, opts = {}) {
     select,
     makeDonchian: makeDonchian || ((b, i) => makeDonchianWithGate(b, i, gateAt)),
     makeReversal: makeReversal || ((b, i) => failedBreakoutStrat(b, i, gateAt)),
+    makePullback: makePullback || ((b, i) => pullbackTrendStrat(b, i, gateAt)),
   });
   strat.chooserVersion = CHOOSER_VERSION;
+  strat.scoringVersion = scoring ? SCORING_VERSION : null;
+  strat.selectionMode = scoring ? 'scored' : 'binary';
   return strat;
 }
 

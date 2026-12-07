@@ -6,8 +6,12 @@ isolated paper account and its own scheduled job. It does not change the
 existing daily/4H Donchian bots, their schedule, accounting, rules, start time,
 or review criteria.
 
-Chooser version: **`chooser@2026-11-29-v1`**
+Chooser version: **`chooser@2026-11-29-v1`** (v1 binary rules, archived)
+Scored chooser: **`chooser@2026-12-07-v2`** — see
+`analysis/STRATEGY_CHOOSER_V2.md` for the 0–100 scoring layer and
+`PULLBACK_TREND`.
 Pre-registered: **2026-11-29**, before the first forward chooser decision.
+Scoring pre-registered: **2026-12-07**, before the first v2 forward decision.
 Code: `scripts/v2_chooser.js` (pure context + choice),
 `scripts/v2_chooser_strat.js` (strategy wiring),
 `scripts/v2_chooser_paper.js` (paper runner + exporter).
@@ -141,6 +145,8 @@ Chooser — Paper Only**, rendered from `web/data/chooser.json`:
 - context summary: ATR%, ATR rank, directionality, slope, daily distance, daily
   MA spread;
 - selected strategy, reason code, and reason text;
+- the 0–100 score for every selectable strategy, the chosen score, the minimum
+  threshold, and any near-tie runner-up;
 - result: `WAIT` / `NO_SIGNAL` / `PENDING` / `FILLED` / `BLOCKED`, with signal
   direction;
 - the separate paper position or pending fill;

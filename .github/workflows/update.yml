@@ -70,6 +70,9 @@ jobs:
         run: |
           node scripts/v2_paper.js
           node scripts/v2_paper4h.js
+          # Standalone pullback forward account. A stale feed must not stop the
+          # dashboard; the script exits 2 and leaves its state unchanged.
+          node scripts/v2_paper_pullback.js || echo "pullback standalone not advanced (stale or error)"
           node scripts/v2_signals.js
           node scripts/v2_events.js
       - name: Export bounded 4H candles for the chart page

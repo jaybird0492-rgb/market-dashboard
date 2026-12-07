@@ -11,18 +11,21 @@
 //   3. replays the chooser from CHOOSER_START over closed bars only, so every
 //      missed 4H close is processed in time order with only the data that was
 //      available at that close;
-//   4. records the chooser decision (choice, reason, chooser version) BEFORE
-//      the chosen strategy's entry check, then only that strategy runs;
+//   4. scores every selectable strategy 0-100 from the same context, records
+//      the choice (scores, reason, chooser version) BEFORE the chosen
+//      strategy's entry check, then only that strategy runs;
 //   5. keys decisions by symbol + close timestamp, so reruns cannot duplicate
 //      a decision;
 //   6. persists decisions + paper state to data/v2/chooser_state.json and
 //      publishes web/data/chooser.json for the dashboard;
 //   7. marks fills reconstructed after their close as catch-up simulations.
 //
-// Pre-registration: analysis/STRATEGY_CHOOSER.md
+// Pre-registration: analysis/STRATEGY_CHOOSER_V2.md (v2 scoring + pullback);
+// analysis/STRATEGY_CHOOSER.md (v1 binary rules, archived).
 //
 // Usage:
-//   node scripts/v2_chooser_paper.js            # run, persist, publish
+//   node scripts/v2_chooser_paper.js            # run scored, persist, publish
+//   node scripts/v2_chooser_paper.js --binary   # run the v1 binary chooser
 //   node scripts/v2_chooser_paper.js --check    # freshness check only
 //   node scripts/v2_chooser_paper.js --no-write # run and print, no writes
 //   node scripts/v2_chooser_paper.js --json     # print the published payload
@@ -49,6 +52,7 @@ const {
   buildChooserContext,
   chooserContextSummary,
 } = require('./v2_chooser');
+const { MIN_SCORE, TIE_BAND, SCORING_VERSION } = require('./v2_scores');
 const { makeChooserStrat, CHOOSER_STRATEGIES } = require('./v2_chooser_strat');
 
 const LIVE_DIR = path.join(__dirname, '..', 'data', 'live');
@@ -118,7 +122,7 @@ function mergeDecisions(prior = [], incoming = [], now = Date.now()) {
       };
       // Add fields that older records did not carry (observation/entry-check
       // metadata). Never overwrite the first-seen choice.
-      for (const k of ['dataStatus', 'entryEvaluated', 'entryCheckStatus', 'blockedBy', 'fillsAt', 'entryDirection']) {
+      for (const k of ['dataStatus', 'entryEvaluated', 'entryCheckStatus', 'blockedBy', 'fillsAt', 'entryDirection', 'scoringVersion', 'scores', 'scoreDetails', 'chosenScore', 'minScore', 'nearTie', 'runnerUp']) {
         if (merged[k] === undefined && d[k] !== undefined) merged[k] = d[k];
       }
       map.set(key, merged);
@@ -249,6 +253,13 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
     reason: latest.reason,
     dataStatus: latest.dataStatus,
     catchUp: latest.catchUp,
+    scores: latest.scores || null,
+    scoreDetails: latest.scoreDetails || null,
+    chosenScore: Number.isFinite(latest.chosenScore) ? latest.chosenScore : null,
+    minScore: Number.isFinite(latest.minScore) ? latest.minScore : null,
+    nearTie: latest.nearTie === true,
+    runnerUp: latest.runnerUp || null,
+    selectionMode: latest.scoringVersion ? 'scored' : 'binary',
   } : null;
   return {
     sym,
@@ -284,6 +295,11 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
       signalState: latest.signalState,
       catchUp: latest.catchUp,
       chooserVersion: latest.chooserVersion,
+      scoringVersion: latest.scoringVersion || null,
+      scores: latest.scores || null,
+      chosenScore: Number.isFinite(latest.chosenScore) ? latest.chosenScore : null,
+      minScore: Number.isFinite(latest.minScore) ? latest.minScore : null,
+      nearTie: latest.nearTie === true,
     } : null,
     latestObservation: marketChoiceNow,
     marketChoiceNow,
@@ -305,6 +321,10 @@ function symbolSummary(sym, { barsBySym, dailyBySym, now, decisions, payload }) 
       side: d.side,
       signalState: d.signalState,
       catchUp: d.catchUp,
+      scores: d.scores || null,
+      chosenScore: Number.isFinite(d.chosenScore) ? d.chosenScore : null,
+      minScore: Number.isFinite(d.minScore) ? d.minScore : null,
+      nearTie: d.nearTie === true,
     })),
   };
 }
@@ -346,10 +366,12 @@ function buildChooserPayload({
   processedCloses,
   added,
   runMeta = {},
+  scoring = true,
+  decisionLogReset = null,
 }) {
   const payload = buildPayload(res, {
-    strategy: 'Experimental Strategy Chooser — DONCHIAN_4H vs FAILED_BREAKOUT_REVERSAL vs NO_TRADE (paper only)',
-    rules: 'Chooser v1: closed 4H + completed daily context only; choose a regime before any entry check; run only the chosen strategy; no fallback. Trend-aligned -> 4H Donchian 20/10 + dual daily gate + native 4H SMA200. Range/chop -> failed-breakout reversal (close outside prior 20-bar range, close back inside within 3 bars) + dual daily gate + native 4H SMA200. Otherwise NO_TRADE. 2.5xATR stop; 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.',
+    strategy: 'Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs NO_TRADE (paper only)',
+    rules: 'Chooser v2: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy\'s own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.',
     paperStart: new Date(startMs).toISOString(),
     startEquity: START_EQUITY,
     killRule: 'Experimental, unvalidated. Review at 30 closed trades; halt if drawdown > 25% or 15 consecutive losers. No retuning on forward results.',
@@ -363,7 +385,16 @@ function buildChooserPayload({
       unvalidated: true,
       chooserVersion: CHOOSER_VERSION,
       chooserRules: { ...RULES },
-      preRegistration: 'analysis/STRATEGY_CHOOSER.md',
+      scoring: {
+        version: scoring ? SCORING_VERSION : null,
+        mode: scoring ? 'scored' : 'binary',
+        minScore: scoring ? MIN_SCORE : null,
+        tieBand: TIE_BAND,
+        strategies: CHOOSER_STRATEGIES.filter((s) => s !== 'NO_TRADE'),
+        note: 'Every selectable strategy is scored 0-100 from the same closed-bar context. The highest score at or above minScore is selected; near-ties are published. A score only makes a strategy eligible - its own entry rules still have to fire.',
+      },
+      decisionLogReset,
+      preRegistration: scoring ? 'analysis/STRATEGY_CHOOSER_V2.md' : 'analysis/STRATEGY_CHOOSER.md',
       universe: ['BTC', 'ETH'],
       timeframe: '4H',
       costs: { ...FUT },
@@ -464,10 +495,35 @@ function runChooser({
   startMs = CHOOSER_START_MS,
   previousState = null,
   strategyFactory = null,
+  scoring = true,
   runMeta = {},
 } = {}) {
   const freshness = freshnessReport({ barsBySym, dailyBySym, now, fileMtimes });
   if (freshness.status !== 'OK') return { status: 'STALE_DATA', freshness };
+
+  // A caller-supplied factory owns its own selection logic, so do not claim the
+  // built-in scoring mode in the published metadata unless we built the
+  // strategies ourselves.
+  const effectiveScoring = strategyFactory ? false : scoring;
+
+  // A chooser version change is a rule change, not a silent rewrite. Start a
+  // new decision log for this version and keep the previous log in the state
+  // file under `supersededDecisionLog` for audit.
+  const priorVersion = previousState ? previousState.chooserVersion || null : null;
+  const versionChanged = !!(priorVersion && priorVersion !== CHOOSER_VERSION);
+  const priorDecisions = versionChanged ? [] : ((previousState && previousState.decisions) || []);
+  const supersededDecisionLog = versionChanged
+    ? { from: priorVersion, to: CHOOSER_VERSION, at: iso(now), decisions: previousState.decisions || [] }
+    : null;
+  const decisionLogReset = versionChanged
+    ? {
+      from: priorVersion,
+      to: CHOOSER_VERSION,
+      at: iso(now),
+      archivedDecisions: (previousState.decisions || []).length,
+      reason: 'chooser rule set changed; the previous decision log is archived in state and not rewritten',
+    }
+    : null;
 
   const strategies = {};
   const makeStrat = strategyFactory
@@ -477,7 +533,7 @@ function runChooser({
       return s;
     }
     : (sym, bars, ind) => {
-      const s = makeChooserStrat(sym, bars, ind, { dailyBars: dailyBySym[sym] });
+      const s = makeChooserStrat(sym, bars, ind, { dailyBars: dailyBySym[sym], scoring: effectiveScoring });
       strategies[sym] = s;
       return s;
     };
@@ -498,7 +554,7 @@ function runChooser({
       incoming.push({ ...d, key: decisionKey(sym, d.at), chooserVersion: CHOOSER_VERSION });
     }
   }
-  const merged = mergeDecisions(previousState && previousState.decisions ? previousState.decisions : [], incoming, now);
+  const merged = mergeDecisions(priorDecisions, incoming, now);
   // The latest processed candle is what this replay actually saw, not a union
   // with older stored observations. Observation progress still uses the merged
   // log, so a gap can be caught up without losing history.
@@ -507,12 +563,12 @@ function runChooser({
   // Build once to know the fills, then decorate the decisions with the states.
   const draft = buildChooserPayload({
     res, decisions: merged.decisions, freshness, barsBySym, dailyBySym, now,
-    startMs, processedCloses, added: merged.added, runMeta,
+    startMs, processedCloses, added: merged.added, runMeta, scoring: effectiveScoring, decisionLogReset,
   });
   const decorated = decorateDecisions(merged.decisions, { payload: draft, barsBySym, now });
   const payload = buildChooserPayload({
     res, decisions: decorated, freshness, barsBySym, dailyBySym, now,
-    startMs, processedCloses, added: merged.added, runMeta,
+    startMs, processedCloses, added: merged.added, runMeta, scoring: effectiveScoring, decisionLogReset,
   });
 
   return {
@@ -523,6 +579,7 @@ function runChooser({
     decisions: decorated,
     processedCloses,
     added: merged.added,
+    supersededDecisionLog,
   };
 }
 
@@ -551,11 +608,14 @@ function summarize(payload) {
       signalState: v.decision ? v.decision.signalState : null,
       closeT: v.lastCandle ? v.lastCandle.closeT : null,
       openTradeManagedBy: v.openTradeManagedBy || null,
+      chosenScore: v.decision && Number.isFinite(v.decision.chosenScore) ? v.decision.chosenScore : null,
+      scores: v.decision ? v.decision.scores || null : null,
     }])),
   };
 }
 
-function writeOutputs({ payload, decisions, processedCloses, now, statePath = STATE_PATH, viewPath = VIEW_PATH }) {
+function writeOutputs({ payload, decisions, processedCloses, now, supersededDecisionLog = null, statePath = STATE_PATH, viewPath = VIEW_PATH }) {
+  const prior = readJson(statePath, null);
   const state = {
     schema: 1,
     chooserVersion: CHOOSER_VERSION,
@@ -570,6 +630,11 @@ function writeOutputs({ payload, decisions, processedCloses, now, statePath = ST
     decisions,
     payload,
   };
+  const previousArchive = prior && Array.isArray(prior.supersededDecisionLog)
+    ? prior.supersededDecisionLog
+    : [];
+  const archive = supersededDecisionLog ? [...previousArchive, supersededDecisionLog] : previousArchive;
+  if (archive.length) state.supersededDecisionLog = archive;
   fs.mkdirSync(path.dirname(statePath), { recursive: true });
   fs.mkdirSync(path.dirname(viewPath), { recursive: true });
   fs.writeFileSync(statePath, JSON.stringify(state, null, 2), 'utf8');
@@ -620,6 +685,18 @@ function verifyPayload(payload) {
     if (d.entryCheckStatus && !allowedEntryCheck.includes(d.entryCheckStatus)) fail(`bad entryCheckStatus ${d.entryCheckStatus} at ${d.key}`);
     if (d.dataStatus && !['OK', 'STALE', 'INSUFFICIENT'].includes(d.dataStatus)) fail(`bad dataStatus ${d.dataStatus} at ${d.key}`);
     if (d.strategy === 'NO_TRADE' && !['NO_SIGNAL', null].includes(d.entryResult)) fail(`NO_TRADE must not carry an entry at ${d.key}`);
+    if (d.scores !== null && d.scores !== undefined) {
+      if (typeof d.scores !== 'object' || Array.isArray(d.scores)) fail(`scores must be an object at ${d.key}`);
+      else {
+        for (const [name, value] of Object.entries(d.scores)) {
+          if (!CHOOSER_STRATEGIES.includes(name) || name === 'NO_TRADE') fail(`unknown scored strategy ${name} at ${d.key}`);
+          if (!Number.isFinite(value) || value < 0 || value > 100) fail(`score ${name}=${value} out of 0..100 at ${d.key}`);
+        }
+      }
+    }
+    if (d.chosenScore !== null && d.chosenScore !== undefined && (!Number.isFinite(d.chosenScore) || d.chosenScore < 0 || d.chosenScore > 100)) {
+      fail(`chosenScore ${d.chosenScore} out of 0..100 at ${d.key}`);
+    }
     if (d.strategy === null && d.outcome !== 'NO_DATA') fail(`null strategy must be NO_DATA at ${d.key}`);
     if (d.strategy === null && d.entryResult !== null) fail(`NO_DATA observation must not carry an entry at ${d.key}`);
     if (d.strategy !== null && d.strategy !== 'NO_TRADE' && d.entryResult !== null && !['LONG', 'SHORT', 'NO_SIGNAL'].includes(d.entryResult)) fail(`bad selected entryResult at ${d.key}`);
@@ -669,7 +746,8 @@ function printSummary(s) {
   console.log(`  chooser ${s.chooserVersion} | start ${s.paperStart} | equity $${s.equity} | closed ${s.closed} | open ${s.open}`);
   console.log(`  net R ${s.netR} | avg R ${s.expectancyR} | max DD ${s.maxDDPct}% | decisions ${s.decisions}`);
   for (const [sym, v] of Object.entries(s.symbols || {})) {
-    console.log(`  ${sym}: ${v.status} | ${v.strategy || '—'} ${v.reason_code || ''} | entry ${v.entryResult || '—'} | last close ${v.closeT || '—'}`);
+    const scoreText = v.scores ? ` | scores ${Object.entries(v.scores).map(([k, x]) => `${k} ${x}`).join(' ')}` : '';
+    console.log(`  ${sym}: ${v.status} | ${v.strategy || '—'} ${v.reason_code || ''} | entry ${v.entryResult || '—'} | last close ${v.closeT || '—'}${scoreText}`);
   }
   if (s.halted) console.log('  HALTED — review required (kill rule)');
   console.log('  state data/v2/chooser_state.json | view web/data/chooser.json');
@@ -756,7 +834,8 @@ function main() {
   }
 
   const previousState = readJson(STATE_PATH, null);
-  const out = runChooser({ now, barsBySym, dailyBySym, fileMtimes, previousState });
+  const scoring = !process.argv.includes('--binary');
+  const out = runChooser({ now, barsBySym, dailyBySym, fileMtimes, previousState, scoring });
   if (out.status !== 'OK') {
     console.error('STALE_DATA');
     printFreshness(out.freshness);
@@ -776,7 +855,13 @@ function main() {
   }
 
   if (!noWrite) {
-    writeOutputs({ payload: out.payload, decisions: out.decisions, processedCloses: out.processedCloses, now });
+    writeOutputs({
+      payload: out.payload,
+      decisions: out.decisions,
+      processedCloses: out.processedCloses,
+      now,
+      supersededDecisionLog: out.supersededDecisionLog,
+    });
     appendRunLog({ at: iso(now), ...summary });
     console.log('state data/v2/chooser_state.json | view web/data/chooser.json | run log data/v2/chooser_runs.jsonl');
   }

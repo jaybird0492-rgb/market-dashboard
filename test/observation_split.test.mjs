@@ -203,6 +203,8 @@ test('chooser observations dedupe and catch up in chronological order', () => {
     barsBySym: inputs.bars,
     dailyBySym: inputs.daily,
     startMs: CHOOSER_START_MS,
+    // Pin the v1 binary engine: this is the audited pre-scoring regression.
+    scoring: false,
   });
   assert.equal(first.status, 'OK');
   const state = { payload: first.payload, decisions: first.decisions, lastGoodAt: new Date(CUTOFF).toISOString() };
@@ -212,6 +214,7 @@ test('chooser observations dedupe and catch up in chronological order', () => {
     dailyBySym: inputs.daily,
     startMs: CHOOSER_START_MS,
     previousState: state,
+    scoring: false,
   });
   assert.equal(second.status, 'OK');
   assert.equal(second.added, 0, 'rerunning the same closes adds no observations');

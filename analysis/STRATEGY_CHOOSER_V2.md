@@ -1,0 +1,193 @@
+# Strategy Chooser v2 — scored regimes + pullback in trend
+
+Status: **paper only, experimental, unvalidated.** This document is the
+pre-registration for chooser scoring v2 and the `PULLBACK_TREND` strategy,
+written **2026-12-07 before any v2 forward result existed**. Do not retune these
+rules on forward results.
+
+Supersedes the v1 choice layer in `analysis/STRATEGY_CHOOSER.md`. The v1 binary
+rules and their forward decision log are kept for audit; they are not rewritten.
+
+- Scoring version: **`chooser-scoring@2026-12-07-v1`**
+- Chooser version: **`chooser@2026-12-07-v2`**
+- v1 chooser version (archived): `chooser@2026-11-29-v1`
+- Pullback version: **`pullback-trend@2026-12-07-v1`**
+- Forward start (unchanged account): **2026-11-29T00:00:00Z** (first 4H bar
+  evaluated; decision at its 04:00Z close)
+- Scoring pre-registration: **2026-12-07**, before any v2 forward decision
+
+Code:
+
+- `scripts/v2_chooser.js` — pure context snapshot; owns `CHOOSER_VERSION` and
+  the frozen v1 `RULES`.
+- `scripts/v2_scores.js` — pure 0–100 scoring and scored selection.
+- `scripts/v2_pullback.js` — closed-bar pullback entry/exit detectors.
+- `scripts/v2_chooser_strat.js` — strategy wiring.
+- `scripts/v2_market_first.js` — decision-before-entry wrapper.
+- `scripts/v2_chooser_paper.js` — scored paper runner + exporter.
+- `scripts/v2_paper_pullback.js` — standalone pullback forward account.
+
+## 1. Why scoring replaces binary gates
+
+The v1 chooser was a set of binary gates. A regime either matched every
+threshold or produced `NO_TRADE`, so a slightly-missed trend was treated the
+same as dead chop. v2 scores every selectable strategy on the **same closed
+market context** and selects the highest score if it clears a minimum. The
+context is still built without any setup or entry fact.
+
+A score only makes a strategy **eligible**. It never creates a trade: the chosen
+strategy's own entry rule still has to fire, and there is no fallback.
+
+## 2. Context (unchanged inputs, one addition)
+
+The v2 context is the v1 context plus the 4H SMA20 distance
+(`closeOverSma20Pct`), which the pullback score needs:
+
+- 4H close, SMA200, SMA200 change over 24 bars (`sma200Slope24Pct`);
+- 4H ATR14 as a fraction of price (`atrPct`) and its 100-bar percentile rank
+  (`atrRank100`);
+- prior 20-bar range (`range20Pct`) and
+  `directionality20 = |20-bar return| / range20Pct`;
+- 4H SMA20 and `closeOverSma20Pct`;
+- daily close vs daily SMA200, daily SMA50 vs daily SMA200, using only daily
+  bars that had closed by the decision time;
+- freshness and sufficiency, unchanged.
+
+All measures use only bars that had closed by the decision time. The forming 4H
+bar is dropped.
+
+## 3. Score components (0–100 each strategy)
+
+Every score is an integer 0–100. Component values are rounded to one decimal and
+published in `scoreDetails` so a score can be audited back to its parts.
+
+The four trend signs are:
+
+1. daily close vs daily SMA200;
+2. daily SMA50 vs daily SMA200;
+3. 4H SMA200 slope over 24 bars;
+4. 4H close vs 4H SMA200.
+
+`trendAgreement` is 4 when all four agree, 3 when a 3–1 majority agrees, 2
+when the split is 2–2, and 0 when a sign is zero. `trendDirection` is the
+majority sign, and is 0 unless agreement is at least 3.
+
+### `DONCHIAN_4H` — trend breakout
+
+| Component | Max | Rule |
+|---|---:|---|
+| alignment | 55 | `55 × trendAgreement / 4` |
+| slope | 15 | linear ramp of `|sma200Slope24Pct|` from 0.15% to 2.0% |
+| directionality | 15 | linear ramp of `directionality20` from 0.35 to 0.60 |
+| dailyDistance | 10 | linear ramp of `|dailyCloseOverSma200Pct|` from 2% to 5% |
+| volatility | 5 | `atrPct` in 0.6%–6%, `atrRank100` in 0.15–0.85, soft shoulders |
+
+Score is 0 when `trendDirection` is 0. The strategy still needs its own
+Donchian 20/10 breakout, dual daily gate, and native 4H SMA200 filter.
+
+### `PULLBACK_TREND` — continuation after a pullback
+
+| Component | Max | Rule |
+|---|---:|---|
+| alignment | 30 | `30 × trendAgreement / 4` |
+| proximityToSma20 | 30 | 30 at `|closeOverSma20Pct| ≤ 0.2%`, falling to 0 at 3% |
+| trendIntegrity | 15 | 15 near the 4H SMA200, falling to 0 at 12% away |
+| volatility | 25 | `atrPct` in 0.6%–5%, `atrRank100` in 0.10–0.85, soft shoulders |
+
+Score is 0 when `trendDirection` is 0. The strategy still needs its own pullback
+setup (section 4).
+
+### `FAILED_BREAKOUT_REVERSAL` — range / mean reversion
+
+| Component | Max | Rule |
+|---|---:|---|
+| nonTrend | 25 | 25 when `trendAgreement < 3` |
+| flatSlope | 20 | 20 at `|sma200Slope24Pct| ≤ 0.2%`, falling to 0 at 1.2% |
+| lowDirectionality | 20 | 20 at `directionality20 ≤ 0.15`, falling to 0 at 0.45 |
+| nearMean | 20 | 20 within 1% of the 4H SMA200, falling to 0 at 6% |
+| volatility | 15 | `atrPct` in 0.8%–6%, `atrRank100` in 0.05–0.85, soft shoulders |
+
+Score is 0 when `trendAgreement ≥ 3`. A range score in a trending context is a
+false match, so it cannot outrank a trend strategy on the same bar. The strategy
+still needs its own failed-breakout pattern and daily gate.
+
+## 4. Pullback in trend — frozen entry and exit
+
+Long rules (short is the exact mirror):
+
+1. **Trend intact:** the 4H close is above the 4H SMA200.
+2. **Pullback touch:** within the last 8 closed bars, some bar's low reached
+   within 0.4% of its own 4H SMA20 while that bar still closed above SMA200.
+3. **Reclaim:** the previous close was at or below its SMA20 and the current
+   close is above its SMA20.
+4. **Rejection candle:** bullish body, lower wick at least 35% of the bar range,
+   and the close in the top half of the range.
+5. **Not chasing:** the current close is within 2.0 × ATR14 of the pullback low.
+6. **Daily gate:** the same closed-daily gate the Donchian layer uses (long
+   allowed above daily SMA50, short below daily SMA200, both sides in the band).
+
+Stop and exits are not changed by this strategy:
+
+- the engine's existing stop is 2.5 × ATR14 (the pullback rule keeps the close
+  within 2.0 × ATR14 of the extreme, so the stop sits beyond the pullback
+  extreme);
+- the strategy's own exit is a close through the **opposite 10-bar channel**
+  (long closes below the prior 10-bar low, short above the prior 10-bar high);
+- the engine's disaster stop and 360-bar max hold still apply.
+
+## 5. Selection
+
+- Compute all three scores from the same context.
+- Rank by score; exact ties break deterministically in this order:
+  `DONCHIAN_4H`, `PULLBACK_TREND`, `FAILED_BREAKOUT_REVERSAL`.
+- Select the top strategy only if its score is **at least 65** (the default
+  `MIN_SCORE`). Otherwise publish `NO_TRADE` with reason code
+  `BELOW_THRESHOLD`.
+- Publish every score, the chosen score, the minimum, and whether the top two
+  are within 5 points (`nearTie`) with the runner-up.
+- Stale or insufficient context is still a data state (`STALE_CONTEXT` /
+  `INSUFFICIENT_CONTEXT`), not a market `NO_TRADE`.
+- The chosen strategy's own entry detector still decides. A selected strategy
+  may return `NO_SIGNAL`; there is no fallback.
+
+## 6. Accounts and isolation
+
+- The chooser account remains one shared BTC+ETH paper account, $10,000 start,
+  0.75% risk per trade, max 2 positions, 1.5% total open risk, 60% notional cap,
+  360-bar max hold, and the existing futures costs.
+- Fill modelling, risk sizing, and the one-position-per-symbol rule are
+  unchanged.
+- Scoring v2 is a rule change, not a silent rewrite. The account keeps its
+  original 2026-11-29 start and continuous equity, but the v1 decision log is
+  archived under `supersededDecisionLog` in the state file and is not rewritten.
+  The published decision log starts fresh for `chooser@2026-12-07-v2`.
+- `PULLBACK_TREND` has a separate standalone paper account
+  (`scripts/v2_paper_pullback.js`) writing only
+  `data/v2/paper_pullback_state.json` and
+  `data/v2/paper_pullback_runs.jsonl`. It does not write `web/data`.
+- Disabling scoring (`scoring: false`) restores the v1 binary chooser and the
+  old replay. The regression test pins that replay.
+
+## 7. What is deliberately not enabled yet
+
+Volatility-squeeze breakout and range fade are specified but **not
+implemented**. They will be added as standalone paper accounts first, with their
+own frozen versions, before they can be scored or selected. This document does
+not pre-register their thresholds.
+
+## 8. Verification
+
+```bash
+node --test test/v2_scores.test.mjs
+node --test test/v2_chooser.test.mjs
+node --test test/observation_split.test.mjs
+node --test test/*.mjs
+node scripts/v2_chooser_paper.js --verify
+node scripts/v2_paper_pullback.js --check
+```
+
+The scoring tests pin score bounds and component sums, regime exclusivity,
+threshold selection, near-tie publication, the data-state distinction, the
+pullback long/short/mirror/rejection/gate/exit rules, and that a high score does
+not create an entry. The observation-split test pins the unchanged binary replay
+when scoring is disabled.

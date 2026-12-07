@@ -34,21 +34,26 @@
 const { loadBars } = require('./v2_backtest');
 const { dailyGateFactory, dualGateStrat } = require('./v2_timeframes');
 const { failedBreakoutStrat } = require('./v2_failedbreakout');
+const { pullbackTrendStrat } = require('./v2_pullback');
 const { buildMarketContext, selectFromMarket, H4 } = require('./v2_market_context');
 
 function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
   const {
     makeDonchian = (b, i) => dualGateStrat(sym)(b, i),
     makeReversal = (b, i) => failedBreakoutStrat(b, i, dailyGateFactory(sym)),
+    makePullback = (b, i) => pullbackTrendStrat(b, i, dailyGateFactory(sym)),
     buildContext = buildMarketContext,
     select = selectFromMarket,
     dailyBars = loadBars(sym, '1d'),
   } = opts;
 
-  // Construct both strategies once per symbol. Constructing them does not run
-  // an entry detector; it only wires state and exit rules.
-  const stratDonchian = makeDonchian(bars, ind);
-  const stratRev = makeReversal(bars, ind);
+  // Construct every selectable strategy once per symbol. Constructing one does
+  // not run an entry detector; it only wires state and exit rules.
+  const strategies = {
+    DONCHIAN_4H: makeDonchian(bars, ind),
+    FAILED_BREAKOUT_REVERSAL: makeReversal(bars, ind),
+  };
+  if (typeof makePullback === 'function') strategies.PULLBACK_TREND = makePullback(bars, ind);
 
   const observations = [];
   const byIndex = new Map();
@@ -98,6 +103,13 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
       strategy: decision.strategy,
       outcome: decision.outcome,
       chooserVersion: decision.chooserVersion || null,
+      scoringVersion: decision.scoringVersion || null,
+      scores: decision.scores || null,
+      scoreDetails: decision.scoreDetails || null,
+      chosenScore: Number.isFinite(decision.chosenScore) ? decision.chosenScore : null,
+      minScore: Number.isFinite(decision.minScore) ? decision.minScore : null,
+      nearTie: decision.nearTie === true,
+      runnerUp: decision.runnerUp || null,
       reason_code: decision.reason_code,
       reason: decision.reason,
       // entry fields are appended only when the entry check actually runs.
@@ -141,11 +153,7 @@ function makeMarketFirstStrat(sym, bars, ind, opts = {}) {
         return 0;
       }
 
-      const stratFor = rec.strategy === 'DONCHIAN_4H'
-        ? stratDonchian
-        : rec.strategy === 'FAILED_BREAKOUT_REVERSAL'
-          ? stratRev
-          : null;
+      const stratFor = strategies[rec.strategy] || null;
 
       // Run ONLY the chosen strategy's entry detector. There is no fallback.
       const d = stratFor ? stratFor.entryDir(i) : 0;
