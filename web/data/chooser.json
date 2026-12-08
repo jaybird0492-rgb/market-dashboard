@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-07T23:28:56.379Z",
+  "updatedAt": "2026-12-08T08:28:31.670Z",
   "strategy": "Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs SQUEEZE_BREAKOUT vs RANGE_FADE vs NO_TRADE (paper only)",
   "rules": "Chooser v3: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65, configurable); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy's own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. SQUEEZE_BREAKOUT = 6 closed bars of ATR%/bandwidth compression then close beyond the prior 10-bar range; exit on opposite 10-bar channel or 180 bars. RANGE_FADE = weak trend + close near a 40-60 bar range edge + rejection candle; exit at range midpoint or 120 bars. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.",
   "paperStart": "2026-11-29T00:00:00.000Z",
@@ -14,7 +14,7 @@
   "losingStreak": 0,
   "halted": false,
   "killRule": "Experimental, unvalidated. Review at 30 closed trades; halt if drawdown > 25% or 15 consecutive losers. No retuning on forward results.",
-  "daysElapsed": 9,
+  "daysElapsed": 10,
   "daysTotal": 90,
   "open": [],
   "pending": [],
@@ -361,7 +361,19 @@
       "equity": 10136.56
     },
     {
-      "t": "2026-12-07T23:28:56.379Z",
+      "t": "2026-12-07T20:00:00.000Z",
+      "equity": 10136.56
+    },
+    {
+      "t": "2026-12-08T00:00:00.000Z",
+      "equity": 10136.56
+    },
+    {
+      "t": "2026-12-08T04:00:00.000Z",
+      "equity": 10136.56
+    },
+    {
+      "t": "2026-12-08T08:28:31.670Z",
       "equity": 10136.56
     }
   ],
@@ -440,10 +452,10 @@
   },
   "freshness": {
     "status": "OK",
-    "checkedAt": "2026-12-07T23:28:56.379Z",
+    "checkedAt": "2026-12-08T08:28:31.670Z",
     "expected": {
-      "h4": "2026-12-07T16:00:00.000Z",
-      "daily": "2026-12-06T00:00:00.000Z"
+      "h4": "2026-12-08T04:00:00.000Z",
+      "daily": "2026-12-07T00:00:00.000Z"
     },
     "symbols": {
       "BTC": {
@@ -452,10 +464,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2026-12-07T16:00:00.000Z",
-          "latestClose": "2026-12-07T20:00:00.000Z",
-          "expected": "2026-12-07T16:00:00.000Z",
-          "fileMtime": "2026-12-07T23:28:53.048Z",
+          "latest": "2026-12-08T04:00:00.000Z",
+          "latestClose": "2026-12-08T08:00:00.000Z",
+          "expected": "2026-12-08T04:00:00.000Z",
+          "fileMtime": "2026-12-08T08:28:28.448Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -466,10 +478,10 @@
           "tf": "1d",
           "rows": 1499,
           "minBars": 200,
-          "latest": "2026-12-06T00:00:00.000Z",
-          "latestClose": "2026-12-07T00:00:00.000Z",
-          "expected": "2026-12-06T00:00:00.000Z",
-          "fileMtime": "2026-12-07T23:28:53.712Z",
+          "latest": "2026-12-07T00:00:00.000Z",
+          "latestClose": "2026-12-08T00:00:00.000Z",
+          "expected": "2026-12-07T00:00:00.000Z",
+          "fileMtime": "2026-12-08T08:28:29.112Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -482,10 +494,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2026-12-07T16:00:00.000Z",
-          "latestClose": "2026-12-07T20:00:00.000Z",
-          "expected": "2026-12-07T16:00:00.000Z",
-          "fileMtime": "2026-12-07T23:28:55.041Z",
+          "latest": "2026-12-08T04:00:00.000Z",
+          "latestClose": "2026-12-08T08:00:00.000Z",
+          "expected": "2026-12-08T04:00:00.000Z",
+          "fileMtime": "2026-12-08T08:28:30.434Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -496,10 +508,10 @@
           "tf": "1d",
           "rows": 1499,
           "minBars": 200,
-          "latest": "2026-12-06T00:00:00.000Z",
-          "latestClose": "2026-12-07T00:00:00.000Z",
-          "expected": "2026-12-06T00:00:00.000Z",
-          "fileMtime": "2026-12-07T23:28:55.702Z",
+          "latest": "2026-12-07T00:00:00.000Z",
+          "latestClose": "2026-12-08T00:00:00.000Z",
+          "expected": "2026-12-07T00:00:00.000Z",
+          "fileMtime": "2026-12-08T08:28:31.095Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -510,11 +522,11 @@
     "reasons": []
   },
   "processedCloses": {
-    "BTC": "2026-12-07T20:00:00.000Z",
-    "ETH": "2026-12-07T20:00:00.000Z"
+    "BTC": "2026-12-08T08:00:00.000Z",
+    "ETH": "2026-12-08T08:00:00.000Z"
   },
-  "decisionsAddedThisRun": 2,
-  "observationsAddedThisRun": 2,
+  "decisionsAddedThisRun": 6,
+  "observationsAddedThisRun": 6,
   "observationStart": "2026-11-29T00:00:00.000Z",
   "executionStart": "2026-11-29T00:00:00.000Z",
   "observationPolicy": {
@@ -526,21 +538,21 @@
   "observationProgress": {
     "BTC": {
       "sym": "BTC",
-      "observations": 53,
-      "entryEvaluated": 22,
+      "observations": 56,
+      "entryEvaluated": 25,
       "held": 31,
       "noData": 0,
-      "latestAt": "2026-12-07T20:00:00.000Z",
+      "latestAt": "2026-12-08T08:00:00.000Z",
       "latestStrategy": "DONCHIAN_4H",
       "latestSignalState": "NO_SIGNAL"
     },
     "ETH": {
       "sym": "ETH",
-      "observations": 53,
-      "entryEvaluated": 30,
+      "observations": 56,
+      "entryEvaluated": 33,
       "held": 23,
       "noData": 0,
-      "latestAt": "2026-12-07T20:00:00.000Z",
+      "latestAt": "2026-12-08T08:00:00.000Z",
       "latestStrategy": "DONCHIAN_4H",
       "latestSignalState": "NO_SIGNAL"
     }
@@ -667,7 +679,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1449,
@@ -782,7 +794,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1450,
@@ -897,7 +909,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1450,
@@ -1012,7 +1024,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1451,
@@ -1127,7 +1139,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1451,
@@ -1242,7 +1254,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1452,
@@ -1357,7 +1369,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1452,
@@ -1472,7 +1484,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1453,
@@ -1589,7 +1601,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1453,
@@ -1704,7 +1716,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1454,
@@ -1819,7 +1831,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1454,
@@ -1934,7 +1946,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1455,
@@ -2049,7 +2061,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1455,
@@ -2164,7 +2176,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1456,
@@ -2279,7 +2291,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1456,
@@ -2394,7 +2406,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1457,
@@ -2515,7 +2527,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1457,
@@ -2636,7 +2648,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1458,
@@ -2751,7 +2763,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1458,
@@ -2866,7 +2878,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1459,
@@ -2983,7 +2995,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1459,
@@ -3098,7 +3110,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1460,
@@ -3219,7 +3231,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1460,
@@ -3334,7 +3346,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1461,
@@ -3455,7 +3467,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1461,
@@ -3570,7 +3582,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1462,
@@ -3685,7 +3697,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1462,
@@ -3800,7 +3812,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1463,
@@ -3915,7 +3927,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1463,
@@ -4030,7 +4042,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1464,
@@ -4145,7 +4157,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1464,
@@ -4260,7 +4272,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1465,
@@ -4375,7 +4387,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1465,
@@ -4490,7 +4502,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1466,
@@ -4605,7 +4617,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1466,
@@ -4720,7 +4732,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1467,
@@ -4835,7 +4847,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1467,
@@ -4950,7 +4962,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1468,
@@ -5065,7 +5077,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1468,
@@ -5180,7 +5192,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1469,
@@ -5295,7 +5307,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1469,
@@ -5410,7 +5422,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1470,
@@ -5525,7 +5537,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1470,
@@ -5640,7 +5652,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1471,
@@ -5755,7 +5767,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1471,
@@ -5870,7 +5882,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1472,
@@ -5985,7 +5997,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1472,
@@ -6100,7 +6112,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1473,
@@ -6215,7 +6227,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1473,
@@ -6330,7 +6342,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1474,
@@ -6447,7 +6459,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1474,
@@ -6564,7 +6576,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1475,
@@ -6679,7 +6691,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1475,
@@ -6794,7 +6806,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1476,
@@ -6909,7 +6921,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1476,
@@ -7024,7 +7036,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1477,
@@ -7139,7 +7151,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1477,
@@ -7254,7 +7266,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1478,
@@ -7369,7 +7381,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1478,
@@ -7484,7 +7496,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1479,
@@ -7599,7 +7611,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1479,
@@ -7714,7 +7726,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1480,
@@ -7829,7 +7841,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1480,
@@ -7944,7 +7956,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1481,
@@ -8059,7 +8071,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1481,
@@ -8174,7 +8186,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1482,
@@ -8289,7 +8301,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1482,
@@ -8404,7 +8416,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1483,
@@ -8519,7 +8531,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1483,
@@ -8634,7 +8646,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1484,
@@ -8749,7 +8761,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1484,
@@ -8864,7 +8876,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1485,
@@ -8979,7 +8991,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1485,
@@ -9094,7 +9106,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1486,
@@ -9209,7 +9221,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1486,
@@ -9324,7 +9336,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1487,
@@ -9439,7 +9451,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1487,
@@ -9554,7 +9566,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1488,
@@ -9669,7 +9681,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1488,
@@ -9784,7 +9796,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1489,
@@ -9899,7 +9911,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1489,
@@ -10014,7 +10026,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1490,
@@ -10129,7 +10141,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1490,
@@ -10244,7 +10256,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1491,
@@ -10359,7 +10371,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1491,
@@ -10474,7 +10486,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1492,
@@ -10589,7 +10601,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1492,
@@ -10704,7 +10716,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1493,
@@ -10819,7 +10831,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1493,
@@ -10934,7 +10946,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1494,
@@ -11049,7 +11061,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1494,
@@ -11164,7 +11176,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1495,
@@ -11279,7 +11291,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1495,
@@ -11394,7 +11406,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1496,
@@ -11509,7 +11521,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1496,
@@ -11624,7 +11636,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1497,
@@ -11739,7 +11751,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1497,
@@ -11854,7 +11866,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -11969,7 +11981,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12084,7 +12096,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12199,7 +12211,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12314,7 +12326,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12429,7 +12441,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12544,7 +12556,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12649,15 +12661,17 @@
       "blockedBy": null,
       "key": "BTC@2026-12-07T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T23:28:56.379Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -12762,6 +12776,686 @@
       "blockedBy": null,
       "key": "ETH@2026-12-07T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T23:28:56.379Z",
+      "processedInRun": false,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
+    },
+    {
+      "i": 1496,
+      "at": "2026-12-08T00:00:00.000Z",
+      "barOpenT": "2026-12-07T20:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 0,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47428.06,
+        "closeT": "2026-12-08T00:00:00.000Z",
+        "atrPct": 0.0387179800038654,
+        "atrRank100": 0.81,
+        "range20Pct": 0.2515276821358494,
+        "directionality20": 0.28896866415436745,
+        "ret20Pct": -0.07268361830464076,
+        "sma200Slope24Pct": -0.05587590472968884,
+        "closeOverSma200Pct": -0.24939420128823653,
+        "sma20_4h": 45666.599000000104,
+        "closeOverSma20Pct": 0.038572195840550494,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.5528485339248096,
+        "edgeProximity20": 0.4471514660751904,
+        "utcDay": "2026-12-08",
+        "utcHour": 0,
+        "h4Bars": 1497,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T00:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T00:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1496,
+      "at": "2026-12-08T00:00:00.000Z",
+      "barOpenT": "2026-12-07T20:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 0,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1442.96,
+        "closeT": "2026-12-08T00:00:00.000Z",
+        "atrPct": 0.03635300511897698,
+        "atrRank100": 0.82,
+        "range20Pct": 0.24579336918556288,
+        "directionality20": 0.2984478179972672,
+        "ret20Pct": -0.07335649471162797,
+        "sma200Slope24Pct": -0.05266430303906533,
+        "closeOverSma200Pct": -0.20060173145711613,
+        "sma20_4h": 1419.9379999999994,
+        "closeOverSma20Pct": 0.016213383964652328,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.5632277892125076,
+        "edgeProximity20": 0.4367722107874924,
+        "utcDay": "2026-12-08",
+        "utcHour": 0,
+        "h4Bars": 1497,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T00:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 70,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 70,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 14.8,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 70, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T00:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1497,
+      "at": "2026-12-08T04:00:00.000Z",
+      "barOpenT": "2026-12-08T00:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47060.99,
+        "closeT": "2026-12-08T04:00:00.000Z",
+        "atrPct": 0.037793013496388514,
+        "atrRank100": 0.8,
+        "range20Pct": 0.2258267410014111,
+        "directionality20": 0.15660339570888668,
+        "ret20Pct": -0.03536523448269224,
+        "sma200Slope24Pct": -0.05653647503942716,
+        "closeOverSma200Pct": -0.2532572711414981,
+        "sma20_4h": 45580.332000000104,
+        "closeOverSma20Pct": 0.03248458128826037,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.5860309401061193,
+        "edgeProximity20": 0.41396905989388066,
+        "utcDay": "2026-12-08",
+        "utcHour": 4,
+        "h4Bars": 1498,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T04:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T04:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1497,
+      "at": "2026-12-08T04:00:00.000Z",
+      "barOpenT": "2026-12-08T00:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1438.72,
+        "closeT": "2026-12-08T04:00:00.000Z",
+        "atrPct": 0.035004186234203594,
+        "atrRank100": 0.81,
+        "range20Pct": 0.2255477090747331,
+        "directionality20": 0.3148797117585184,
+        "ret20Pct": -0.07102039762124612,
+        "sma200Slope24Pct": -0.053552179431831326,
+        "closeOverSma200Pct": -0.20080832389860115,
+        "sma20_4h": 1414.4384999999995,
+        "closeOverSma20Pct": 0.017166882830183416,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.6025269645608629,
+        "edgeProximity20": 0.3974730354391372,
+        "utcDay": "2026-12-08",
+        "utcHour": 4,
+        "h4Bars": 1498,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T04:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 69,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 69,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 13.7,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T04:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-08T08:00:00.000Z",
+      "barOpenT": "2026-12-08T04:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 8,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47614.38,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.03586312459282898,
+        "atrRank100": 0.76,
+        "range20Pct": 0.1711065018593122,
+        "directionality20": 0.2715845955877162,
+        "ret20Pct": 0.04646989010989011,
+        "sma200Slope24Pct": -0.057095742049755094,
+        "closeOverSma200Pct": -0.24249971286125438,
+        "sma20_4h": 45686.05100000011,
+        "closeOverSma20Pct": 0.04220826615108142,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.8323802369668825,
+        "edgeProximity20": 0.16761976303311757,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T08:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-08T08:00:00.000Z",
+      "barOpenT": "2026-12-08T04:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 8,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1442.07,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.033635968565294244,
+        "atrRank100": 0.8,
+        "range20Pct": 0.21274972782181167,
+        "directionality20": 0.09185177777557942,
+        "ret20Pct": 0.01954144072170405,
+        "sma200Slope24Pct": -0.05437468827999081,
+        "closeOverSma200Pct": -0.1967554282173305,
+        "sma20_4h": 1415.8204999999994,
+        "closeOverSma20Pct": 0.01854013273575328,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.6482073011734026,
+        "edgeProximity20": 0.3517926988265974,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 67,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 67,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 12.3,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T08:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
       "processedInRun": true,
       "signalState": "NO_SIGNAL",
       "catchUp": false,
@@ -12775,696 +13469,6 @@
   ],
   "recentDecisions": [
     {
-      "i": 1482,
-      "at": "2026-12-04T16:00:00.000Z",
-      "barOpenT": "2026-12-04T12:00:00.000Z",
-      "sym": "BTC",
-      "utcDay": "2026-12-04",
-      "utcHour": 16,
-      "dataStatus": "OK",
-      "context": {
-        "close": 51145.5,
-        "closeT": "2026-12-04T16:00:00.000Z",
-        "atrPct": 0.03720797770332994,
-        "atrRank100": 0.99,
-        "range20Pct": 0.22289350969293487,
-        "directionality20": 0.7060565657554072,
-        "ret20Pct": -0.15737542598296317,
-        "sma200Slope24Pct": -0.03766850681460476,
-        "closeOverSma200Pct": -0.22968767770444387,
-        "sma20_4h": 56651.622000000054,
-        "closeOverSma20Pct": -0.09719266290380968,
-        "dailyCloseOverSma200Pct": -0.2581521049324993,
-        "dailySma50OverSma200Pct": 0.0026277467580664293,
-        "rangePos20": 0.09171052631578948,
-        "edgeProximity20": 0.09171052631578948,
-        "utcDay": "2026-12-04",
-        "utcHour": 16,
-        "h4Bars": 1483,
-        "dailyBars": 1496,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-04T16:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
-        "trendAgreement": 3,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 84,
-          "PULLBACK_TREND": 38,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 84,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 84,
-        "PULLBACK_TREND": 38,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 41.3,
-          "slope": 15,
-          "directionality": 15,
-          "dailyDistance": 10,
-          "volatility": 3
-        },
-        "PULLBACK_TREND": {
-          "alignment": 22.5,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 15.7
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 84,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 84, PULLBACK_TREND 38, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "BTC@2026-12-04T16:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
-      "i": 1482,
-      "at": "2026-12-04T16:00:00.000Z",
-      "barOpenT": "2026-12-04T12:00:00.000Z",
-      "sym": "ETH",
-      "utcDay": "2026-12-04",
-      "utcHour": 16,
-      "dataStatus": "OK",
-      "context": {
-        "close": 1557.19,
-        "closeT": "2026-12-04T16:00:00.000Z",
-        "atrPct": 0.03276589410071819,
-        "atrRank100": 0.99,
-        "range20Pct": 0.15797686859021698,
-        "directionality20": 0.5457450354482529,
-        "ret20Pct": -0.08621509174877195,
-        "sma200Slope24Pct": -0.03933944107020937,
-        "closeOverSma200Pct": -0.17672902751707742,
-        "sma20_4h": 1629.948499999999,
-        "closeOverSma20Pct": -0.044638526922782584,
-        "dailyCloseOverSma200Pct": -0.2277564367163032,
-        "dailySma50OverSma200Pct": -0.017717246477150117,
-        "rangePos20": 0.31378048780487827,
-        "edgeProximity20": 0.31378048780487827,
-        "utcDay": "2026-12-04",
-        "utcHour": 16,
-        "h4Bars": 1483,
-        "dailyBars": 1496,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-04T16:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
-        "trendAgreement": 4,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 95,
-          "PULLBACK_TREND": 46,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 95,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 95,
-        "PULLBACK_TREND": 46,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 55,
-          "slope": 15,
-          "directionality": 11.7,
-          "dailyDistance": 10,
-          "volatility": 3
-        },
-        "PULLBACK_TREND": {
-          "alignment": 30,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 15.7
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 95,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 95, PULLBACK_TREND 46, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "ETH@2026-12-04T16:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
-      "i": 1483,
-      "at": "2026-12-04T20:00:00.000Z",
-      "barOpenT": "2026-12-04T16:00:00.000Z",
-      "sym": "BTC",
-      "utcDay": "2026-12-04",
-      "utcHour": 20,
-      "dataStatus": "OK",
-      "context": {
-        "close": 48786.33,
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "atrPct": 0.04039285493517431,
-        "atrRank100": 1,
-        "range20Pct": 0.2336720142712108,
-        "directionality20": 0.869300086534191,
-        "ret20Pct": -0.20313110222658226,
-        "sma200Slope24Pct": -0.03816312236520136,
-        "closeOverSma200Pct": -0.26360161900162804,
-        "sma20_4h": 56029.812000000056,
-        "closeOverSma20Pct": -0.12927907022068974,
-        "dailyCloseOverSma200Pct": -0.2581521049324993,
-        "dailySma50OverSma200Pct": 0.0026277467580664293,
-        "rangePos20": -0.11523421052631563,
-        "edgeProximity20": -0.11523421052631563,
-        "utcDay": "2026-12-04",
-        "utcHour": 20,
-        "h4Bars": 1484,
-        "dailyBars": 1496,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
-        "trendAgreement": 3,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 84,
-          "PULLBACK_TREND": 38,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 84,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 84,
-        "PULLBACK_TREND": 38,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 41.3,
-          "slope": 15,
-          "directionality": 15,
-          "dailyDistance": 10,
-          "volatility": 2.9
-        },
-        "PULLBACK_TREND": {
-          "alignment": 22.5,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 15
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 84,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 84, PULLBACK_TREND 38, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "BTC@2026-12-04T20:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
-      "i": 1483,
-      "at": "2026-12-04T20:00:00.000Z",
-      "barOpenT": "2026-12-04T16:00:00.000Z",
-      "sym": "ETH",
-      "utcDay": "2026-12-04",
-      "utcHour": 20,
-      "dataStatus": "OK",
-      "context": {
-        "close": 1548.71,
-        "closeT": "2026-12-04T20:00:00.000Z",
-        "atrPct": 0.03235344227735459,
-        "atrRank100": 0.96,
-        "range20Pct": 0.15884187485068219,
-        "directionality20": 0.5912731439333186,
-        "ret20Pct": -0.09391893473122559,
-        "sma200Slope24Pct": -0.03936989563562554,
-        "closeOverSma200Pct": -0.17964746415661959,
-        "sma20_4h": 1621.921999999999,
-        "closeOverSma20Pct": -0.04513903874538905,
-        "dailyCloseOverSma200Pct": -0.2277564367163032,
-        "dailySma50OverSma200Pct": -0.017717246477150117,
-        "rangePos20": 0.27930894308943105,
-        "edgeProximity20": 0.27930894308943105,
-        "utcDay": "2026-12-04",
-        "utcHour": 20,
-        "h4Bars": 1484,
-        "dailyBars": 1496,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-04T20:00:00.000Z",
-        "dailyAsOf": "2026-12-04T00:00:00.000Z",
-        "trendAgreement": 4,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 98,
-          "PULLBACK_TREND": 48,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 98,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 98,
-        "PULLBACK_TREND": 48,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 55,
-          "slope": 15,
-          "directionality": 14.5,
-          "dailyDistance": 10,
-          "volatility": 3.4
-        },
-        "PULLBACK_TREND": {
-          "alignment": 30,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 17.7
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 98,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 98, PULLBACK_TREND 48, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "ETH@2026-12-04T20:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
-      "i": 1484,
-      "at": "2026-12-05T00:00:00.000Z",
-      "barOpenT": "2026-12-04T20:00:00.000Z",
-      "sym": "BTC",
-      "utcDay": "2026-12-05",
-      "utcHour": 0,
-      "dataStatus": "OK",
-      "context": {
-        "close": 45500,
-        "closeT": "2026-12-05T00:00:00.000Z",
-        "atrPct": 0.05117433117209429,
-        "atrRank100": 1,
-        "range20Pct": 0.28113120879120884,
-        "directionality20": 0.9053931645944636,
-        "ret20Pct": -0.25453427479373947,
-        "sma200Slope24Pct": -0.039060761000569766,
-        "closeOverSma200Pct": -0.31151855565720177,
-        "sma20_4h": 55253.02850000006,
-        "closeOverSma20Pct": -0.1765157270972042,
-        "dailyCloseOverSma200Pct": -0.3599461560260262,
-        "dailySma50OverSma200Pct": -0.005488914673257628,
-        "rangePos20": -0.24321676867474953,
-        "edgeProximity20": -0.24321676867474953,
-        "utcDay": "2026-12-05",
-        "utcHour": 0,
-        "h4Bars": 1485,
-        "dailyBars": 1497,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-05T00:00:00.000Z",
-        "dailyAsOf": "2026-12-05T00:00:00.000Z",
-        "trendAgreement": 4,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 98,
-          "PULLBACK_TREND": 44,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 98,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 98,
-        "PULLBACK_TREND": 44,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 55,
-          "slope": 15,
-          "directionality": 15,
-          "dailyDistance": 10,
-          "volatility": 2.9
-        },
-        "PULLBACK_TREND": {
-          "alignment": 30,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 14.2
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 98,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 98, PULLBACK_TREND 44, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "BTC@2026-12-05T00:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
-      "i": 1484,
-      "at": "2026-12-05T00:00:00.000Z",
-      "barOpenT": "2026-12-04T20:00:00.000Z",
-      "sym": "ETH",
-      "utcDay": "2026-12-05",
-      "utcHour": 0,
-      "dataStatus": "OK",
-      "context": {
-        "close": 1414.43,
-        "closeT": "2026-12-05T00:00:00.000Z",
-        "atrPct": 0.045519562886094635,
-        "atrRank100": 1,
-        "range20Pct": 0.17392165041748264,
-        "directionality20": 0.9639364179435519,
-        "ret20Pct": -0.16764941270625888,
-        "sma200Slope24Pct": -0.03990385563747412,
-        "closeOverSma200Pct": -0.24908011079231107,
-        "sma20_4h": 1607.6774999999986,
-        "closeOverSma20Pct": -0.12020290139035894,
-        "dailyCloseOverSma200Pct": -0.32227667276336613,
-        "dailySma50OverSma200Pct": -0.025881064762032224,
-        "rangePos20": -0.2665447154471542,
-        "edgeProximity20": -0.2665447154471542,
-        "utcDay": "2026-12-05",
-        "utcHour": 0,
-        "h4Bars": 1485,
-        "dailyBars": 1497,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-05T00:00:00.000Z",
-        "dailyAsOf": "2026-12-05T00:00:00.000Z",
-        "trendAgreement": 4,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 98,
-          "PULLBACK_TREND": 45,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 0,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 98,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 98,
-        "PULLBACK_TREND": 45,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 0,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 55,
-          "slope": 15,
-          "directionality": 15,
-          "dailyDistance": 10,
-          "volatility": 2.9
-        },
-        "PULLBACK_TREND": {
-          "alignment": 30,
-          "proximityToSma20": 0,
-          "trendIntegrity": 0,
-          "volatility": 15
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 0,
-          "bandwidth": 0,
-          "lowDirectionality": 0
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 98,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 98, PULLBACK_TREND 45, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "ETH@2026-12-05T00:00:00.000Z",
-      "firstSeenAt": "2026-12-07T11:13:50.518Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
-    },
-    {
       "i": 1485,
       "at": "2026-12-05T04:00:00.000Z",
       "barOpenT": "2026-12-05T00:00:00.000Z",
@@ -13577,7 +13581,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1485,
@@ -13692,7 +13696,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1486,
@@ -13807,7 +13811,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1486,
@@ -13922,7 +13926,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1487,
@@ -14037,7 +14041,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1487,
@@ -14152,7 +14156,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1488,
@@ -14267,7 +14271,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1488,
@@ -14382,7 +14386,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1489,
@@ -14497,7 +14501,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1489,
@@ -14612,7 +14616,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1490,
@@ -14727,7 +14731,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1490,
@@ -14842,7 +14846,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1491,
@@ -14957,7 +14961,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1491,
@@ -15072,7 +15076,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1492,
@@ -15187,7 +15191,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1492,
@@ -15302,7 +15306,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1493,
@@ -15417,7 +15421,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1493,
@@ -15532,7 +15536,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1494,
@@ -15647,7 +15651,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1494,
@@ -15762,7 +15766,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1495,
@@ -15877,7 +15881,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1495,
@@ -15992,7 +15996,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1496,
@@ -16107,7 +16111,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1496,
@@ -16222,7 +16226,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1497,
@@ -16337,7 +16341,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1497,
@@ -16452,7 +16456,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -16567,7 +16571,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -16682,7 +16686,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -16797,7 +16801,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -16912,7 +16916,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -17027,7 +17031,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -17142,7 +17146,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2026-12-07T23:28:56.379Z"
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -17247,15 +17251,17 @@
       "blockedBy": null,
       "key": "BTC@2026-12-07T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T23:28:56.379Z",
-      "processedInRun": true,
+      "processedInRun": false,
       "signalState": "NO_SIGNAL",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED"
-      }
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
     },
     {
       "i": 1498,
@@ -17360,6 +17366,686 @@
       "blockedBy": null,
       "key": "ETH@2026-12-07T20:00:00.000Z",
       "firstSeenAt": "2026-12-07T23:28:56.379Z",
+      "processedInRun": false,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      },
+      "conflict": false,
+      "lastSeenAt": "2026-12-08T08:28:31.670Z"
+    },
+    {
+      "i": 1496,
+      "at": "2026-12-08T00:00:00.000Z",
+      "barOpenT": "2026-12-07T20:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 0,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47428.06,
+        "closeT": "2026-12-08T00:00:00.000Z",
+        "atrPct": 0.0387179800038654,
+        "atrRank100": 0.81,
+        "range20Pct": 0.2515276821358494,
+        "directionality20": 0.28896866415436745,
+        "ret20Pct": -0.07268361830464076,
+        "sma200Slope24Pct": -0.05587590472968884,
+        "closeOverSma200Pct": -0.24939420128823653,
+        "sma20_4h": 45666.599000000104,
+        "closeOverSma20Pct": 0.038572195840550494,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.5528485339248096,
+        "edgeProximity20": 0.4471514660751904,
+        "utcDay": "2026-12-08",
+        "utcHour": 0,
+        "h4Bars": 1497,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T00:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T00:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1496,
+      "at": "2026-12-08T00:00:00.000Z",
+      "barOpenT": "2026-12-07T20:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 0,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1442.96,
+        "closeT": "2026-12-08T00:00:00.000Z",
+        "atrPct": 0.03635300511897698,
+        "atrRank100": 0.82,
+        "range20Pct": 0.24579336918556288,
+        "directionality20": 0.2984478179972672,
+        "ret20Pct": -0.07335649471162797,
+        "sma200Slope24Pct": -0.05266430303906533,
+        "closeOverSma200Pct": -0.20060173145711613,
+        "sma20_4h": 1419.9379999999994,
+        "closeOverSma20Pct": 0.016213383964652328,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.5632277892125076,
+        "edgeProximity20": 0.4367722107874924,
+        "utcDay": "2026-12-08",
+        "utcHour": 0,
+        "h4Bars": 1497,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T00:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 70,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 70,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 14.8,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 70, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T00:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1497,
+      "at": "2026-12-08T04:00:00.000Z",
+      "barOpenT": "2026-12-08T00:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47060.99,
+        "closeT": "2026-12-08T04:00:00.000Z",
+        "atrPct": 0.037793013496388514,
+        "atrRank100": 0.8,
+        "range20Pct": 0.2258267410014111,
+        "directionality20": 0.15660339570888668,
+        "ret20Pct": -0.03536523448269224,
+        "sma200Slope24Pct": -0.05653647503942716,
+        "closeOverSma200Pct": -0.2532572711414981,
+        "sma20_4h": 45580.332000000104,
+        "closeOverSma20Pct": 0.03248458128826037,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.5860309401061193,
+        "edgeProximity20": 0.41396905989388066,
+        "utcDay": "2026-12-08",
+        "utcHour": 4,
+        "h4Bars": 1498,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T04:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T04:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1497,
+      "at": "2026-12-08T04:00:00.000Z",
+      "barOpenT": "2026-12-08T00:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1438.72,
+        "closeT": "2026-12-08T04:00:00.000Z",
+        "atrPct": 0.035004186234203594,
+        "atrRank100": 0.81,
+        "range20Pct": 0.2255477090747331,
+        "directionality20": 0.3148797117585184,
+        "ret20Pct": -0.07102039762124612,
+        "sma200Slope24Pct": -0.053552179431831326,
+        "closeOverSma200Pct": -0.20080832389860115,
+        "sma20_4h": 1414.4384999999995,
+        "closeOverSma20Pct": 0.017166882830183416,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.6025269645608629,
+        "edgeProximity20": 0.3974730354391372,
+        "utcDay": "2026-12-08",
+        "utcHour": 4,
+        "h4Bars": 1498,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T04:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 69,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 69,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 13.7,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T04:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": true,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-08T08:00:00.000Z",
+      "barOpenT": "2026-12-08T04:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2026-12-08",
+      "utcHour": 8,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47614.38,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.03586312459282898,
+        "atrRank100": 0.76,
+        "range20Pct": 0.1711065018593122,
+        "directionality20": 0.2715845955877162,
+        "ret20Pct": 0.04646989010989011,
+        "sma200Slope24Pct": -0.057095742049755094,
+        "closeOverSma200Pct": -0.24249971286125438,
+        "sma20_4h": 45686.05100000011,
+        "closeOverSma20Pct": 0.04220826615108142,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.8323802369668825,
+        "edgeProximity20": 0.16761976303311757,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 55,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 55, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "BTC@2026-12-08T08:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2026-12-08T08:00:00.000Z",
+      "barOpenT": "2026-12-08T04:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2026-12-08",
+      "utcHour": 8,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1442.07,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.033635968565294244,
+        "atrRank100": 0.8,
+        "range20Pct": 0.21274972782181167,
+        "directionality20": 0.09185177777557942,
+        "ret20Pct": 0.01954144072170405,
+        "sma200Slope24Pct": -0.05437468827999081,
+        "closeOverSma200Pct": -0.1967554282173305,
+        "sma20_4h": 1415.8204999999994,
+        "closeOverSma20Pct": 0.01854013273575328,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.6482073011734026,
+        "edgeProximity20": 0.3517926988265974,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 67,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 0,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 67,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 12.3,
+          "trendIntegrity": 0,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 0,
+          "bandwidth": 0,
+          "lowDirectionality": 0
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2026-12-08T08:00:00.000Z",
+      "firstSeenAt": "2026-12-08T08:28:31.670Z",
       "processedInRun": true,
       "signalState": "NO_SIGNAL",
       "catchUp": false,
@@ -17372,7 +18058,7 @@
     }
   ],
   "catchUp": {
-    "observations": 104,
+    "observations": 110,
     "count": 4,
     "note": "An observation or fill whose timestamp is older than the latest completed 4H close was reconstructed by the closed-bar replay after its close. Reconstructed fills are catch-up simulations, not live fills."
   },
@@ -17383,46 +18069,46 @@
       "sym": "BTC",
       "status": "NO_SIGNAL",
       "lastCandle": {
-        "closeT": "2026-12-07T20:00:00.000Z",
-        "close": 47653.34,
-        "asOf": "2026-12-07T16:00:00.000Z",
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "close": 47614.38,
+        "asOf": "2026-12-08T04:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2026-12-07T20:00:00.000Z",
-        "dailyAsOf": "2026-12-07T00:00:00.000Z",
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 20,
+        "d1AgeHours": 8,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 47653.34,
-        "closeT": "2026-12-07T20:00:00.000Z",
-        "atrPct": 0.04027198787975795,
-        "atrRank100": 0.82,
-        "range20Pct": 0.2503385911669569,
-        "directionality20": 0.27078705696369276,
-        "ret20Pct": -0.06778845034653735,
-        "sma200Slope24Pct": -0.055168737321655614,
-        "closeOverSma200Pct": -0.247785290797374,
-        "sma20_4h": 45852.47100000008,
-        "closeOverSma20Pct": 0.039275287911962664,
-        "dailyCloseOverSma200Pct": -0.34388741466107775,
-        "dailySma50OverSma200Pct": -0.021731349450528792,
-        "rangePos20": 0.5717328598839678,
-        "edgeProximity20": 0.4282671401160322,
-        "utcDay": "2026-12-07",
-        "utcHour": 20,
+        "close": 47614.38,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.03586312459282898,
+        "atrRank100": 0.76,
+        "range20Pct": 0.1711065018593122,
+        "directionality20": 0.2715845955877162,
+        "ret20Pct": 0.04646989010989011,
+        "sma200Slope24Pct": -0.057095742049755094,
+        "closeOverSma200Pct": -0.24249971286125438,
+        "sma20_4h": 45686.05100000011,
+        "closeOverSma20Pct": 0.04220826615108142,
+        "dailyCloseOverSma200Pct": -0.3283327628224033,
+        "dailySma50OverSma200Pct": -0.029465136865698627,
+        "rangePos20": 0.8323802369668825,
+        "edgeProximity20": 0.16761976303311757,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2026-12-07T20:00:00.000Z",
-        "dailyAsOf": "2026-12-07T00:00:00.000Z"
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z"
       },
       "decision": {
-        "key": "BTC@2026-12-07T20:00:00.000Z",
-        "at": "2026-12-07T20:00:00.000Z",
+        "key": "BTC@2026-12-08T08:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
@@ -17449,7 +18135,7 @@
         "nearTie": false
       },
       "latestObservation": {
-        "at": "2026-12-07T20:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
@@ -17504,7 +18190,7 @@
         "selectionMode": "scored"
       },
       "marketChoiceNow": {
-        "at": "2026-12-07T20:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
@@ -17569,81 +18255,6 @@
       "openTradeManagedBy": null,
       "pending": null,
       "recent": [
-        {
-          "key": "BTC@2026-12-06T16:00:00.000Z",
-          "at": "2026-12-06T16:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 89,
-            "PULLBACK_TREND": 58,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 89,
-          "minScore": 65,
-          "nearTie": false
-        },
-        {
-          "key": "BTC@2026-12-06T20:00:00.000Z",
-          "at": "2026-12-06T20:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 84,
-            "PULLBACK_TREND": 71,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 84,
-          "minScore": 65,
-          "nearTie": false
-        },
-        {
-          "key": "BTC@2026-12-07T00:00:00.000Z",
-          "at": "2026-12-07T00:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 93,
-            "PULLBACK_TREND": 75,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 93,
-          "minScore": 65,
-          "nearTie": false
-        },
         {
           "key": "BTC@2026-12-07T04:00:00.000Z",
           "at": "2026-12-07T04:00:00.000Z",
@@ -17757,6 +18368,81 @@
           "dataStatus": "OK",
           "side": null,
           "signalState": "NO_SIGNAL",
+          "catchUp": true,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 55,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "BTC@2026-12-08T00:00:00.000Z",
+          "at": "2026-12-08T00:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": true,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 55,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "BTC@2026-12-08T04:00:00.000Z",
+          "at": "2026-12-08T04:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": true,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 55,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "BTC@2026-12-08T08:00:00.000Z",
+          "at": "2026-12-08T08:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
           "catchUp": false,
           "scores": {
             "DONCHIAN_4H": 85,
@@ -17775,50 +18461,50 @@
       "sym": "ETH",
       "status": "NO_SIGNAL",
       "lastCandle": {
-        "closeT": "2026-12-07T20:00:00.000Z",
-        "close": 1454.83,
-        "asOf": "2026-12-07T16:00:00.000Z",
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "close": 1442.07,
+        "asOf": "2026-12-08T04:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2026-12-07T20:00:00.000Z",
-        "dailyAsOf": "2026-12-07T00:00:00.000Z",
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 20,
+        "d1AgeHours": 8,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 1454.83,
-        "closeT": "2026-12-07T20:00:00.000Z",
-        "atrPct": 0.03773600043836508,
-        "atrRank100": 0.83,
-        "range20Pct": 0.243787933985414,
-        "directionality20": 0.29418557102464266,
-        "ret20Pct": -0.0717188925684169,
-        "sma200Slope24Pct": -0.05166847027009358,
-        "closeOverSma200Pct": -0.19621446255395447,
-        "sma20_4h": 1425.6494999999986,
-        "closeOverSma20Pct": 0.02046821466286164,
-        "dailyCloseOverSma200Pct": -0.3114363495163076,
-        "dailySma50OverSma200Pct": -0.04227131949623508,
-        "rangePos20": 0.5966955197789494,
-        "edgeProximity20": 0.40330448022105064,
-        "utcDay": "2026-12-07",
-        "utcHour": 20,
+        "close": 1442.07,
+        "closeT": "2026-12-08T08:00:00.000Z",
+        "atrPct": 0.033635968565294244,
+        "atrRank100": 0.8,
+        "range20Pct": 0.21274972782181167,
+        "directionality20": 0.09185177777557942,
+        "ret20Pct": 0.01954144072170405,
+        "sma200Slope24Pct": -0.05437468827999081,
+        "closeOverSma200Pct": -0.1967554282173305,
+        "sma20_4h": 1415.8204999999994,
+        "closeOverSma20Pct": 0.01854013273575328,
+        "dailyCloseOverSma200Pct": -0.30499263924416786,
+        "dailySma50OverSma200Pct": -0.04999656941985808,
+        "rangePos20": 0.6482073011734026,
+        "edgeProximity20": 0.3517926988265974,
+        "utcDay": "2026-12-08",
+        "utcHour": 8,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2026-12-07T20:00:00.000Z",
-        "dailyAsOf": "2026-12-07T00:00:00.000Z"
+        "h4AsOf": "2026-12-08T08:00:00.000Z",
+        "dailyAsOf": "2026-12-08T00:00:00.000Z"
       },
       "decision": {
-        "key": "ETH@2026-12-07T20:00:00.000Z",
-        "at": "2026-12-07T20:00:00.000Z",
+        "key": "ETH@2026-12-08T08:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 65, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
         "entryResult": "NO_SIGNAL",
         "entryEvaluated": true,
         "entryCheckStatus": "EVALUATED",
@@ -17831,7 +18517,7 @@
         "scoringVersion": "chooser-scoring@2026-12-07-v2",
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 65,
+          "PULLBACK_TREND": 67,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 0,
           "RANGE_FADE": 0
@@ -17841,16 +18527,16 @@
         "nearTie": false
       },
       "latestObservation": {
-        "at": "2026-12-07T20:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 65, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 65,
+          "PULLBACK_TREND": 67,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 0,
           "RANGE_FADE": 0
@@ -17865,7 +18551,7 @@
           },
           "PULLBACK_TREND": {
             "alignment": 30,
-            "proximityToSma20": 10.2,
+            "proximityToSma20": 12.3,
             "trendIntegrity": 0,
             "volatility": 25
           },
@@ -17896,16 +18582,16 @@
         "selectionMode": "scored"
       },
       "marketChoiceNow": {
-        "at": "2026-12-07T20:00:00.000Z",
+        "at": "2026-12-08T08:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 65, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 65,
+          "PULLBACK_TREND": 67,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 0,
           "RANGE_FADE": 0
@@ -17920,7 +18606,7 @@
           },
           "PULLBACK_TREND": {
             "alignment": 30,
-            "proximityToSma20": 10.2,
+            "proximityToSma20": 12.3,
             "trendIntegrity": 0,
             "volatility": 25
           },
@@ -17961,81 +18647,6 @@
       "openTradeManagedBy": null,
       "pending": null,
       "recent": [
-        {
-          "key": "ETH@2026-12-06T16:00:00.000Z",
-          "at": "2026-12-06T16:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 84,
-            "PULLBACK_TREND": 63,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 84,
-          "minScore": 65,
-          "nearTie": false
-        },
-        {
-          "key": "ETH@2026-12-06T20:00:00.000Z",
-          "at": "2026-12-06T20:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 84,
-            "PULLBACK_TREND": 77,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 84,
-          "minScore": 65,
-          "nearTie": false
-        },
-        {
-          "key": "ETH@2026-12-07T00:00:00.000Z",
-          "at": "2026-12-07T00:00:00.000Z",
-          "strategy": "DONCHIAN_4H",
-          "outcome": "SELECTED",
-          "reason_code": "TREND_ALIGNED",
-          "entryResult": null,
-          "entryEvaluated": false,
-          "entryCheckStatus": "HELD_POSITION",
-          "blockedBy": "POSITION",
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "HELD",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 86,
-            "PULLBACK_TREND": 70,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 0,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 86,
-          "minScore": 65,
-          "nearTie": false
-        },
         {
           "key": "ETH@2026-12-07T04:00:00.000Z",
           "at": "2026-12-07T04:00:00.000Z",
@@ -18149,10 +18760,85 @@
           "dataStatus": "OK",
           "side": null,
           "signalState": "NO_SIGNAL",
-          "catchUp": false,
+          "catchUp": true,
           "scores": {
             "DONCHIAN_4H": 85,
             "PULLBACK_TREND": 65,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "ETH@2026-12-08T00:00:00.000Z",
+          "at": "2026-12-08T00:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": true,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 70,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "ETH@2026-12-08T04:00:00.000Z",
+          "at": "2026-12-08T04:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": true,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 69,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 0,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "ETH@2026-12-08T08:00:00.000Z",
+          "at": "2026-12-08T08:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": false,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 67,
             "FAILED_BREAKOUT_REVERSAL": 0,
             "SQUEEZE_BREAKOUT": 0,
             "RANGE_FADE": 0
@@ -18166,7 +18852,7 @@
   },
   "lastObservations": {
     "BTC": {
-      "at": "2026-12-07T20:00:00.000Z",
+      "at": "2026-12-08T08:00:00.000Z",
       "strategy": "DONCHIAN_4H",
       "outcome": "SELECTED",
       "reason_code": "TREND_ALIGNED",
@@ -18221,16 +18907,16 @@
       "selectionMode": "scored"
     },
     "ETH": {
-      "at": "2026-12-07T20:00:00.000Z",
+      "at": "2026-12-08T08:00:00.000Z",
       "strategy": "DONCHIAN_4H",
       "outcome": "SELECTED",
       "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 65, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 0, RANGE_FADE 0 (min 65)",
       "dataStatus": "OK",
       "catchUp": false,
       "scores": {
         "DONCHIAN_4H": 85,
-        "PULLBACK_TREND": 65,
+        "PULLBACK_TREND": 67,
         "FAILED_BREAKOUT_REVERSAL": 0,
         "SQUEEZE_BREAKOUT": 0,
         "RANGE_FADE": 0
@@ -18245,7 +18931,7 @@
         },
         "PULLBACK_TREND": {
           "alignment": 30,
-          "proximityToSma20": 10.2,
+          "proximityToSma20": 12.3,
           "trendIntegrity": 0,
           "volatility": 25
         },
