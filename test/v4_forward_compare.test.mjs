@@ -62,18 +62,21 @@ function mkBar(t, close, open, rangePct) {
 
 // Absolute-time-anchored synthetic feed: overlapping timestamps are identical
 // across different `now` values, so sequential or single runs replay the same
-// past candles. Deterministic dips after warmup exercise stops and closed
-// trades without introducing randomness.
+// past candles. Prices are rounded to cents so results are identical across
+// Node/V8 versions (unrounded compounding can flip strict gates in the last
+// bit). Deterministic dips after warmup exercise stops and closed trades
+// without introducing randomness.
 const K0 = Math.round(ANCHOR_DAY / H4);
 function price4h(t) {
   const k = Math.round(t / H4);
   const phase = ((k % 70) + 70) % 70;
-  const dip = phase === 0 || phase === 1 ? 0.86 : 1;
-  return 100 * Math.pow(1.012, k - K0) * dip;
+  const dip = phase === 0 || phase === 1 ? 0.88 : 1;
+  return Math.round(100 * Math.pow(1.006, k - K0) * dip * 100) / 100;
 }
 function priceDaily(t) {
   const k = Math.round((t - ANCHOR_DAY) / DAY);
-  return 100 * Math.pow(1.003, k);
+  const phase = ((k % 90) + 90) % 90;
+  return Math.round(100 * Math.pow(1.0015, k) * (phase < 3 ? 0.88 : 1) * 100) / 100;
 }
 function makeFeed(now, { n4 = 500, nD = 300 } = {}) {
   const latest4 = Math.floor(now / H4) * H4 - H4;
@@ -85,7 +88,7 @@ function makeFeed(now, { n4 = 500, nD = 300 } = {}) {
     for (let i = 0; i < n4; i++) {
       const t = latest4 - (n4 - 1 - i) * H4;
       const open = i ? price4h(t - H4) : price4h(t);
-      bars.push(mkBar(t, price4h(t), open, 0.012));
+      bars.push(mkBar(t, price4h(t), open, 0.005));
     }
     barsBySym[sym] = bars;
     const daily = [];
