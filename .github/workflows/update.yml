@@ -83,11 +83,38 @@ jobs:
         run: node scripts/v2_export_candles.js
       - name: Verify dashboard data
         run: node scripts/v2_verify.js
+      - name: Advance isolated v4 forward paper comparison (not live trading)
+        run: |
+          set +e
+          node scripts/v4_forward_compare.js
+          code=$?
+          set -e
+          # Exit 2 = STALE_DATA: state/decisions were not advanced, a stale
+          # banner and failure log were recorded, and the last good state is
+          # kept. Any other non-zero exit is a failed run: discard partial v4
+          # writes so production and the last good comparison keep publishing.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "ERROR: v4 forward comparison failed (exit $code). Discarding partial v4 writes."
+            git restore --source=HEAD --worktree -- data/v4/forward 2>/dev/null || true
+            git clean -f -- data/v4/forward 2>/dev/null || true
+            exit 0
+          fi
+          if ! node scripts/v4_forward_compare.js --verify; then
+            echo "ERROR: v4 forward comparison failed verification. Discarding partial v4 writes."
+            git restore --source=HEAD --worktree -- data/v4/forward 2>/dev/null || true
+            git clean -f -- data/v4/forward 2>/dev/null || true
+            exit 0
+          fi
+          if [ "$code" -eq 2 ]; then
+            echo "STALE_DATA verified: v4 decisions/state unchanged; stale status recorded."
+          else
+            echo "v4 forward comparison OK and verified."
+          fi
       - name: Commit paper state
         run: |
           git config user.name "market-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/v2 web/data
+          git add data/v2 web/data data/v4/forward
           if git diff --cached --quiet; then
             echo "no paper changes"
           else

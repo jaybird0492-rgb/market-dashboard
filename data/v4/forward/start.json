@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "experiment": "v4-runner-up forward paper comparison vs frozen production v3 rules",
+  "status": "REGISTERED_WAITING_FOR_FIRST_CLOSE",
+  "registeredAt": "2026-12-20T15:34:32.330Z",
+  "preRegistration": "analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md",
+  "startRule": "first closed 4H decision bar at or after 2026-12-21T00:00:00.000Z",
+  "firstEligibleDecisionClose": "2026-12-21T00:00:00.000Z",
+  "firstEligibleBarOpen": "2026-12-20T20:00:00.000Z",
+  "startEquity": 10000,
+  "startState": "both matched forward-only comparison accounts start flat; production v3 account positions untouched",
+  "universe": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "4H",
+  "versions": {
+    "v3": {
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2"
+    },
+    "v4": {
+      "chooserVersion": "chooser@2026-12-20-v4-runner-up",
+      "runnerUpVersion": "v4-runner-up@2026-12-20-v1",
+      "baseChooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2"
+    }
+  },
+  "reviewCheckpoint": {
+    "primaryMonths": 6,
+    "primaryAt": "2027-06-21T00:00:00.000Z",
+    "finalMonths": 12,
+    "finalAt": "2027-12-21T00:00:00.000Z"
+  },
+  "accounts": {
+    "v3": {
+      "role": "FROZEN V3 SHADOW COMPARISON - not the production account",
+      "stateFile": "data/v4/forward/accounts/v3/state.json",
+      "tradeLog": "data/v4/forward/accounts/v3/trades.jsonl",
+      "runLog": "data/v4/forward/accounts/v3/runs.jsonl"
+    },
+    "v4": {
+      "role": "V4 RUNNER-UP EXPERIMENTAL PAPER ACCOUNT - paper only",
+      "stateFile": "data/v4/forward/accounts/v4/state.json",
+      "tradeLog": "data/v4/forward/accounts/v4/trades.jsonl",
+      "runLog": "data/v4/forward/accounts/v4/runs.jsonl"
+    }
+  }
+}

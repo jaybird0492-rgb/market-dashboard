@@ -1,0 +1,6110 @@
+{
+  "schema": 1,
+  "label": "EXPLORATORY IN-SAMPLE HISTORICAL REPLAY - NOT INDEPENDENT VALIDATION - PAPER ONLY",
+  "generatedAt": "2026-12-20T12:56:15.535Z",
+  "registration": "analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md",
+  "versions": {
+    "v3": {
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2"
+    },
+    "v4": {
+      "chooserVersion": "chooser@2026-12-20-v4-runner-up",
+      "runnerUpVersion": "v4-runner-up@2026-12-20-v1",
+      "baseChooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2"
+    }
+  },
+  "parameters": {
+    "startMs": "2018-03-05T00:00:00.000Z",
+    "startEquity": 10000,
+    "costs": {
+      "feeSide": 0.0005,
+      "slipSide": 0.0002,
+      "fundingDay": 0.0003
+    },
+    "maxHoldBars": 360,
+    "minScore": 65,
+    "tieBand": 5,
+    "enabled": {
+      "DONCHIAN_4H": true,
+      "PULLBACK_TREND": true,
+      "FAILED_BREAKOUT_REVERSAL": true,
+      "SQUEEZE_BREAKOUT": true,
+      "RANGE_FADE": true
+    },
+    "data": [
+      "data/history/BTC_4h_binance.csv",
+      "data/history/ETH_4h_binance.csv",
+      "data/history/BTC_1d_binance.csv",
+      "data/history/ETH_1d_binance.csv"
+    ],
+    "noLookahead": "closed 4H+daily bars at each decision close; fill at next bar open",
+    "positions": "each version carries its own positions/trades forward; no hypothetical v3 or v4 entries injected"
+  },
+  "fallbackDisabledCheck": {
+    "sameTrades": true,
+    "sameEquity": true,
+    "sameObservationsCount": true,
+    "decisionFieldMismatches": 0,
+    "identical": true
+  },
+  "sideBySide": {
+    "v3": {
+      "label": "v3",
+      "startMs": "2018-03-05T00:00:00.000Z",
+      "startEquity": 10000,
+      "costs": {
+        "feeSide": 0.0005,
+        "slipSide": 0.0002,
+        "fundingDay": 0.0003
+      },
+      "maxHoldBars": 360,
+      "observations": 38376,
+      "observationsBySym": {
+        "BTC": 19188,
+        "ETH": 19188
+      },
+      "signalsTotal": 570,
+      "signalsEvaluated": 570,
+      "fillsTotal": 570,
+      "closedTrades": 570,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "signalsWithoutFill": 0,
+      "fillsByStrategy": {
+        "DONCHIAN_4H": 404,
+        "PULLBACK_TREND": 48,
+        "FAILED_BREAKOUT_REVERSAL": 6,
+        "SQUEEZE_BREAKOUT": 100,
+        "RANGE_FADE": 12
+      },
+      "fallbackSignalEvents": 0,
+      "fallbackFills": 0,
+      "signalsByOwnerStrategy": {
+        "DONCHIAN_4H": 404,
+        "PULLBACK_TREND": 48,
+        "FAILED_BREAKOUT_REVERSAL": 6,
+        "SQUEEZE_BREAKOUT": 100,
+        "RANGE_FADE": 12
+      },
+      "fallbackSignalsByOwnerStrategy": {
+        "DONCHIAN_4H": 0,
+        "PULLBACK_TREND": 0,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 0,
+        "RANGE_FADE": 0
+      },
+      "tradesByStrategy": {
+        "DONCHIAN_4H": {
+          "trades": 404,
+          "wins": 139,
+          "losses": 265,
+          "winRatePct": 34.41,
+          "totalR": 173.27,
+          "expectancyR": 0.43,
+          "totalPnlUsd": 27752.32,
+          "profitFactor": 1.64
+        },
+        "PULLBACK_TREND": {
+          "trades": 48,
+          "wins": 15,
+          "losses": 33,
+          "winRatePct": 31.25,
+          "totalR": 5.42,
+          "expectancyR": 0.11,
+          "totalPnlUsd": 1570.72,
+          "profitFactor": 1.32
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "trades": 6,
+          "wins": 1,
+          "losses": 5,
+          "winRatePct": 16.67,
+          "totalR": 1.81,
+          "expectancyR": 0.3,
+          "totalPnlUsd": 172.22,
+          "profitFactor": 1.22
+        },
+        "SQUEEZE_BREAKOUT": {
+          "trades": 100,
+          "wins": 33,
+          "losses": 67,
+          "winRatePct": 33,
+          "totalR": 29.02,
+          "expectancyR": 0.29,
+          "totalPnlUsd": 1652.22,
+          "profitFactor": 1.15
+        },
+        "RANGE_FADE": {
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "winRatePct": 41.67,
+          "totalR": 0.96,
+          "expectancyR": 0.08,
+          "totalPnlUsd": 506.28,
+          "profitFactor": 1.29
+        }
+      },
+      "exitReasonsByStrategy": {
+        "DONCHIAN_4H": {
+          "SIGNAL": 269,
+          "STOP": 135
+        },
+        "PULLBACK_TREND": {
+          "SIGNAL": 39,
+          "STOP": 9
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "SIGNAL": 5,
+          "MAXHOLD": 1
+        },
+        "SQUEEZE_BREAKOUT": {
+          "STOP": 33,
+          "SIGNAL": 67
+        },
+        "RANGE_FADE": {
+          "STOP": 7,
+          "SIGNAL": 5
+        }
+      },
+      "finalRealizedEquity": 41653.76,
+      "mtmEquity": 41653.76,
+      "netRealizedPnlUsd": 31653.76,
+      "netRealizedPct": 316.54,
+      "netMtmPnlUsd": 31653.76,
+      "netMtmPct": 316.54,
+      "totalClosedR": 210.48,
+      "expectancyR": 0.37,
+      "maxDrawdownPct": -19.16,
+      "openUnrealizedPnlUsd": 0,
+      "dayMetrics": {
+        "fullUtcDays": 3191,
+        "firstFullDay": "2018-03-06",
+        "lastFullDay": "2026-12-06",
+        "daysWithAnySignal": 480,
+        "daySignalRatePct": 15.04,
+        "daySignalRateWilson95": {
+          "loPct": 13.84,
+          "hiPct": 16.32
+        },
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 273,
+            "signalDayRatePct": 8.56,
+            "signalEventsAllBars": 276,
+            "signalEventsOnFullDays": 274
+          },
+          "ETH": {
+            "signalDays": 293,
+            "signalDayRatePct": 9.18,
+            "signalEventsAllBars": 294,
+            "signalEventsOnFullDays": 293
+          }
+        },
+        "bothSymbolsSameDay": 86,
+        "bothSymbolsSameDayRatePct": 2.7,
+        "fullDaySignalEvents": 567,
+        "totalSignalEvents": 570,
+        "fallbackSignalEvents": 0,
+        "eventsByOwnerStrategyAllBars": {
+          "SQUEEZE_BREAKOUT": 100,
+          "DONCHIAN_4H": 404,
+          "PULLBACK_TREND": 48,
+          "RANGE_FADE": 12,
+          "FAILED_BREAKOUT_REVERSAL": 6
+        },
+        "longestDryDays": 30,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 1298,
+            "totalWindows": 3187,
+            "ratePct": 40.73
+          },
+          "10": {
+            "dryWindows": 457,
+            "totalWindows": 3182,
+            "ratePct": 14.36
+          }
+        },
+        "_flagsForDebug": {
+          "longestDryMid": 30,
+          "left": 13,
+          "right": 1
+        }
+      }
+    },
+    "v4": {
+      "label": "v4-runner-up",
+      "startMs": "2018-03-05T00:00:00.000Z",
+      "startEquity": 10000,
+      "costs": {
+        "feeSide": 0.0005,
+        "slipSide": 0.0002,
+        "fundingDay": 0.0003
+      },
+      "maxHoldBars": 360,
+      "observations": 38376,
+      "observationsBySym": {
+        "BTC": 19188,
+        "ETH": 19188
+      },
+      "signalsTotal": 671,
+      "signalsEvaluated": 671,
+      "fillsTotal": 671,
+      "closedTrades": 670,
+      "openPositions": 1,
+      "pendingEntries": 0,
+      "signalsWithoutFill": 0,
+      "fillsByStrategy": {
+        "DONCHIAN_4H": 391,
+        "PULLBACK_TREND": 103,
+        "FAILED_BREAKOUT_REVERSAL": 17,
+        "SQUEEZE_BREAKOUT": 149,
+        "RANGE_FADE": 11
+      },
+      "fallbackSignalEvents": 188,
+      "fallbackFills": 188,
+      "signalsByOwnerStrategy": {
+        "DONCHIAN_4H": 391,
+        "PULLBACK_TREND": 103,
+        "FAILED_BREAKOUT_REVERSAL": 17,
+        "SQUEEZE_BREAKOUT": 149,
+        "RANGE_FADE": 11
+      },
+      "fallbackSignalsByOwnerStrategy": {
+        "DONCHIAN_4H": 56,
+        "PULLBACK_TREND": 54,
+        "FAILED_BREAKOUT_REVERSAL": 14,
+        "SQUEEZE_BREAKOUT": 64,
+        "RANGE_FADE": 0
+      },
+      "tradesByStrategy": {
+        "DONCHIAN_4H": {
+          "trades": 391,
+          "wins": 133,
+          "losses": 258,
+          "winRatePct": 34.02,
+          "totalR": 187.73,
+          "expectancyR": 0.48,
+          "totalPnlUsd": 32097.52,
+          "profitFactor": 1.71
+        },
+        "PULLBACK_TREND": {
+          "trades": 103,
+          "wins": 29,
+          "losses": 74,
+          "winRatePct": 28.16,
+          "totalR": -0.12,
+          "expectancyR": 0,
+          "totalPnlUsd": -394.77,
+          "profitFactor": 0.96
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "trades": 16,
+          "wins": 0,
+          "losses": 16,
+          "winRatePct": 0,
+          "totalR": -7.9,
+          "expectancyR": -0.49,
+          "totalPnlUsd": -2032.51,
+          "profitFactor": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "trades": 149,
+          "wins": 43,
+          "losses": 106,
+          "winRatePct": 28.86,
+          "totalR": 43.03,
+          "expectancyR": 0.29,
+          "totalPnlUsd": 3357.99,
+          "profitFactor": 1.18
+        },
+        "RANGE_FADE": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "winRatePct": 36.36,
+          "totalR": -0.26,
+          "expectancyR": -0.02,
+          "totalPnlUsd": 144.76,
+          "profitFactor": 1.08
+        }
+      },
+      "exitReasonsByStrategy": {
+        "DONCHIAN_4H": {
+          "STOP": 132,
+          "SIGNAL": 259
+        },
+        "PULLBACK_TREND": {
+          "SIGNAL": 83,
+          "STOP": 20
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "SIGNAL": 15,
+          "STOP": 1
+        },
+        "SQUEEZE_BREAKOUT": {
+          "SIGNAL": 93,
+          "STOP": 56
+        },
+        "RANGE_FADE": {
+          "STOP": 7,
+          "SIGNAL": 4
+        }
+      },
+      "finalRealizedEquity": 43172.99,
+      "mtmEquity": 46603.97,
+      "netRealizedPnlUsd": 33172.99,
+      "netRealizedPct": 331.73,
+      "netMtmPnlUsd": 36603.97,
+      "netMtmPct": 366.04,
+      "totalClosedR": 222.47,
+      "expectancyR": 0.33,
+      "maxDrawdownPct": -25.51,
+      "openUnrealizedPnlUsd": 3430.99,
+      "dayMetrics": {
+        "fullUtcDays": 3191,
+        "firstFullDay": "2018-03-06",
+        "lastFullDay": "2026-12-06",
+        "daysWithAnySignal": 569,
+        "daySignalRatePct": 17.83,
+        "daySignalRateWilson95": {
+          "loPct": 16.54,
+          "hiPct": 19.2
+        },
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 329,
+            "signalDayRatePct": 10.31,
+            "signalEventsAllBars": 333,
+            "signalEventsOnFullDays": 332
+          },
+          "ETH": {
+            "signalDays": 334,
+            "signalDayRatePct": 10.47,
+            "signalEventsAllBars": 338,
+            "signalEventsOnFullDays": 337
+          }
+        },
+        "bothSymbolsSameDay": 94,
+        "bothSymbolsSameDayRatePct": 2.95,
+        "fullDaySignalEvents": 669,
+        "totalSignalEvents": 671,
+        "fallbackSignalEvents": 188,
+        "eventsByOwnerStrategyAllBars": {
+          "DONCHIAN_4H": 391,
+          "SQUEEZE_BREAKOUT": 149,
+          "PULLBACK_TREND": 103,
+          "RANGE_FADE": 11,
+          "FAILED_BREAKOUT_REVERSAL": 17
+        },
+        "longestDryDays": 22,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 1115,
+            "totalWindows": 3187,
+            "ratePct": 34.99
+          },
+          "10": {
+            "dryWindows": 350,
+            "totalWindows": 3182,
+            "ratePct": 11
+          }
+        },
+        "_flagsForDebug": {
+          "longestDryMid": 22,
+          "left": 13,
+          "right": 1
+        }
+      }
+    }
+  },
+  "fallbackAndDisplacement": {
+    "fallbackSignals": 188,
+    "fallbackFills": 188,
+    "fallbackByOwner": {
+      "DONCHIAN_4H": 56,
+      "SQUEEZE_BREAKOUT": 64,
+      "PULLBACK_TREND": 54,
+      "FAILED_BREAKOUT_REVERSAL": 14
+    },
+    "fallbackByTopChoice": {
+      "SQUEEZE_BREAKOUT": 85,
+      "DONCHIAN_4H": 54,
+      "RANGE_FADE": 27,
+      "PULLBACK_TREND": 22
+    },
+    "fallbackPairs": {
+      "SQUEEZE_BREAKOUT -> DONCHIAN_4H": 44,
+      "DONCHIAN_4H -> SQUEEZE_BREAKOUT": 36,
+      "RANGE_FADE -> SQUEEZE_BREAKOUT": 18,
+      "SQUEEZE_BREAKOUT -> PULLBACK_TREND": 36,
+      "DONCHIAN_4H -> PULLBACK_TREND": 18,
+      "PULLBACK_TREND -> SQUEEZE_BREAKOUT": 10,
+      "PULLBACK_TREND -> DONCHIAN_4H": 12,
+      "SQUEEZE_BREAKOUT -> FAILED_BREAKOUT_REVERSAL": 5,
+      "RANGE_FADE -> FAILED_BREAKOUT_REVERSAL": 9
+    },
+    "fallbackSignalDetails": [
+      {
+        "sym": "BTC",
+        "signalAt": "2018-03-05T04:00:00.000Z",
+        "fillAt": "2018-03-05T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 70,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-03-05T04:00:00.000Z",
+          "exitT": "2018-03-06T08:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -77.17,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-03-05T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2018-03-05T20:00:00.000Z",
+              "exitT": "2018-03-06T08:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -77.1,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-03-06T12:00:00.000Z",
+        "fillAt": "2018-03-06T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 81,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 81,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-03-06T12:00:00.000Z",
+          "exitT": "2018-03-11T20:00:00.000Z",
+          "r": 2.13,
+          "pnlUsd": 158.32,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-03-08T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-03-08T20:00:00.000Z",
+              "exitT": "2018-03-11T20:00:00.000Z",
+              "r": -0.31,
+              "pnlUsd": -23.1,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-03-26T12:00:00.000Z",
+        "fillAt": "2018-03-26T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 86,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 75,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-03-26T12:00:00.000Z",
+          "exitT": "2018-04-03T04:00:00.000Z",
+          "r": 1.41,
+          "pnlUsd": 108.24,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-03-26T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-03-26T20:00:00.000Z",
+              "exitT": "2018-04-03T04:00:00.000Z",
+              "r": 1.15,
+              "pnlUsd": 86.74,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-04-09T04:00:00.000Z",
+        "fillAt": "2018-04-09T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-04-09T04:00:00.000Z",
+          "exitT": "2018-04-09T08:00:00.000Z",
+          "r": -1.02,
+          "pnlUsd": -80.54,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-04-21T00:00:00.000Z",
+        "fillAt": "2018-04-21T00:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 89,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-04-21T00:00:00.000Z",
+          "exitT": "2018-05-01T04:00:00.000Z",
+          "r": 0.11,
+          "pnlUsd": 8.32,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-06-03T12:00:00.000Z",
+        "fillAt": "2018-06-03T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-06-03T12:00:00.000Z",
+          "exitT": "2018-06-04T12:00:00.000Z",
+          "r": -1.02,
+          "pnlUsd": -86.88,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-06-08T04:00:00.000Z",
+        "fillAt": "2018-06-08T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 97,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-06-08T04:00:00.000Z",
+          "exitT": "2018-06-14T20:00:00.000Z",
+          "r": 2.59,
+          "pnlUsd": 217.68,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-06-10T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-06-10T00:00:00.000Z",
+              "exitT": "2018-06-14T20:00:00.000Z",
+              "r": 2.93,
+              "pnlUsd": 245.16,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-06-15T12:00:00.000Z",
+        "fillAt": "2018-06-15T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 84,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 77,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-06-15T12:00:00.000Z",
+          "exitT": "2018-06-18T20:00:00.000Z",
+          "r": -0.43,
+          "pnlUsd": -37.6,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-06-27T00:00:00.000Z",
+        "fillAt": "2018-06-27T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-06-27T00:00:00.000Z",
+          "exitT": "2018-06-30T00:00:00.000Z",
+          "r": -0.4,
+          "pnlUsd": -34.62,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-06-29T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-06-29T00:00:00.000Z",
+              "exitT": "2018-06-29T20:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -89.93,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-07-10T04:00:00.000Z",
+        "fillAt": "2018-07-10T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 89,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 85,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-07-10T04:00:00.000Z",
+          "exitT": "2018-07-15T12:00:00.000Z",
+          "r": 0.41,
+          "pnlUsd": 35.98,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-07-10T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-07-10T12:00:00.000Z",
+              "exitT": "2018-07-15T12:00:00.000Z",
+              "r": -0.46,
+              "pnlUsd": -40.46,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-08-15T20:00:00.000Z",
+        "fillAt": "2018-08-15T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 87,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 70,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-08-15T20:00:00.000Z",
+          "exitT": "2018-08-18T00:00:00.000Z",
+          "r": -0.93,
+          "pnlUsd": -87.79,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-08-19T16:00:00.000Z",
+        "fillAt": "2018-08-19T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 84,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 78,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-08-19T16:00:00.000Z",
+          "exitT": "2018-08-22T00:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -96.84,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-08-21T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-08-21T00:00:00.000Z",
+              "exitT": "2018-08-22T00:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -95.76,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-08-28T00:00:00.000Z",
+        "fillAt": "2018-08-28T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-08-28T00:00:00.000Z",
+          "exitT": "2018-08-30T08:00:00.000Z",
+          "r": -0.37,
+          "pnlUsd": -33.87,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-09-01T16:00:00.000Z",
+        "fillAt": "2018-09-01T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 92,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-09-01T16:00:00.000Z",
+          "exitT": "2018-09-05T08:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -97.52,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-10-08T16:00:00.000Z",
+        "fillAt": "2018-10-08T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-10-08T16:00:00.000Z",
+          "exitT": "2018-10-11T00:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -94.55,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-10-27T16:00:00.000Z",
+        "fillAt": "2018-10-27T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 90,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-10-27T16:00:00.000Z",
+          "exitT": "2018-11-04T16:00:00.000Z",
+          "r": -0.13,
+          "pnlUsd": -11.32,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-10-29T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-10-29T16:00:00.000Z",
+              "exitT": "2018-11-04T12:00:00.000Z",
+              "r": -1.17,
+              "pnlUsd": -103.97,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-11-09T12:00:00.000Z",
+        "fillAt": "2018-11-09T12:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 82,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 69,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-11-09T12:00:00.000Z",
+          "exitT": "2018-11-28T08:00:00.000Z",
+          "r": 19.86,
+          "pnlUsd": 1727.26,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-11-14T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-11-14T16:00:00.000Z",
+              "exitT": "2018-11-28T08:00:00.000Z",
+              "r": 14.13,
+              "pnlUsd": 1237.76,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-12-02T12:00:00.000Z",
+        "fillAt": "2018-12-02T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 82,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-12-02T12:00:00.000Z",
+          "exitT": "2018-12-09T16:00:00.000Z",
+          "r": 1.61,
+          "pnlUsd": 169.26,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-12-03T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-12-03T16:00:00.000Z",
+              "exitT": "2018-12-09T16:00:00.000Z",
+              "r": 0.89,
+              "pnlUsd": 90.93,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-12-02T12:00:00.000Z",
+        "fillAt": "2018-12-02T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 91,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-12-02T12:00:00.000Z",
+          "exitT": "2018-12-16T04:00:00.000Z",
+          "r": 2.87,
+          "pnlUsd": 302.75,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-12-03T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-12-03T16:00:00.000Z",
+              "exitT": "2018-12-16T04:00:00.000Z",
+              "r": 2.1,
+              "pnlUsd": 215.27,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-12-12T20:00:00.000Z",
+        "fillAt": "2018-12-12T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2018-12-12T20:00:00.000Z",
+          "exitT": "2018-12-17T16:00:00.000Z",
+          "r": 0.07,
+          "pnlUsd": 7.11,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-12-14T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-12-14T00:00:00.000Z",
+              "exitT": "2018-12-17T16:00:00.000Z",
+              "r": -0.63,
+              "pnlUsd": -64.82,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2018-12-17T16:00:00.000Z",
+        "fillAt": "2018-12-17T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-12-17T16:00:00.000Z",
+          "exitT": "2018-12-25T16:00:00.000Z",
+          "r": 5.68,
+          "pnlUsd": 618.67,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2018-12-17T20:00:00.000Z",
+        "fillAt": "2018-12-17T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 99,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2018-12-17T20:00:00.000Z",
+          "exitT": "2018-12-25T04:00:00.000Z",
+          "r": 0.86,
+          "pnlUsd": 93.39,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2018-12-25T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2018-12-25T04:00:00.000Z",
+              "exitT": "2019-01-02T00:00:00.000Z",
+              "r": -0.31,
+              "pnlUsd": -31.93,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-01-16T08:00:00.000Z",
+        "fillAt": "2019-01-16T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 92,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 87,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-01-16T08:00:00.000Z",
+          "exitT": "2019-01-19T08:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -118.26,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-02-04T12:00:00.000Z",
+        "fillAt": "2019-02-04T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 88,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-02-04T12:00:00.000Z",
+          "exitT": "2019-02-08T16:00:00.000Z",
+          "r": -0.93,
+          "pnlUsd": -103.02,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-02-04T12:00:00.000Z",
+        "fillAt": "2019-02-04T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 91,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-02-04T12:00:00.000Z",
+          "exitT": "2019-02-08T12:00:00.000Z",
+          "r": -0.42,
+          "pnlUsd": -46.17,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-02-06T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-02-06T04:00:00.000Z",
+              "exitT": "2019-02-08T08:00:00.000Z",
+              "r": -1.04,
+              "pnlUsd": -106.87,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-03-28T00:00:00.000Z",
+        "fillAt": "2019-03-28T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 77,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 66,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-03-28T00:00:00.000Z",
+          "exitT": "2019-04-11T12:00:00.000Z",
+          "r": 5.4,
+          "pnlUsd": 587.5,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-03-29T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-03-29T12:00:00.000Z",
+              "exitT": "2019-04-11T12:00:00.000Z",
+              "r": 5.23,
+              "pnlUsd": 528.82,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-04-16T16:00:00.000Z",
+        "fillAt": "2019-04-16T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 94,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-04-16T16:00:00.000Z",
+          "exitT": "2019-04-21T12:00:00.000Z",
+          "r": 0.77,
+          "pnlUsd": 86,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-04-17T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-04-17T04:00:00.000Z",
+              "exitT": "2019-04-21T12:00:00.000Z",
+              "r": 0.02,
+              "pnlUsd": 1.66,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-04-23T04:00:00.000Z",
+        "fillAt": "2019-04-23T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 99,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 81,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-04-23T04:00:00.000Z",
+          "exitT": "2019-04-24T04:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -115.9,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-05-01T04:00:00.000Z",
+        "fillAt": "2019-05-01T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 87,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 85,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-05-01T04:00:00.000Z",
+          "exitT": "2019-05-17T04:00:00.000Z",
+          "r": 12.04,
+          "pnlUsd": 1321.69,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-05-02T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-05-02T08:00:00.000Z",
+              "exitT": "2019-05-17T04:00:00.000Z",
+              "r": 14.18,
+              "pnlUsd": 1447.12,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-05-24T12:00:00.000Z",
+        "fillAt": "2019-05-24T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-05-24T12:00:00.000Z",
+          "exitT": "2019-05-31T00:00:00.000Z",
+          "r": 0.53,
+          "pnlUsd": 64.52,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-05-24T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-05-24T16:00:00.000Z",
+              "exitT": "2019-05-31T00:00:00.000Z",
+              "r": 0.39,
+              "pnlUsd": 45.17,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-08-26T08:00:00.000Z",
+        "fillAt": "2019-08-26T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 84,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 83,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-08-26T08:00:00.000Z",
+          "exitT": "2019-09-01T00:00:00.000Z",
+          "r": 1.74,
+          "pnlUsd": 218.63,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-08-28T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-08-28T20:00:00.000Z",
+              "exitT": "2019-09-01T00:00:00.000Z",
+              "r": -0.05,
+              "pnlUsd": -6.51,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-08-27T20:00:00.000Z",
+        "fillAt": "2019-08-27T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 96,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 90,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-08-27T20:00:00.000Z",
+          "exitT": "2019-09-02T00:00:00.000Z",
+          "r": 0.85,
+          "pnlUsd": 107.58,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-08-28T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-08-28T20:00:00.000Z",
+              "exitT": "2019-09-02T00:00:00.000Z",
+              "r": -0.12,
+              "pnlUsd": -14.81,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-09-14T16:00:00.000Z",
+        "fillAt": "2019-09-14T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-09-14T16:00:00.000Z",
+          "exitT": "2019-09-22T04:00:00.000Z",
+          "r": 3.56,
+          "pnlUsd": 462.25,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-09-17T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-09-17T16:00:00.000Z",
+              "exitT": "2019-09-22T04:00:00.000Z",
+              "r": 0.87,
+              "pnlUsd": 104.31,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-10-14T16:00:00.000Z",
+        "fillAt": "2019-10-14T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 90,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 86,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-10-14T16:00:00.000Z",
+          "exitT": "2019-10-14T20:00:00.000Z",
+          "r": -0.53,
+          "pnlUsd": -69.14,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2019-10-15T04:00:00.000Z",
+        "fillAt": "2019-10-15T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-10-15T04:00:00.000Z",
+          "exitT": "2019-10-20T20:00:00.000Z",
+          "r": 0.21,
+          "pnlUsd": 27.25,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-10-16T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-10-16T12:00:00.000Z",
+              "exitT": "2019-10-20T20:00:00.000Z",
+              "r": -0.78,
+              "pnlUsd": -91.61,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-11-04T16:00:00.000Z",
+        "fillAt": "2019-11-04T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2019-11-04T16:00:00.000Z",
+          "exitT": "2019-11-07T12:00:00.000Z",
+          "r": -0.02,
+          "pnlUsd": -2.64,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-12-09T16:00:00.000Z",
+        "fillAt": "2019-12-09T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 87,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-12-09T16:00:00.000Z",
+          "exitT": "2019-12-19T00:00:00.000Z",
+          "r": 2.99,
+          "pnlUsd": 394.77,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2019-12-10T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2019-12-10T16:00:00.000Z",
+              "exitT": "2019-12-19T00:00:00.000Z",
+              "r": 2.63,
+              "pnlUsd": 313.69,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2019-12-21T08:00:00.000Z",
+        "fillAt": "2019-12-21T08:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2019-12-21T08:00:00.000Z",
+          "exitT": "2019-12-22T20:00:00.000Z",
+          "r": -0.78,
+          "pnlUsd": -106.58,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-02-05T20:00:00.000Z",
+        "fillAt": "2020-02-05T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 77,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-02-05T20:00:00.000Z",
+          "exitT": "2020-02-11T04:00:00.000Z",
+          "r": 0.15,
+          "pnlUsd": 20.63,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-02-06T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-02-06T16:00:00.000Z",
+              "exitT": "2020-02-11T04:00:00.000Z",
+              "r": -0.24,
+              "pnlUsd": -30.02,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-03-06T04:00:00.000Z",
+        "fillAt": "2020-03-06T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 92,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 65,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2020-03-06T04:00:00.000Z",
+          "exitT": "2020-04-30T04:00:00.000Z",
+          "r": -1.27,
+          "pnlUsd": -180.4,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-03-07T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2020-03-07T20:00:00.000Z",
+              "exitT": "2020-03-19T12:00:00.000Z",
+              "r": 10.34,
+              "pnlUsd": 1319.36,
+              "reason": "SIGNAL"
+            }
+          },
+          {
+            "signalAt": "2020-03-28T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-03-28T00:00:00.000Z",
+              "exitT": "2020-03-30T12:00:00.000Z",
+              "r": -0.02,
+              "pnlUsd": -2.74,
+              "reason": "SIGNAL"
+            }
+          },
+          {
+            "signalAt": "2020-04-30T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-04-30T04:00:00.000Z",
+              "exitT": "2020-04-30T08:00:00.000Z",
+              "r": -1.02,
+              "pnlUsd": -140.85,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-04-02T00:00:00.000Z",
+        "fillAt": "2020-04-02T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-04-02T00:00:00.000Z",
+          "exitT": "2020-04-10T04:00:00.000Z",
+          "r": 3.45,
+          "pnlUsd": 494.27,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-04-20T16:00:00.000Z",
+        "fillAt": "2020-04-20T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 78,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 72,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-04-20T16:00:00.000Z",
+          "exitT": "2020-04-20T20:00:00.000Z",
+          "r": -0.87,
+          "pnlUsd": -126.66,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-05-28T00:00:00.000Z",
+        "fillAt": "2020-05-28T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 95,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-05-28T00:00:00.000Z",
+          "exitT": "2020-06-07T16:00:00.000Z",
+          "r": 3.33,
+          "pnlUsd": 471.17,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-05-28T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-05-28T16:00:00.000Z",
+              "exitT": "2020-06-07T16:00:00.000Z",
+              "r": 2.51,
+              "pnlUsd": 338.38,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-06-16T04:00:00.000Z",
+        "fillAt": "2020-06-16T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 81,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 75,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-06-16T04:00:00.000Z",
+          "exitT": "2020-06-17T20:00:00.000Z",
+          "r": -0.75,
+          "pnlUsd": -108.18,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-06-22T04:00:00.000Z",
+        "fillAt": "2020-06-22T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 86,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 83,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-06-22T04:00:00.000Z",
+          "exitT": "2020-06-24T12:00:00.000Z",
+          "r": 0.43,
+          "pnlUsd": 61.03,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-06-22T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-06-22T12:00:00.000Z",
+              "exitT": "2020-06-24T12:00:00.000Z",
+              "r": 0.14,
+              "pnlUsd": 18.89,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-06-22T12:00:00.000Z",
+        "fillAt": "2020-06-22T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-06-22T12:00:00.000Z",
+          "exitT": "2020-06-24T12:00:00.000Z",
+          "r": -0.62,
+          "pnlUsd": -89.12,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-06-22T16:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2020-06-22T16:00:00.000Z",
+              "exitT": "2020-06-24T12:00:00.000Z",
+              "r": -0.77,
+              "pnlUsd": -105.59,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-07-21T08:00:00.000Z",
+        "fillAt": "2020-07-21T08:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 77,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-07-21T08:00:00.000Z",
+          "exitT": "2020-08-22T00:00:00.000Z",
+          "r": 14.65,
+          "pnlUsd": 2049.47,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-07-23T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-07-23T00:00:00.000Z",
+              "exitT": "2020-08-22T00:00:00.000Z",
+              "r": 10.97,
+              "pnlUsd": 1457.82,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-08-23T20:00:00.000Z",
+        "fillAt": "2020-08-23T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 95,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 91,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-08-23T20:00:00.000Z",
+          "exitT": "2020-08-25T12:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -193.39,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-09-13T16:00:00.000Z",
+        "fillAt": "2020-09-13T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 76,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 69,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2020-09-13T16:00:00.000Z",
+          "exitT": "2020-09-17T16:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -185.23,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-09-19T12:00:00.000Z",
+        "fillAt": "2020-09-19T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-09-19T12:00:00.000Z",
+          "exitT": "2020-09-20T12:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -187.21,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-09-28T04:00:00.000Z",
+        "fillAt": "2020-09-28T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 77,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-09-28T04:00:00.000Z",
+          "exitT": "2020-10-01T16:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -191.04,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-10-06T00:00:00.000Z",
+        "fillAt": "2020-10-06T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-10-06T00:00:00.000Z",
+          "exitT": "2020-10-06T16:00:00.000Z",
+          "r": -1.07,
+          "pnlUsd": -186.01,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-10-09T12:00:00.000Z",
+        "fillAt": "2020-10-09T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 83,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 68,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-10-09T12:00:00.000Z",
+          "exitT": "2020-10-12T12:00:00.000Z",
+          "r": 0.43,
+          "pnlUsd": 74.5,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-10-09T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-10-09T16:00:00.000Z",
+              "exitT": "2020-10-12T12:00:00.000Z",
+              "r": 0.03,
+              "pnlUsd": 4.33,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-10-19T16:00:00.000Z",
+        "fillAt": "2020-10-19T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 70,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-10-19T16:00:00.000Z",
+          "exitT": "2020-10-20T08:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -178.63,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-11-17T16:00:00.000Z",
+        "fillAt": "2020-11-17T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 97,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-11-17T16:00:00.000Z",
+          "exitT": "2020-11-26T00:00:00.000Z",
+          "r": 4.5,
+          "pnlUsd": 829.15,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-11-17T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-11-17T20:00:00.000Z",
+              "exitT": "2020-11-18T04:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -184.27,
+              "reason": "STOP"
+            }
+          },
+          {
+            "signalAt": "2020-11-20T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-11-20T12:00:00.000Z",
+              "exitT": "2020-11-26T00:00:00.000Z",
+              "r": 2.32,
+              "pnlUsd": 412.27,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-12-06T16:00:00.000Z",
+        "fillAt": "2020-12-06T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-12-06T16:00:00.000Z",
+          "exitT": "2020-12-08T12:00:00.000Z",
+          "r": -0.48,
+          "pnlUsd": -90.98,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-12-07T00:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2020-12-07T00:00:00.000Z",
+              "exitT": "2020-12-08T12:00:00.000Z",
+              "r": -0.77,
+              "pnlUsd": -139.08,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-12-06T20:00:00.000Z",
+        "fillAt": "2020-12-06T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 92,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-12-06T20:00:00.000Z",
+          "exitT": "2020-12-08T12:00:00.000Z",
+          "r": -0.65,
+          "pnlUsd": -125.1,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-12-08T12:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2020-12-08T12:00:00.000Z",
+              "exitT": "2020-12-12T20:00:00.000Z",
+              "r": 0.11,
+              "pnlUsd": 20.07,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2020-12-09T00:00:00.000Z",
+        "fillAt": "2020-12-09T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2020-12-09T00:00:00.000Z",
+          "exitT": "2020-12-12T12:00:00.000Z",
+          "r": -0.29,
+          "pnlUsd": -54.1,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-12-09T00:00:00.000Z",
+        "fillAt": "2020-12-09T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 99,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2020-12-09T00:00:00.000Z",
+          "exitT": "2020-12-12T20:00:00.000Z",
+          "r": -0.48,
+          "pnlUsd": -91.29,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2020-12-13T08:00:00.000Z",
+        "fillAt": "2020-12-13T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2020-12-13T08:00:00.000Z",
+          "exitT": "2020-12-21T00:00:00.000Z",
+          "r": 1.84,
+          "pnlUsd": 346.45,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2020-12-13T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2020-12-13T12:00:00.000Z",
+              "exitT": "2020-12-21T00:00:00.000Z",
+              "r": 1.65,
+              "pnlUsd": 298.81,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-01-18T12:00:00.000Z",
+        "fillAt": "2021-01-18T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 86,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 83,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-01-18T12:00:00.000Z",
+          "exitT": "2021-01-20T04:00:00.000Z",
+          "r": -0.38,
+          "pnlUsd": -86.26,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-01-20T04:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2021-01-20T04:00:00.000Z",
+              "exitT": "2021-01-25T04:00:00.000Z",
+              "r": 0.42,
+              "pnlUsd": 90.22,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-01-20T12:00:00.000Z",
+        "fillAt": "2021-01-20T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 89,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 87,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-01-20T12:00:00.000Z",
+          "exitT": "2021-01-25T04:00:00.000Z",
+          "r": 0.22,
+          "pnlUsd": 50.12,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-02-02T08:00:00.000Z",
+        "fillAt": "2021-02-02T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 95,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 83,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-02-02T08:00:00.000Z",
+          "exitT": "2021-02-07T04:00:00.000Z",
+          "r": 1.72,
+          "pnlUsd": 374.42,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-02-02T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-02-02T20:00:00.000Z",
+              "exitT": "2021-02-07T04:00:00.000Z",
+              "r": 0.83,
+              "pnlUsd": 173.15,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-02-15T04:00:00.000Z",
+        "fillAt": "2021-02-15T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 92,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 81,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-02-15T04:00:00.000Z",
+          "exitT": "2021-02-18T00:00:00.000Z",
+          "r": -0.92,
+          "pnlUsd": -200.7,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-03-22T20:00:00.000Z",
+        "fillAt": "2021-03-22T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 84,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-03-22T20:00:00.000Z",
+          "exitT": "2021-03-26T16:00:00.000Z",
+          "r": 1.04,
+          "pnlUsd": 236.19,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-03-23T00:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2021-03-23T00:00:00.000Z",
+              "exitT": "2021-03-26T16:00:00.000Z",
+              "r": 0.36,
+              "pnlUsd": 79.22,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-03-29T12:00:00.000Z",
+        "fillAt": "2021-03-29T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 79,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 77,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-03-29T12:00:00.000Z",
+          "exitT": "2021-04-07T12:00:00.000Z",
+          "r": 2.35,
+          "pnlUsd": 538.95,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-03-30T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-03-30T12:00:00.000Z",
+              "exitT": "2021-04-07T12:00:00.000Z",
+              "r": 1.32,
+              "pnlUsd": 288.14,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-04-10T04:00:00.000Z",
+        "fillAt": "2021-04-10T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 93,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-04-10T04:00:00.000Z",
+          "exitT": "2021-04-16T12:00:00.000Z",
+          "r": 0.59,
+          "pnlUsd": 137.96,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-04-10T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-04-10T08:00:00.000Z",
+              "exitT": "2021-04-16T12:00:00.000Z",
+              "r": 0.07,
+              "pnlUsd": 14.76,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-04-26T00:00:00.000Z",
+        "fillAt": "2021-04-26T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 93,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 73,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-04-26T00:00:00.000Z",
+          "exitT": "2021-05-13T00:00:00.000Z",
+          "r": 5.34,
+          "pnlUsd": 1228.26,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-04-26T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-04-26T12:00:00.000Z",
+              "exitT": "2021-05-13T00:00:00.000Z",
+              "r": 4.61,
+              "pnlUsd": 1002.97,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-06-02T16:00:00.000Z",
+        "fillAt": "2021-06-02T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 83,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-06-02T16:00:00.000Z",
+          "exitT": "2021-06-04T08:00:00.000Z",
+          "r": -0.5,
+          "pnlUsd": -116.61,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-06-07T16:00:00.000Z",
+        "fillAt": "2021-06-07T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 98,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 67,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-06-07T16:00:00.000Z",
+          "exitT": "2021-06-09T16:00:00.000Z",
+          "r": -0.16,
+          "pnlUsd": -37.83,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-06-08T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-06-08T00:00:00.000Z",
+              "exitT": "2021-06-09T12:00:00.000Z",
+              "r": -1.02,
+              "pnlUsd": -224.15,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-06-17T20:00:00.000Z",
+        "fillAt": "2021-06-17T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 86,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 76,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-06-17T20:00:00.000Z",
+          "exitT": "2021-06-23T04:00:00.000Z",
+          "r": 1.44,
+          "pnlUsd": 334.52,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-06-18T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-06-18T16:00:00.000Z",
+              "exitT": "2021-06-23T04:00:00.000Z",
+              "r": 0.89,
+              "pnlUsd": 193.83,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-06-23T20:00:00.000Z",
+        "fillAt": "2021-06-23T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 84,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 73,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-06-23T20:00:00.000Z",
+          "exitT": "2021-06-28T00:00:00.000Z",
+          "r": -0.56,
+          "pnlUsd": -131.22,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-06-26T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-06-26T08:00:00.000Z",
+              "exitT": "2021-06-27T20:00:00.000Z",
+              "r": -1.02,
+              "pnlUsd": -223.32,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-07-04T08:00:00.000Z",
+        "fillAt": "2021-07-04T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 96,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 66,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-07-04T08:00:00.000Z",
+          "exitT": "2021-07-05T16:00:00.000Z",
+          "r": -1.02,
+          "pnlUsd": -237.3,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-07-04T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-07-04T20:00:00.000Z",
+              "exitT": "2021-07-05T08:00:00.000Z",
+              "r": -1.02,
+              "pnlUsd": -220.65,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-08-15T16:00:00.000Z",
+        "fillAt": "2021-08-15T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 94,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 77,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-08-15T16:00:00.000Z",
+          "exitT": "2021-08-18T00:00:00.000Z",
+          "r": -0.68,
+          "pnlUsd": -154.91,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-08-15T20:00:00.000Z",
+        "fillAt": "2021-08-15T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 89,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-08-15T20:00:00.000Z",
+          "exitT": "2021-08-17T20:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -232.85,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-08-30T16:00:00.000Z",
+        "fillAt": "2021-08-30T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 89,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 87,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-08-30T16:00:00.000Z",
+          "exitT": "2021-09-07T12:00:00.000Z",
+          "r": 3.53,
+          "pnlUsd": 779.22,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-08-30T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-08-30T20:00:00.000Z",
+              "exitT": "2021-09-07T12:00:00.000Z",
+              "r": 2.47,
+              "pnlUsd": 515.5,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-09-18T08:00:00.000Z",
+        "fillAt": "2021-09-18T08:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 83,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-09-18T08:00:00.000Z",
+          "exitT": "2021-09-20T00:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -233.35,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-10-05T20:00:00.000Z",
+        "fillAt": "2021-10-05T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 70,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-10-05T20:00:00.000Z",
+          "exitT": "2021-10-10T04:00:00.000Z",
+          "r": 0.15,
+          "pnlUsd": 32.85,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-10-06T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-10-06T16:00:00.000Z",
+              "exitT": "2021-10-10T04:00:00.000Z",
+              "r": -0.39,
+              "pnlUsd": -81.31,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-10-14T04:00:00.000Z",
+        "fillAt": "2021-10-14T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 84,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-10-14T04:00:00.000Z",
+          "exitT": "2021-10-17T16:00:00.000Z",
+          "r": 0.67,
+          "pnlUsd": 146.94,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-10-14T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2021-10-14T12:00:00.000Z",
+              "exitT": "2021-10-17T16:00:00.000Z",
+              "r": 0.21,
+              "pnlUsd": 43.58,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-10-25T16:00:00.000Z",
+        "fillAt": "2021-10-25T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 96,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 85,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-10-25T16:00:00.000Z",
+          "exitT": "2021-10-27T08:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -239.08,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2021-11-15T00:00:00.000Z",
+        "fillAt": "2021-11-15T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 89,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 83,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-11-15T00:00:00.000Z",
+          "exitT": "2021-11-16T00:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -233.04,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-12-23T20:00:00.000Z",
+        "fillAt": "2021-12-23T20:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 90,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2021-12-23T20:00:00.000Z",
+          "exitT": "2021-12-26T04:00:00.000Z",
+          "r": -0.6,
+          "pnlUsd": -129.04,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2021-12-26T04:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2021-12-26T04:00:00.000Z",
+              "exitT": "2022-01-02T16:00:00.000Z",
+              "r": 1.28,
+              "pnlUsd": 260.54,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2021-12-28T04:00:00.000Z",
+        "fillAt": "2021-12-28T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 87,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2021-12-28T04:00:00.000Z",
+          "exitT": "2022-01-02T16:00:00.000Z",
+          "r": 1.12,
+          "pnlUsd": 237.62,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-01-15T04:00:00.000Z",
+        "fillAt": "2022-01-15T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 93,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 91,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-01-15T04:00:00.000Z",
+          "exitT": "2022-01-15T20:00:00.000Z",
+          "r": -0.35,
+          "pnlUsd": -75.49,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-01-16T00:00:00.000Z",
+        "fillAt": "2022-01-16T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 99,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 88,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-01-16T00:00:00.000Z",
+          "exitT": "2022-01-20T16:00:00.000Z",
+          "r": -0.2,
+          "pnlUsd": -42.51,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-01-17T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2022-01-17T20:00:00.000Z",
+              "exitT": "2022-01-20T16:00:00.000Z",
+              "r": -0.76,
+              "pnlUsd": -156.33,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-02-02T16:00:00.000Z",
+        "fillAt": "2022-02-02T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 75,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-02-02T16:00:00.000Z",
+          "exitT": "2022-02-04T12:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -226.8,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-03-18T20:00:00.000Z",
+        "fillAt": "2022-03-18T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 79,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-03-18T20:00:00.000Z",
+          "exitT": "2022-03-20T16:00:00.000Z",
+          "r": -0.39,
+          "pnlUsd": -82.14,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-05-22T12:00:00.000Z",
+        "fillAt": "2022-05-22T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 87,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 87,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-05-22T12:00:00.000Z",
+          "exitT": "2022-05-26T08:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -224.34,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-05-23T00:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2022-05-23T00:00:00.000Z",
+              "exitT": "2022-05-24T12:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -213.3,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-05-23T20:00:00.000Z",
+        "fillAt": "2022-05-23T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 67,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-05-23T20:00:00.000Z",
+          "exitT": "2022-05-30T04:00:00.000Z",
+          "r": -0.91,
+          "pnlUsd": -194.23,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-06-06T04:00:00.000Z",
+        "fillAt": "2022-06-06T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 93,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 83,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-06-06T04:00:00.000Z",
+          "exitT": "2022-06-07T00:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -215.43,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-06-23T16:00:00.000Z",
+        "fillAt": "2022-06-23T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 77,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-06-23T16:00:00.000Z",
+          "exitT": "2022-06-23T20:00:00.000Z",
+          "r": -0.34,
+          "pnlUsd": -77.41,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-06-24T00:00:00.000Z",
+        "fillAt": "2022-06-24T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-06-24T00:00:00.000Z",
+          "exitT": "2022-06-27T16:00:00.000Z",
+          "r": 0.34,
+          "pnlUsd": 76.57,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-06-27T16:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2022-06-27T16:00:00.000Z",
+              "exitT": "2022-07-04T12:00:00.000Z",
+              "r": 0.86,
+              "pnlUsd": 190.83,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-06-26T12:00:00.000Z",
+        "fillAt": "2022-06-26T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-06-26T12:00:00.000Z",
+          "exitT": "2022-06-27T16:00:00.000Z",
+          "r": -0.83,
+          "pnlUsd": -186.13,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-06-27T16:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2022-06-27T16:00:00.000Z",
+              "exitT": "2022-07-03T20:00:00.000Z",
+              "r": 1.04,
+              "pnlUsd": 230.27,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-09-11T00:00:00.000Z",
+        "fillAt": "2022-09-11T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 73,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-09-11T00:00:00.000Z",
+          "exitT": "2022-09-12T16:00:00.000Z",
+          "r": -0.72,
+          "pnlUsd": -156.4,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-09-30T04:00:00.000Z",
+        "fillAt": "2022-09-30T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 99,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 82,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-09-30T04:00:00.000Z",
+          "exitT": "2022-10-03T16:00:00.000Z",
+          "r": 0.06,
+          "pnlUsd": 13.88,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-10-03T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2022-10-03T00:00:00.000Z",
+              "exitT": "2022-10-03T16:00:00.000Z",
+              "r": -0.71,
+              "pnlUsd": -153.65,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-10-20T04:00:00.000Z",
+        "fillAt": "2022-10-20T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 85,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 84,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-10-20T04:00:00.000Z",
+          "exitT": "2022-10-23T20:00:00.000Z",
+          "r": -0.96,
+          "pnlUsd": -207.09,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-10-23T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2022-10-23T20:00:00.000Z",
+              "exitT": "2022-10-28T08:00:00.000Z",
+              "r": 1.35,
+              "pnlUsd": 284.97,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-11-26T16:00:00.000Z",
+        "fillAt": "2022-11-26T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 82,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-11-26T16:00:00.000Z",
+          "exitT": "2022-11-30T00:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -234.34,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2022-11-28T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2022-11-28T04:00:00.000Z",
+              "exitT": "2022-11-30T00:00:00.000Z",
+              "r": -1.07,
+              "pnlUsd": -235.42,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-11-28T04:00:00.000Z",
+        "fillAt": "2022-11-28T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 84,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-11-28T04:00:00.000Z",
+          "exitT": "2022-11-29T20:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -226.07,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-12-07T04:00:00.000Z",
+        "fillAt": "2022-12-07T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 95,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-12-07T04:00:00.000Z",
+          "exitT": "2022-12-08T20:00:00.000Z",
+          "r": -0.69,
+          "pnlUsd": -145.12,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-12-26T04:00:00.000Z",
+        "fillAt": "2022-12-26T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2022-12-26T04:00:00.000Z",
+          "exitT": "2022-12-27T16:00:00.000Z",
+          "r": -1.12,
+          "pnlUsd": -233.29,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2022-12-27T20:00:00.000Z",
+        "fillAt": "2022-12-27T20:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 78,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-12-27T20:00:00.000Z",
+          "exitT": "2023-01-02T04:00:00.000Z",
+          "r": -0.09,
+          "pnlUsd": -18.19,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2022-12-28T04:00:00.000Z",
+        "fillAt": "2022-12-28T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 76,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2022-12-28T04:00:00.000Z",
+          "exitT": "2023-01-02T08:00:00.000Z",
+          "r": -0.64,
+          "pnlUsd": -130.46,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-01-09T00:00:00.000Z",
+        "fillAt": "2023-01-09T00:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-01-09T00:00:00.000Z",
+          "exitT": "2023-01-30T20:00:00.000Z",
+          "r": 25.09,
+          "pnlUsd": 5120.9,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-01-11T04:00:00.000Z",
+            "topChoiceAtV3": "RANGE_FADE",
+            "ownerAtV3": "RANGE_FADE",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "RANGE_FADE",
+              "entryT": "2023-01-11T04:00:00.000Z",
+              "exitT": "2023-01-11T20:00:00.000Z",
+              "r": -1.09,
+              "pnlUsd": -231.92,
+              "reason": "STOP"
+            }
+          },
+          {
+            "signalAt": "2023-01-14T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-01-14T04:00:00.000Z",
+              "exitT": "2023-01-30T20:00:00.000Z",
+              "r": 1.81,
+              "pnlUsd": 382.93,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-03-26T20:00:00.000Z",
+        "fillAt": "2023-03-26T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-03-26T20:00:00.000Z",
+          "exitT": "2023-03-27T12:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -264.81,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-03-27T16:00:00.000Z",
+        "fillAt": "2023-03-27T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 96,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-03-27T16:00:00.000Z",
+          "exitT": "2023-03-29T04:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -261.64,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2023-05-28T04:00:00.000Z",
+        "fillAt": "2023-05-28T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 74,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 73,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-05-28T04:00:00.000Z",
+          "exitT": "2023-05-31T08:00:00.000Z",
+          "r": 0.34,
+          "pnlUsd": 80.13,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-05-29T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-05-29T00:00:00.000Z",
+              "exitT": "2023-05-31T04:00:00.000Z",
+              "r": -1.07,
+              "pnlUsd": -230.94,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-06-17T12:00:00.000Z",
+        "fillAt": "2023-06-17T12:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 88,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 87,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-06-17T12:00:00.000Z",
+          "exitT": "2023-06-18T04:00:00.000Z",
+          "r": -0.1,
+          "pnlUsd": -23.01,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-06-17T16:00:00.000Z",
+            "topChoiceAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "ownerAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "FAILED_BREAKOUT_REVERSAL",
+              "entryT": "2023-06-17T16:00:00.000Z",
+              "exitT": "2023-06-18T04:00:00.000Z",
+              "r": -0.21,
+              "pnlUsd": -44.87,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-07-10T12:00:00.000Z",
+        "fillAt": "2023-07-10T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 89,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-07-10T12:00:00.000Z",
+          "exitT": "2023-07-12T20:00:00.000Z",
+          "r": -0.03,
+          "pnlUsd": -6.56,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-07-10T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-07-10T20:00:00.000Z",
+              "exitT": "2023-07-10T20:00:00.000Z",
+              "r": -1.06,
+              "pnlUsd": -226.84,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-08-07T16:00:00.000Z",
+        "fillAt": "2023-08-07T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 86,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 69,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-08-07T16:00:00.000Z",
+          "exitT": "2023-08-07T20:00:00.000Z",
+          "r": -1.09,
+          "pnlUsd": -254.81,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2023-08-14T00:00:00.000Z",
+        "fillAt": "2023-08-14T00:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-08-14T00:00:00.000Z",
+          "exitT": "2023-08-23T20:00:00.000Z",
+          "r": 6.58,
+          "pnlUsd": 1448.73,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-08-18T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-08-18T00:00:00.000Z",
+              "exitT": "2023-08-23T20:00:00.000Z",
+              "r": -0.15,
+              "pnlUsd": -31.52,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-08-14T16:00:00.000Z",
+        "fillAt": "2023-08-14T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 96,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 88,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-08-14T16:00:00.000Z",
+          "exitT": "2023-08-15T16:00:00.000Z",
+          "r": -1.12,
+          "pnlUsd": -250.68,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-08-14T20:00:00.000Z",
+            "topChoiceAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "ownerAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "FAILED_BREAKOUT_REVERSAL",
+              "entryT": "2023-08-14T20:00:00.000Z",
+              "exitT": "2023-10-14T00:00:00.000Z",
+              "r": 4.66,
+              "pnlUsd": 954.77,
+              "reason": "MAXHOLD"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-08-28T08:00:00.000Z",
+        "fillAt": "2023-08-28T08:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 81,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 65,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-08-28T08:00:00.000Z",
+          "exitT": "2023-08-29T12:00:00.000Z",
+          "r": -1.1,
+          "pnlUsd": -260.18,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-09-09T20:00:00.000Z",
+        "fillAt": "2023-09-09T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 93,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 89,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-09-09T20:00:00.000Z",
+          "exitT": "2023-09-12T08:00:00.000Z",
+          "r": -1.11,
+          "pnlUsd": -257.76,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2023-09-09T20:00:00.000Z",
+        "fillAt": "2023-09-09T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 96,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 90,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-09-09T20:00:00.000Z",
+          "exitT": "2023-09-18T12:00:00.000Z",
+          "r": -1.01,
+          "pnlUsd": -234.93,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-09-11T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-09-11T12:00:00.000Z",
+              "exitT": "2023-09-12T08:00:00.000Z",
+              "r": -1.07,
+              "pnlUsd": -216.6,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-09-25T00:00:00.000Z",
+        "fillAt": "2023-09-25T00:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 82,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-09-25T00:00:00.000Z",
+          "exitT": "2023-09-27T08:00:00.000Z",
+          "r": -1.12,
+          "pnlUsd": -254.81,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2023-10-19T04:00:00.000Z",
+        "fillAt": "2023-10-19T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 82,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2023-10-19T04:00:00.000Z",
+          "exitT": "2023-10-20T00:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -237.3,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2023-11-02T20:00:00.000Z",
+        "fillAt": "2023-11-02T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 77,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-11-02T20:00:00.000Z",
+          "exitT": "2023-11-03T12:00:00.000Z",
+          "r": -0.63,
+          "pnlUsd": -156.99,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2023-12-27T16:00:00.000Z",
+        "fillAt": "2023-12-27T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 83,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2023-12-27T16:00:00.000Z",
+          "exitT": "2024-01-03T12:00:00.000Z",
+          "r": -1.09,
+          "pnlUsd": -283.76,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2023-12-28T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2023-12-28T00:00:00.000Z",
+              "exitT": "2023-12-29T16:00:00.000Z",
+              "r": -1.04,
+              "pnlUsd": -254.13,
+              "reason": "STOP"
+            }
+          },
+          {
+            "signalAt": "2024-01-02T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-01-02T04:00:00.000Z",
+              "exitT": "2024-01-03T08:00:00.000Z",
+              "r": -1.04,
+              "pnlUsd": -252.19,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-01-01T20:00:00.000Z",
+        "fillAt": "2024-01-01T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 83,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 81,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-01T20:00:00.000Z",
+          "exitT": "2024-01-03T12:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -277.01,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-01-02T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-01-02T00:00:00.000Z",
+              "exitT": "2024-01-03T12:00:00.000Z",
+              "r": -1.06,
+              "pnlUsd": -255.15,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-01-13T04:00:00.000Z",
+        "fillAt": "2024-01-13T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 89,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-13T04:00:00.000Z",
+          "exitT": "2024-01-15T00:00:00.000Z",
+          "r": -0.44,
+          "pnlUsd": -111.81,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-01-16T16:00:00.000Z",
+        "fillAt": "2024-01-16T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 81,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-16T16:00:00.000Z",
+          "exitT": "2024-01-18T16:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -266.28,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-01-28T08:00:00.000Z",
+        "fillAt": "2024-01-28T08:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 94,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 71,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-28T08:00:00.000Z",
+          "exitT": "2024-01-29T20:00:00.000Z",
+          "r": -0.2,
+          "pnlUsd": -51.29,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-01-30T04:00:00.000Z",
+        "fillAt": "2024-01-30T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 95,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 74,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-30T04:00:00.000Z",
+          "exitT": "2024-01-30T16:00:00.000Z",
+          "r": -0.45,
+          "pnlUsd": -114.98,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-01-30T20:00:00.000Z",
+        "fillAt": "2024-01-30T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 75,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-01-30T20:00:00.000Z",
+          "exitT": "2024-01-31T08:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -267.73,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-02-08T00:00:00.000Z",
+        "fillAt": "2024-02-08T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 74,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-02-08T00:00:00.000Z",
+          "exitT": "2024-02-17T16:00:00.000Z",
+          "r": 5.55,
+          "pnlUsd": 1407.01,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-02-08T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-02-08T16:00:00.000Z",
+              "exitT": "2024-02-17T16:00:00.000Z",
+              "r": 4.57,
+              "pnlUsd": 1096.25,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-02-20T20:00:00.000Z",
+        "fillAt": "2024-02-20T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 82,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-02-20T20:00:00.000Z",
+          "exitT": "2024-02-26T12:00:00.000Z",
+          "r": -0.66,
+          "pnlUsd": -174.86,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-02-26T12:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2024-02-26T12:00:00.000Z",
+              "exitT": "2024-02-26T12:00:00.000Z",
+              "r": -1.06,
+              "pnlUsd": -262.01,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-03-27T20:00:00.000Z",
+        "fillAt": "2024-03-27T20:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 80,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 70,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-03-27T20:00:00.000Z",
+          "exitT": "2024-03-31T08:00:00.000Z",
+          "r": -0.72,
+          "pnlUsd": -215.53,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-03-31T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-03-31T08:00:00.000Z",
+              "exitT": "2024-04-01T12:00:00.000Z",
+              "r": -1.04,
+              "pnlUsd": -290.31,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-04-01T16:00:00.000Z",
+        "fillAt": "2024-04-01T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-04-01T16:00:00.000Z",
+          "exitT": "2024-04-04T16:00:00.000Z",
+          "r": 0.19,
+          "pnlUsd": 56.23,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-04-08T04:00:00.000Z",
+        "fillAt": "2024-04-08T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 94,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 74,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-04-08T04:00:00.000Z",
+          "exitT": "2024-04-08T08:00:00.000Z",
+          "r": -0.41,
+          "pnlUsd": -119.23,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-04-23T04:00:00.000Z",
+        "fillAt": "2024-04-23T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 91,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 80,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-04-23T04:00:00.000Z",
+          "exitT": "2024-04-23T20:00:00.000Z",
+          "r": -0.06,
+          "pnlUsd": -16.53,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-04-24T12:00:00.000Z",
+        "fillAt": "2024-04-24T12:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 85,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-04-24T12:00:00.000Z",
+          "exitT": "2024-04-24T16:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -295.37,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-06-02T12:00:00.000Z",
+        "fillAt": "2024-06-02T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 98,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 87,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-06-02T12:00:00.000Z",
+          "exitT": "2024-06-07T20:00:00.000Z",
+          "r": 0.51,
+          "pnlUsd": 155.02,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-06-03T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-06-03T16:00:00.000Z",
+              "exitT": "2024-06-07T20:00:00.000Z",
+              "r": -0.29,
+              "pnlUsd": -83.09,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-08-11T20:00:00.000Z",
+        "fillAt": "2024-08-11T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 91,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-08-11T20:00:00.000Z",
+          "exitT": "2024-08-14T12:00:00.000Z",
+          "r": -0.93,
+          "pnlUsd": -264.96,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-08-15T08:00:00.000Z",
+        "fillAt": "2024-08-15T08:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 82,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 65,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-08-15T08:00:00.000Z",
+          "exitT": "2024-08-18T12:00:00.000Z",
+          "r": -0.25,
+          "pnlUsd": -72.11,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-08-15T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-08-15T20:00:00.000Z",
+              "exitT": "2024-08-18T12:00:00.000Z",
+              "r": -0.63,
+              "pnlUsd": -169.93,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-09-12T16:00:00.000Z",
+        "fillAt": "2024-09-12T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 98,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 83,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-09-12T16:00:00.000Z",
+          "exitT": "2024-09-13T16:00:00.000Z",
+          "r": -0.85,
+          "pnlUsd": -245.91,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2024-09-29T16:00:00.000Z",
+        "fillAt": "2024-09-29T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 93,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-09-29T16:00:00.000Z",
+          "exitT": "2024-09-30T16:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -297.06,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-10-02T04:00:00.000Z",
+        "fillAt": "2024-10-02T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 72,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 65,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-10-02T04:00:00.000Z",
+          "exitT": "2024-10-02T20:00:00.000Z",
+          "r": -0.75,
+          "pnlUsd": -210.26,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-10-28T20:00:00.000Z",
+        "fillAt": "2024-10-28T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 67,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 66,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2024-10-28T20:00:00.000Z",
+          "exitT": "2024-10-31T16:00:00.000Z",
+          "r": 0.46,
+          "pnlUsd": 124.58,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2024-10-29T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2024-10-29T00:00:00.000Z",
+              "exitT": "2024-10-31T16:00:00.000Z",
+              "r": 0.27,
+              "pnlUsd": 72.24,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2024-12-29T20:00:00.000Z",
+        "fillAt": "2024-12-29T20:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 93,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2024-12-29T20:00:00.000Z",
+          "exitT": "2024-12-31T16:00:00.000Z",
+          "r": -0.7,
+          "pnlUsd": -193.71,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-01-02T12:00:00.000Z",
+        "fillAt": "2025-01-02T12:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 87,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-01-02T12:00:00.000Z",
+          "exitT": "2025-01-07T16:00:00.000Z",
+          "r": -0.15,
+          "pnlUsd": -41.35,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-01-03T20:00:00.000Z",
+        "fillAt": "2025-01-03T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 79,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 70,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-01-03T20:00:00.000Z",
+          "exitT": "2025-01-07T20:00:00.000Z",
+          "r": -0.81,
+          "pnlUsd": -221.21,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-01-06T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-01-06T16:00:00.000Z",
+              "exitT": "2025-01-07T12:00:00.000Z",
+              "r": -1.05,
+              "pnlUsd": -281.47,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-01-27T04:00:00.000Z",
+        "fillAt": "2025-01-27T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 84,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 79,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-01-27T04:00:00.000Z",
+          "exitT": "2025-01-30T00:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -281.3,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-02-18T20:00:00.000Z",
+        "fillAt": "2025-02-18T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 75,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-02-18T20:00:00.000Z",
+          "exitT": "2025-02-19T12:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -271.04,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-02-18T20:00:00.000Z",
+        "fillAt": "2025-02-18T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 75,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-02-18T20:00:00.000Z",
+          "exitT": "2025-02-20T04:00:00.000Z",
+          "r": -0.81,
+          "pnlUsd": -207.57,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-03-19T12:00:00.000Z",
+        "fillAt": "2025-03-19T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 99,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-03-19T12:00:00.000Z",
+          "exitT": "2025-03-21T16:00:00.000Z",
+          "r": -0.86,
+          "pnlUsd": -218.03,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-03-22T08:00:00.000Z",
+        "fillAt": "2025-03-22T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 87,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-03-22T08:00:00.000Z",
+          "exitT": "2025-03-23T04:00:00.000Z",
+          "r": -0.34,
+          "pnlUsd": -85.29,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-03-24T12:00:00.000Z",
+        "fillAt": "2025-03-24T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 77,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-03-24T12:00:00.000Z",
+          "exitT": "2025-03-28T04:00:00.000Z",
+          "r": -1.1,
+          "pnlUsd": -270.86,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-04-15T16:00:00.000Z",
+        "fillAt": "2025-04-15T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "SHORT",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-04-15T16:00:00.000Z",
+          "exitT": "2025-04-19T20:00:00.000Z",
+          "r": 0.02,
+          "pnlUsd": 4.17,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-04-19T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2025-04-19T20:00:00.000Z",
+              "exitT": "2025-04-20T12:00:00.000Z",
+              "r": -0.69,
+              "pnlUsd": -171.73,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-04-16T00:00:00.000Z",
+        "fillAt": "2025-04-16T00:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 89,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 72,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-04-16T00:00:00.000Z",
+          "exitT": "2025-04-21T00:00:00.000Z",
+          "r": -1.07,
+          "pnlUsd": -262.29,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-04-20T12:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2025-04-20T12:00:00.000Z",
+              "exitT": "2025-04-21T00:00:00.000Z",
+              "r": -1.07,
+              "pnlUsd": -264.17,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-04-21T04:00:00.000Z",
+        "fillAt": "2025-04-21T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 94,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-04-21T04:00:00.000Z",
+          "exitT": "2025-05-03T12:00:00.000Z",
+          "r": 4.21,
+          "pnlUsd": 1012.65,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-04-23T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-04-23T00:00:00.000Z",
+              "exitT": "2025-05-03T12:00:00.000Z",
+              "r": 0.69,
+              "pnlUsd": 169.61,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-04-21T04:00:00.000Z",
+        "fillAt": "2025-04-21T04:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 99,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-04-21T04:00:00.000Z",
+          "exitT": "2025-04-21T16:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -248.72,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-06-08T16:00:00.000Z",
+        "fillAt": "2025-06-08T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 86,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 75,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-06-08T16:00:00.000Z",
+          "exitT": "2025-06-12T04:00:00.000Z",
+          "r": 0.76,
+          "pnlUsd": 198.56,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-06-09T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-06-09T12:00:00.000Z",
+              "exitT": "2025-06-12T04:00:00.000Z",
+              "r": -0.06,
+              "pnlUsd": -15.85,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-06-10T00:00:00.000Z",
+        "fillAt": "2025-06-10T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 80,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-06-10T00:00:00.000Z",
+          "exitT": "2025-06-12T16:00:00.000Z",
+          "r": 0.3,
+          "pnlUsd": 79.24,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-06-10T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-06-10T12:00:00.000Z",
+              "exitT": "2025-06-12T16:00:00.000Z",
+              "r": -0.47,
+              "pnlUsd": -121.68,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-06-16T08:00:00.000Z",
+        "fillAt": "2025-06-16T08:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 84,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-06-16T08:00:00.000Z",
+          "exitT": "2025-06-17T12:00:00.000Z",
+          "r": -1.07,
+          "pnlUsd": -280.79,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-06-16T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-06-16T16:00:00.000Z",
+              "exitT": "2025-06-17T12:00:00.000Z",
+              "r": -1.06,
+              "pnlUsd": -275.28,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-07-01T16:00:00.000Z",
+        "fillAt": "2025-07-01T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 80,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 78,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-07-01T16:00:00.000Z",
+          "exitT": "2025-07-02T12:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -276.08,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-07-22T12:00:00.000Z",
+        "fillAt": "2025-07-22T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 85,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-07-22T12:00:00.000Z",
+          "exitT": "2025-08-01T20:00:00.000Z",
+          "r": -0.98,
+          "pnlUsd": -272.41,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-07-27T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-07-27T12:00:00.000Z",
+              "exitT": "2025-08-01T00:00:00.000Z",
+              "r": -1.05,
+              "pnlUsd": -287.04,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-08-05T00:00:00.000Z",
+        "fillAt": "2025-08-05T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 89,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 85,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-08-05T00:00:00.000Z",
+          "exitT": "2025-08-15T16:00:00.000Z",
+          "r": 3.93,
+          "pnlUsd": 1066.82,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-08-07T12:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-08-07T12:00:00.000Z",
+              "exitT": "2025-08-15T16:00:00.000Z",
+              "r": 3.19,
+              "pnlUsd": 859.46,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-09-01T08:00:00.000Z",
+        "fillAt": "2025-09-01T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 98,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-01T08:00:00.000Z",
+          "exitT": "2025-09-01T20:00:00.000Z",
+          "r": -1.03,
+          "pnlUsd": -286.47,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-09-05T12:00:00.000Z",
+        "fillAt": "2025-09-05T12:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 88,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 71,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-05T12:00:00.000Z",
+          "exitT": "2025-09-08T16:00:00.000Z",
+          "r": -0.18,
+          "pnlUsd": -50.27,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-09-05T16:00:00.000Z",
+            "topChoiceAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "ownerAtV3": "FAILED_BREAKOUT_REVERSAL",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "FAILED_BREAKOUT_REVERSAL",
+              "entryT": "2025-09-05T16:00:00.000Z",
+              "exitT": "2025-09-08T16:00:00.000Z",
+              "r": -0.65,
+              "pnlUsd": -179.65,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-09-09T08:00:00.000Z",
+        "fillAt": "2025-09-09T08:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 98,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-09T08:00:00.000Z",
+          "exitT": "2025-09-09T12:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -293.03,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-09-09T16:00:00.000Z",
+        "fillAt": "2025-09-09T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 96,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 91,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-09T16:00:00.000Z",
+          "exitT": "2025-09-10T12:00:00.000Z",
+          "r": -1.07,
+          "pnlUsd": -291.77,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-09-10T16:00:00.000Z",
+        "fillAt": "2025-09-10T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 76,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 73,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-10T16:00:00.000Z",
+          "exitT": "2025-09-19T20:00:00.000Z",
+          "r": 0.32,
+          "pnlUsd": 86.7,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-09-10T16:00:00.000Z",
+        "fillAt": "2025-09-10T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 83,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-09-10T16:00:00.000Z",
+          "exitT": "2025-09-14T16:00:00.000Z",
+          "r": 1.2,
+          "pnlUsd": 324.95,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-09-12T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-09-12T04:00:00.000Z",
+              "exitT": "2025-09-14T16:00:00.000Z",
+              "r": 0.44,
+              "pnlUsd": 119.02,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-10-26T12:00:00.000Z",
+        "fillAt": "2025-10-26T12:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 94,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 79,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-10-26T12:00:00.000Z",
+          "exitT": "2025-10-29T00:00:00.000Z",
+          "r": -0.23,
+          "pnlUsd": -64.07,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-10-27T00:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2025-10-27T00:00:00.000Z",
+              "exitT": "2025-10-29T00:00:00.000Z",
+              "r": -0.67,
+              "pnlUsd": -184.08,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-11-28T16:00:00.000Z",
+        "fillAt": "2025-11-28T16:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 99,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 78,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-11-28T16:00:00.000Z",
+          "exitT": "2025-12-01T00:00:00.000Z",
+          "r": -1.05,
+          "pnlUsd": -300.41,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2025-11-29T08:00:00.000Z",
+        "fillAt": "2025-11-29T08:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 97,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 76,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-11-29T08:00:00.000Z",
+          "exitT": "2025-12-03T08:00:00.000Z",
+          "r": -0.45,
+          "pnlUsd": -127.44,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-12-01T04:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-12-01T04:00:00.000Z",
+              "exitT": "2025-12-02T12:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -293.47,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-12-14T20:00:00.000Z",
+        "fillAt": "2025-12-14T20:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 88,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 82,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-12-14T20:00:00.000Z",
+          "exitT": "2025-12-22T12:00:00.000Z",
+          "r": -0.68,
+          "pnlUsd": -189.82,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2025-12-15T16:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-12-15T16:00:00.000Z",
+              "exitT": "2025-12-17T12:00:00.000Z",
+              "r": -1.05,
+              "pnlUsd": -293.27,
+              "reason": "STOP"
+            }
+          },
+          {
+            "signalAt": "2025-12-18T20:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2025-12-18T20:00:00.000Z",
+              "exitT": "2025-12-19T04:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -284.22,
+              "reason": "STOP"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-12-23T08:00:00.000Z",
+        "fillAt": "2025-12-23T08:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 91,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 74,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2025-12-23T08:00:00.000Z",
+          "exitT": "2025-12-26T04:00:00.000Z",
+          "r": -0.53,
+          "pnlUsd": -146.05,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2025-12-29T04:00:00.000Z",
+        "fillAt": "2025-12-29T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 80,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2025-12-29T04:00:00.000Z",
+          "exitT": "2025-12-29T08:00:00.000Z",
+          "r": -1.06,
+          "pnlUsd": -292.28,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-01-04T04:00:00.000Z",
+        "fillAt": "2026-01-04T04:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 74,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-01-04T04:00:00.000Z",
+          "exitT": "2026-01-08T08:00:00.000Z",
+          "r": -0.47,
+          "pnlUsd": -129.24,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-01-06T16:00:00.000Z",
+            "topChoiceAtV3": "RANGE_FADE",
+            "ownerAtV3": "RANGE_FADE",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "RANGE_FADE",
+              "entryT": "2026-01-06T16:00:00.000Z",
+              "exitT": "2026-01-08T04:00:00.000Z",
+              "r": 1.22,
+              "pnlUsd": 331.17,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-01-08T16:00:00.000Z",
+        "fillAt": "2026-01-08T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 85,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 82,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-01-08T16:00:00.000Z",
+          "exitT": "2026-01-09T12:00:00.000Z",
+          "r": -0.17,
+          "pnlUsd": -45.04,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-02-13T20:00:00.000Z",
+        "fillAt": "2026-02-13T20:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 86,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 82,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-02-13T20:00:00.000Z",
+          "exitT": "2026-02-15T16:00:00.000Z",
+          "r": -0.38,
+          "pnlUsd": -108.39,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-02-15T16:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2026-02-15T16:00:00.000Z",
+              "exitT": "2026-02-25T16:00:00.000Z",
+              "r": -0.1,
+              "pnlUsd": -28.61,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-02-14T12:00:00.000Z",
+        "fillAt": "2026-02-14T12:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 97,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-02-14T12:00:00.000Z",
+          "exitT": "2026-02-15T20:00:00.000Z",
+          "r": -0.74,
+          "pnlUsd": -211.63,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-02-15T20:00:00.000Z",
+            "topChoiceAtV3": "SQUEEZE_BREAKOUT",
+            "ownerAtV3": "SQUEEZE_BREAKOUT",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "SQUEEZE_BREAKOUT",
+              "entryT": "2026-02-15T20:00:00.000Z",
+              "exitT": "2026-02-21T16:00:00.000Z",
+              "r": -0.18,
+              "pnlUsd": -53.41,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-03-20T00:00:00.000Z",
+        "fillAt": "2026-03-20T00:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 80,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 65,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-03-20T00:00:00.000Z",
+          "exitT": "2026-03-22T00:00:00.000Z",
+          "r": -0.4,
+          "pnlUsd": -110.22,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-03-22T12:00:00.000Z",
+        "fillAt": "2026-03-22T12:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 76,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 72,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "DONCHIAN_4H:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2026-03-22T12:00:00.000Z",
+          "exitT": "2026-03-23T08:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -286.35,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-04-28T00:00:00.000Z",
+        "fillAt": "2026-04-28T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 97,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 69,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-04-28T00:00:00.000Z",
+          "exitT": "2026-04-28T04:00:00.000Z",
+          "r": -0.21,
+          "pnlUsd": -56.34,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-06-15T00:00:00.000Z",
+        "fillAt": "2026-06-15T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 67,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-06-15T00:00:00.000Z",
+          "exitT": "2026-06-17T12:00:00.000Z",
+          "r": -0.57,
+          "pnlUsd": -168,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-06-15T00:00:00.000Z",
+        "fillAt": "2026-06-15T00:00:00.000Z",
+        "topChoice": "DONCHIAN_4H",
+        "topScore": 100,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 69,
+        "direction": "LONG",
+        "checked": [
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-06-15T00:00:00.000Z",
+          "exitT": "2026-06-17T20:00:00.000Z",
+          "r": 0.09,
+          "pnlUsd": 25.06,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-08-10T16:00:00.000Z",
+        "fillAt": "2026-08-10T16:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 86,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2026-08-10T16:00:00.000Z",
+          "exitT": "2026-08-12T12:00:00.000Z",
+          "r": -0.92,
+          "pnlUsd": -264.68,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-08-17T04:00:00.000Z",
+        "fillAt": "2026-08-17T04:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 94,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 84,
+        "direction": "LONG",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-08-17T04:00:00.000Z",
+          "exitT": "2026-08-28T20:00:00.000Z",
+          "r": 16.16,
+          "pnlUsd": 4672.9,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-08-20T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2026-08-20T00:00:00.000Z",
+              "exitT": "2026-08-28T20:00:00.000Z",
+              "r": 1.62,
+              "pnlUsd": 491.61,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-08-18T16:00:00.000Z",
+        "fillAt": "2026-08-18T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 73,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-08-18T16:00:00.000Z",
+          "exitT": "2026-08-23T08:00:00.000Z",
+          "r": 10.23,
+          "pnlUsd": 2945.58,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-08-21T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "LONG",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2026-08-21T00:00:00.000Z",
+              "exitT": "2026-08-23T08:00:00.000Z",
+              "r": 1.14,
+              "pnlUsd": 347.38,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-08-30T16:00:00.000Z",
+        "fillAt": "2026-08-30T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 77,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 70,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-08-30T16:00:00.000Z",
+          "exitT": "2026-09-01T16:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -368.6,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-08-30T16:00:00.000Z",
+        "fillAt": "2026-08-30T16:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 75,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-08-30T16:00:00.000Z",
+          "exitT": "2026-08-30T20:00:00.000Z",
+          "r": -1.04,
+          "pnlUsd": -357.56,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-09-27T00:00:00.000Z",
+        "fillAt": "2026-09-27T00:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 92,
+        "ownerStrategy": "PULLBACK_TREND",
+        "ownerScore": 85,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-09-27T00:00:00.000Z",
+          "exitT": "2026-09-28T04:00:00.000Z",
+          "r": -0.6,
+          "pnlUsd": -202.35,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-09-28T04:00:00.000Z",
+        "fillAt": "2026-09-28T04:00:00.000Z",
+        "topChoice": "PULLBACK_TREND",
+        "topScore": 87,
+        "ownerStrategy": "SQUEEZE_BREAKOUT",
+        "ownerScore": 76,
+        "direction": "SHORT",
+        "checked": [
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:NO_SIGNAL",
+          "SQUEEZE_BREAKOUT:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2026-09-28T04:00:00.000Z",
+          "exitT": "2026-09-30T12:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -367.56,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-10-11T16:00:00.000Z",
+        "fillAt": "2026-10-11T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 88,
+        "ownerStrategy": "DONCHIAN_4H",
+        "ownerScore": 71,
+        "direction": "LONG",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "PULLBACK_TREND:NO_SIGNAL",
+          "DONCHIAN_4H:LONG"
+        ],
+        "v4Trade": {
+          "entryT": "2026-10-11T16:00:00.000Z",
+          "exitT": "2026-10-12T12:00:00.000Z",
+          "r": -1.08,
+          "pnlUsd": -354.86,
+          "reason": "STOP"
+        },
+        "displacedV3Signals": []
+      },
+      {
+        "sym": "ETH",
+        "signalAt": "2026-10-22T00:00:00.000Z",
+        "fillAt": "2026-10-22T00:00:00.000Z",
+        "topChoice": "RANGE_FADE",
+        "topScore": 76,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 66,
+        "direction": "SHORT",
+        "checked": [
+          "RANGE_FADE:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2026-10-22T00:00:00.000Z",
+          "exitT": null,
+          "r": null,
+          "pnlUsd": null,
+          "reason": "OPEN"
+        },
+        "displacedV3Signals": [
+          {
+            "signalAt": "2026-11-09T00:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2026-11-09T00:00:00.000Z",
+              "exitT": "2026-11-23T16:00:00.000Z",
+              "r": 3.86,
+              "pnlUsd": 1148.12,
+              "reason": "SIGNAL"
+            }
+          },
+          {
+            "signalAt": "2026-11-25T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2026-11-25T08:00:00.000Z",
+              "exitT": "2026-11-27T04:00:00.000Z",
+              "r": -1.03,
+              "pnlUsd": -321.49,
+              "reason": "STOP"
+            }
+          },
+          {
+            "signalAt": "2026-12-03T08:00:00.000Z",
+            "topChoiceAtV3": "DONCHIAN_4H",
+            "ownerAtV3": "DONCHIAN_4H",
+            "direction": "SHORT",
+            "v3Trade": {
+              "strategy": "DONCHIAN_4H",
+              "entryT": "2026-12-03T08:00:00.000Z",
+              "exitT": "2026-12-07T04:00:00.000Z",
+              "r": 1.15,
+              "pnlUsd": 349.57,
+              "reason": "SIGNAL"
+            }
+          }
+        ]
+      },
+      {
+        "sym": "BTC",
+        "signalAt": "2026-10-28T16:00:00.000Z",
+        "fillAt": "2026-10-28T16:00:00.000Z",
+        "topChoice": "SQUEEZE_BREAKOUT",
+        "topScore": 100,
+        "ownerStrategy": "FAILED_BREAKOUT_REVERSAL",
+        "ownerScore": 83,
+        "direction": "SHORT",
+        "checked": [
+          "SQUEEZE_BREAKOUT:NO_SIGNAL",
+          "FAILED_BREAKOUT_REVERSAL:SHORT"
+        ],
+        "v4Trade": {
+          "entryT": "2026-10-28T16:00:00.000Z",
+          "exitT": "2026-10-28T20:00:00.000Z",
+          "r": -0.66,
+          "pnlUsd": -208.94,
+          "reason": "SIGNAL"
+        },
+        "displacedV3Signals": []
+      }
+    ],
+    "displacementSummary": {
+      "fallbackTradesWithDisplacedV3Entries": 90,
+      "displacedV3Entries": 98,
+      "displacedV3ClosedTrades": 98,
+      "displacedV3TotalR": 72.09,
+      "displacedV3TotalPnlUsd": 9414.2,
+      "v3TradesNotInV4": 98,
+      "v3TradesNotInV4ByStrategy": {
+        "SQUEEZE_BREAKOUT": 19,
+        "DONCHIAN_4H": 74,
+        "RANGE_FADE": 2,
+        "FAILED_BREAKOUT_REVERSAL": 3
+      },
+      "newV4TradesNotInV3": 199,
+      "newV4TradesNotInV3ByStrategy": {
+        "DONCHIAN_4H": 61,
+        "SQUEEZE_BREAKOUT": 68,
+        "PULLBACK_TREND": 55,
+        "FAILED_BREAKOUT_REVERSAL": 14,
+        "RANGE_FADE": 1
+      },
+      "v4SignalKeysThatAreFallback": 188,
+      "v3SignalEventsMissingFromV4": 98,
+      "newV4SignalEvents": 199
+    }
+  }
+}
