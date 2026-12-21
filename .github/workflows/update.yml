@@ -110,6 +110,21 @@ jobs:
           else
             echo "v4 forward comparison OK and verified."
           fi
+      - name: Export optional v4 paper-test widget (not live trading)
+        run: |
+          set +e
+          node scripts/v4_export_widget.js
+          code=$?
+          set -e
+          # The website V4 widget is an optional read-only view of the isolated
+          # paper comparison. If its export fails, keep the last published
+          # widget and let production publication continue normally.
+          if [ "$code" -ne 0 ]; then
+            echo "WARNING: v4 widget export failed (exit $code). Keeping last published v4 widget; production dashboard unaffected."
+            git restore --source=HEAD --worktree -- web/data/v4_forward.json 2>/dev/null || true
+            git clean -f -- web/data/v4_forward.json web/data/v4_forward.json.tmp 2>/dev/null || true
+            exit 0
+          fi
       - name: Commit paper state
         run: |
           git config user.name "market-bot"

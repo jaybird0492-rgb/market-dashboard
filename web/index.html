@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTC/ETH paper dashboard</title>
-<link rel="stylesheet" href="styles.css?v=20261206b">
+<link rel="stylesheet" href="styles.css?v=20261220v4">
 </head>
 <body>
 <header>
@@ -31,6 +31,7 @@
   </div>
 
   <div class="cards" id="cards"></div>
+  <section class="card v4card" id="v4Widget"></section>
   <section class="card entriescard" id="entries"></section>
   <div class="charts" id="charts"></div>
 
@@ -43,6 +44,7 @@
           <li><b>Our entries</b> — the Chooser account’s actual entries, with entry price, stop and time. The same entries are marked on the charts.</li>
           <li><b>Entry check</b> — whether the chosen strategy’s own entry rule ran. It is deliberately skipped while a trade is already open.</li>
           <li><b>Paper position</b> — what the Chooser paper account actually holds. The strategy that opened a trade keeps managing its stop and exit.</li>
+          <li><b>V4 runner-up test</b> — a separate paper-only comparison account. It is not live trading and does not replace the production v3 chooser; its entry signals are shown only in the V4 widget.</li>
           <li><b>Charts</b> — the same 4H candles the engine used, with Chooser entries, exits and stops. They are not a live exchange feed.</li>
           <li><b>Fixed 4H, Daily Core and the full journal</b> — on <a href="history.html">Accounts &amp; history</a>.</li>
         </ul>
@@ -178,7 +180,9 @@ function refreshStatusText(state) {
   const URLS = {
     chooser: 'data/chooser.json',
     candles: 'data/candles.json',
+    v4: 'data/v4_forward.json',
   };
+  const OPTIONAL_URLS = new Set(['v4']);
   const STALE_MS = 20 * 60000;
   const H4 = 144e5;
   const CHART_BARS = 100;
@@ -189,6 +193,7 @@ function refreshStatusText(state) {
     lastLoad: null,
     errors: [],
     refresh: { sig: null, lastGoodAt: null, attemptedAt: null, failed: false, error: null },
+    v4Error: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -229,18 +234,25 @@ function refreshStatusText(state) {
     const results = await Promise.allSettled(entries.map(([, url]) => fetchJson(url)));
     const next = { ...state.data };
     const errors = [];
+    let v4Error = null;
     results.forEach((r, i) => {
       const key = entries[i][0];
       if (r.status === 'fulfilled') next[key] = r.value;
-      else errors.push(key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable'));
+      else if (OPTIONAL_URLS.has(key)) {
+        v4Error = key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable');
+      } else {
+        errors.push(key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable'));
+      }
     });
     state.errors = errors;
-    if (next.chooser || next.candles) state.data = next;
+    state.v4Error = v4Error;
+    if (next.chooser || next.candles || next.v4) state.data = next;
     state.loading = false;
     state.lastLoad = new Date();
 
-    // Refresh status follows the two payloads this page needs. A failed fetch
-    // keeps the last good data on screen and is reported in the header.
+    // Refresh status follows the two core payloads (chooser + candles). The
+    // optional V4 widget keeps its own error state so it can never mark the
+    // production view stale or block it.
     const failed = errors.length > 0;
     state.refresh = {
       ...state.refresh,
@@ -261,6 +273,7 @@ function refreshStatusText(state) {
 
   const chooser = () => state.data.chooser || null;
   const candles = () => state.data.candles || null;
+  const v4 = () => state.data.v4 || null;
 
   function symbolMismatch(sym) {
     const p = chooser() && chooser().processedCloses ? chooser().processedCloses[sym] : null;
@@ -629,6 +642,213 @@ function refreshStatusText(state) {
     }).join('');
   }
 
+  function v4StatusClass(status) {
+    const s = String(status || '').toUpperCase();
+    if (s === 'OK') return 'FILLED';
+    if (s === 'WAITING_FOR_START') return 'WAIT';
+    if (s === 'STALE_DATA') return 'STALE';
+    if (s === 'FAILED') return 'BLOCKED';
+    return 'NO_DATA';
+  }
+
+  function v4Result(d) {
+    if (!d) return { label: 'Waiting for first close', cls: 'WAIT', signal: false };
+    if (d.dataStatus && d.dataStatus !== 'OK') return { label: 'No data — not evaluated', cls: 'NO_DATA', signal: false };
+    const result = String(d.entryResult || '').toUpperCase();
+    if (result === 'LONG' || result === 'SHORT') return { label: result + ' signal', cls: 'FILLED', signal: true };
+    const check = String(d.entryCheckStatus || '').toUpperCase();
+    if (d.strategy === 'NO_TRADE' || check === 'NO_TRADE') return { label: 'No trade', cls: 'NO_TRADE', signal: false };
+    if (check === 'HELD_POSITION') return { label: 'Held — position open', cls: 'HELD', signal: false };
+    if (check === 'HELD_PENDING') return { label: 'Held — entry pending', cls: 'PENDING', signal: false };
+    if (check === 'NO_DATA') return { label: 'No data — not evaluated', cls: 'NO_DATA', signal: false };
+    if (check === 'EVALUATED' || result === 'NO_SIGNAL') return { label: 'Checked — no entry', cls: 'NO_SIGNAL', signal: false };
+    return { label: check || 'Recorded', cls: statusClass(check), signal: false };
+  }
+
+  function v4OwnerText(d) {
+    if (!d) return '—';
+    const r = v4Result(d);
+    if (!r.signal) {
+      if (d.entryCheckStatus === 'HELD_POSITION') return 'Held by open position';
+      if (d.entryCheckStatus === 'HELD_PENDING') return 'Held by pending entry';
+      return '—';
+    }
+    const owner = d.ownerStrategy || d.tradeOwner || (d.fallbackUsed ? 'runner-up' : (d.topChoice || d.strategy || '—'));
+    return (d.fallbackUsed ? 'Runner-up · ' : 'Top choice · ') + owner;
+  }
+
+  function v4PositionText(sym, f) {
+    const p = f.position;
+    const pend = f.pending;
+    if (p) {
+      return (p.side || '—') + ' ' + sym + ' @ ' + money(p.entry) + ' · ' + (p.strategy || '—') +
+        ' · ' + signed(p.unrealR) + 'R (' + money(p.unrealPnl) + ')';
+    }
+    if (pend) return 'Queued ' + (pend.side || '—') + ' · fills ' + shortTime(pend.nextOpenAt);
+    return 'Flat';
+  }
+
+  function v4SignalTable(signals) {
+    if (!signals.length) {
+      return '<div class="empty">No V4 entry signals yet. A signal appears here when the selected top choice — or the next eligible runner-up after a top-choice NO_SIGNAL — fires its entry rule.</div>';
+    }
+    return '<div class="scroll v4scroll"><table class="entrytable v4table"><thead><tr>' +
+      '<th>Close</th><th>Symbol</th><th>Signal</th><th>Source / owner</th><th>Top choice</th>' +
+      '</tr></thead><tbody>' + signals.map((d) => {
+        const r = v4Result(d);
+        const tag = d.fallbackUsed
+          ? '<span class="v4tag runner">RUNNER-UP</span>'
+          : '<span class="v4tag top">TOP CHOICE</span>';
+        const owner = d.fallbackUsed
+          ? (d.ownerStrategy || d.tradeOwner || '—')
+          : (d.ownerStrategy || d.tradeOwner || d.topChoice || d.strategy || '—');
+        const score = Number.isFinite(d.chosenScore) ? ' <span class="fine">' + esc(d.chosenScore) + '/100</span>' : '';
+        return '<tr class="v4sigrow">' +
+          '<td data-label="Close" class="n">' + esc(shortTime(d.at)) + '</td>' +
+          '<td data-label="Symbol"><b>' + esc(d.sym) + '</b></td>' +
+          '<td data-label="Signal"><span class="status FILLED">' + esc(r.label) + '</span></td>' +
+          '<td data-label="Source / owner">' + tag + ' ' + esc(owner) + '</td>' +
+          '<td data-label="Top choice">' + esc(strategyLabel(d.topChoice || d.strategy)) + score + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function v4DecisionTable(decisions, start) {
+    if (!decisions.length) {
+      return '<div class="empty">No prospective V4 decisions yet. Historical bars only warm indicators; the first counted close is ' +
+        esc(shortTime(start.firstEligibleDecisionClose)) + '.</div>';
+    }
+    return '<div class="scroll v4scroll"><table class="entrytable v4table"><thead><tr>' +
+      '<th>Close</th><th>Symbol</th><th>Top choice</th><th>Entry check</th><th>Signal source / owner</th>' +
+      '</tr></thead><tbody>' + decisions.map((d) => {
+        const r = v4Result(d);
+        const tag = r.signal
+          ? (d.fallbackUsed ? ' <span class="v4tag runner">RUNNER-UP</span>' : ' <span class="v4tag top">TOP CHOICE</span>')
+          : '';
+        const score = Number.isFinite(d.chosenScore) ? ' <span class="fine">' + esc(d.chosenScore) + '/100</span>' : '';
+        return '<tr' + (r.signal ? ' class="v4sigrow"' : '') + '>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(d.at)) + '</td>' +
+          '<td data-label="Symbol"><b>' + esc(d.sym) + '</b></td>' +
+          '<td data-label="Top choice">' + esc(strategyLabel(d.topChoice || d.strategy)) + score + '</td>' +
+          '<td data-label="Entry check"><span class="status ' + r.cls + '">' + esc(r.label) + '</span>' + tag + '</td>' +
+          '<td data-label="Signal source / owner">' + esc(v4OwnerText(d)) + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function renderV4Widget() {
+    const el = $('v4Widget');
+    if (!el) return;
+    const data = v4();
+    if (!data) {
+      el.innerHTML = '<div class="v4head"><div><h2>V4 runner-up test <span class="badge v4test">PAPER TEST · NOT LIVE</span></h2>' +
+        '<div class="fine">Separate paper-only comparison. Production live chooser remains v3.</div></div></div>' +
+        '<div class="empty">V4 widget data is not published yet. ' +
+        esc(state.v4Error || 'Waiting for the first workflow export.') + '</div>';
+      return;
+    }
+
+    const start = data.start || {};
+    const s = data.summary || {};
+    const ex = s.execution || {};
+    const dm = s.dayMetrics || {};
+    const per = dm.perSymbol || {};
+    const v3s = s.v3Shadow || {};
+    const paired = s.pairedDays || {};
+    const status = String(data.status || 'UNAVAILABLE');
+    const waiting = status === 'WAITING_FOR_START';
+    const n = (v) => (Number.isFinite(v) ? v : 0);
+    const n2 = (v) => (Number.isFinite(v) ? v : null);
+    const moneySigned = (v) => (Number.isFinite(v) ? (v > 0 ? '+$' : v < 0 ? '-$' : '$') + fmt(Math.abs(v), 2) : '—');
+    const pctSigned = (v) => (Number.isFinite(v) ? (v > 0 ? '+' : '') + fmt(v, 2) + '%' : '—');
+    const dqFail = n(s.dataFailureRuns);
+    const dqFailed = n(s.failedRuns);
+
+    const alerts = [];
+    if (status === 'STALE_DATA') {
+      alerts.push('<div class="note warn v4alert"><b>Stale data:</b> V4 decisions and trades did not advance. Last good state kept; stale runs never count as no-signal candles.</div>');
+    } else if (status === 'FAILED') {
+      alerts.push('<div class="note bad v4alert"><b>Failed run:</b> V4 state was not advanced by the failed attempt. Last good state kept.</div>');
+    }
+    if ((status === 'STALE_DATA' || status === 'FAILED') && data.lastFailure) {
+      const lf = data.lastFailure;
+      const reasons = Array.isArray(lf.reasons) ? lf.reasons.join('; ') : (lf.reason || '');
+      alerts.push('<div class="fine v4err">Last failure: ' + esc(String(lf.status || status)) + ' ' +
+        esc(shortTime(lf.at || lf.checkedAt || lf.checked_at || '')) + (reasons ? ' — ' + esc(reasons) : '') + '</div>');
+    }
+
+    const signals = Array.isArray(data.recentSignals) ? data.recentSignals : [];
+    const decisions = Array.isArray(data.recentDecisions) ? data.recentDecisions : [];
+    const fullDays = n(dm.fullUtcDays);
+    const daysWith = n(dm.daysWithAnySignal);
+    const dayRate = Number.isFinite(dm.daySignalRatePct) ? fmt(dm.daySignalRatePct, 1) + '%' : '—';
+    const perTxt = 'BTC ' + n(per.BTC && per.BTC.signalDays) + ' · ETH ' + n(per.ETH && per.ETH.signalDays) + ' signal days';
+    const v3Sig = n2(v3s.signalsTotal);
+    const stat = (k, v, sub) => '<div class="v4stat"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div><div class="s">' + sub + '</div></div>';
+
+    const stats = '<div class="v4stats">' +
+      stat('V4 entry signals', String(n(s.signalsTotal)),
+        esc('first-choice ' + n(s.firstChoiceSignals) + ' · runner-up ' + n(s.runnerUpSignals))) +
+      stat('Fills / positions', String(n(s.fillsTotal)),
+        esc(n(s.closedTrades) + ' closed · ' + n(s.openPositions) + ' open · ' + n(s.pendingEntries) + ' pending')) +
+      stat('Signal days', daysWith + '/' + fullDays,
+        esc(dayRate + ' of full days · longest dry ' + n(dm.longestDryDays) + 'd · ' + perTxt)) +
+      stat('Net after costs', esc(moneySigned(ex.netRealizedPnlUsd)),
+        esc('realized ' + pctSigned(ex.netRealizedPct) + ' · MTM ' + moneySigned(ex.netMtmPnlUsd) + ' (' + pctSigned(ex.netMtmPct) + ') · max DD ' + fmt(n(ex.maxDrawdownPct), 2) + '%')) +
+      stat('V4 vs v3 shadow', esc(String(n(s.signalsTotal)) + ' vs ' + (v3Sig == null ? '—' : v3Sig)),
+        esc('signals total · paired full days ' + n(paired.commonFullDays) + ' · v4-only ' + n(paired.v4Only) + ' · v3-only ' + n(paired.v3Only))) +
+      '</div>';
+
+    const symHtml = ['BTC', 'ETH'].map((sym) => {
+      const f = (data.symbols && data.symbols[sym]) || {};
+      const d = f.latest;
+      const r = v4Result(d);
+      const lbl = d ? r.label : 'Waiting for first close';
+      const cls = d ? r.cls : 'WAIT';
+      const choice = d ? strategyLabel(d.topChoice || d.strategy) : '—';
+      const score = d && Number.isFinite(d.chosenScore) ? ' · ' + d.chosenScore + '/100' : '';
+      const tag = r.signal
+        ? (d.fallbackUsed ? ' <span class="v4tag runner">RUNNER-UP</span>' : ' <span class="v4tag top">TOP CHOICE</span>')
+        : '';
+      return '<div class="v4sym">' +
+        '<div class="v4symtop"><b>' + esc(sym) + '</b><span class="status ' + cls + '">' + esc(lbl) + '</span></div>' +
+        '<div class="v4kv"><span>Latest close</span><b class="n">' + esc(d ? shortTime(d.at) : shortTime(start.firstEligibleDecisionClose)) + (d ? '' : ' (first)') + '</b></div>' +
+        '<div class="v4kv"><span>Top choice</span><b>' + esc(choice + score) + '</b></div>' +
+        '<div class="v4kv"><span>Entry check</span><b>' + esc(lbl) + tag + '</b></div>' +
+        '<div class="v4kv"><span>Signal owner</span><b>' + esc(v4OwnerText(d)) + '</b></div>' +
+        '<div class="v4kv"><span>V4 paper position</span><b>' + esc(v4PositionText(sym, f)) + '</b></div>' +
+        (d && d.reason ? '<details class="why v4why"><summary>Why this choice?</summary><div class="body"><p>' + esc(d.reason) + '</p></div></details>' : '') +
+        '</div>';
+    }).join('');
+
+    const waitingNote = waiting
+      ? '<div class="note v4alert"><b>Waiting for the first eligible 4H close:</b> ' + esc(shortTime(start.firstEligibleDecisionClose)) +
+        ' (registered ' + esc(shortTime(start.registeredAt)) + '). Both matched comparison accounts remain flat at ' + esc(money(start.startEquity)) + '.</div>'
+      : '';
+    const widgetErr = state.v4Error
+      ? '<div class="fine v4err">V4 widget refresh problem: ' + esc(state.v4Error) + ' — showing the last good published V4 view.</div>'
+      : '';
+    const meta = '<div class="fine v4meta">State updated ' + esc(shortTime(data.stateUpdatedAt)) +
+      ' · widget exported ' + esc(shortTime(data.generatedAt)) +
+      ' · start registered ' + esc(shortTime(start.registeredAt)) +
+      ' · first eligible close ' + esc(shortTime(start.firstEligibleDecisionClose)) +
+      ' · stale/missed-data runs ' + dqFail + ' · failed runs ' + dqFailed +
+      (s.reviewCheckpoint || start.reviewCheckpoint
+        ? ' · review checkpoint ' + esc(shortTime((start.reviewCheckpoint || s.reviewCheckpoint).primaryAt))
+        : '') + '</div>';
+
+    el.innerHTML =
+      '<div class="v4head"><div><h2>V4 runner-up test <span class="badge v4test">PAPER TEST · NOT LIVE</span></h2>' +
+      '<div class="fine">Separate forward-only paper account. Production live chooser remains v3. Historical bars only warm indicators; results start at the first eligible close ' +
+      esc(shortTime(start.firstEligibleDecisionClose)) + '.</div></div>' +
+      '<span class="status ' + v4StatusClass(status) + '">' + esc(status.replace(/_/g, ' ')) + '</span></div>' +
+      widgetErr + waitingNote + alerts.join('') + stats +
+      '<div class="v4syms">' + symHtml + '</div>' +
+      '<details class="v4recent" open><summary>Recent V4 entry signals</summary><div class="body">' + v4SignalTable(signals) + '</div></details>' +
+      '<details class="v4recent"' + (signals.length ? '' : ' open') + '><summary>Latest V4 4H checks (last 10 decisions)</summary><div class="body">' + v4DecisionTable(decisions, start) + '</div></details>' +
+      meta;
+  }
+
   function renderFoot() {
     const ch = chooser();
     $('foot').textContent = 'Paper only · read-only · no orders, no model calls. Chooser ' + shortTime(ch && ch.updatedAt) +
@@ -640,6 +860,7 @@ function refreshStatusText(state) {
     renderHeader();
     renderTopNote();
     renderCards();
+    renderV4Widget();
     renderEntries();
     renderCharts();
     renderFoot();
