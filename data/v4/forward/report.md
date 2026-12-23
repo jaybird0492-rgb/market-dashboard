@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: PROSPECTIVE FORWARD PAPER COMPARISON - v3 frozen vs v4-runner-up experiment - NOT LIVE TRADING
-Generated: 2026-12-23T19:46:01.841Z
+Generated: 2026-12-23T20:01:03.325Z
 Pre-registration: `analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md`
 First eligible prospective decision close: **2026-12-21T00:00:00.000Z** (bar open 2026-12-20T20:00:00.000Z)
 Matched accounts: frozen v3 shadow comparison (not production) vs v4 runner-up experimental paper; both flat $10000.
@@ -17,10 +17,10 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | Account status | OK | OK |
 | First eligible decision close | 2026-12-21T00:00:00.000Z | 2026-12-21T00:00:00.000Z |
 | Start equity | $10000 | $10000 |
-| Full UTC days analysed | 2 | 2 |
-| Days with ≥1 signal (BTC/ETH) | 1 (50%) | 1 (50%) |
+| Full UTC days analysed | 3 | 3 |
+| Days with ≥1 signal (BTC/ETH) | 1 (33.33%) | 1 (33.33%) |
 | BTC signal days | 0 (0%) | 0 (0%) |
-| ETH signal days | 1 (50%) | 1 (50%) |
+| ETH signal days | 1 (33.33%) | 1 (33.33%) |
 | Both symbols same day | 0 (0%) | 0 (0%) |
 | Signals total (first-choice / runner-up) | 1 (1 / 0) | 1 (1 / 0) |
 | Fills total (first-choice / runner-up) | 1 (1 / 0) | 1 (1 / 0) |
@@ -31,20 +31,20 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | Net realized P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
 | Net MTM P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
 | Max drawdown | -0.77% | -0.77% |
-| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 1 / 30 / 0 / 3 / 0 | 1 / 30 / 0 / 3 / 0 |
+| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 1 / 32 / 0 / 3 / 0 | 1 / 32 / 0 / 3 / 0 |
 | Stale/missed-data run events | 0 | 0 |
 | Failed run events | 0 | 0 |
 | Incomplete expected UTC days | 0 | 0 |
 
 ## Paired full-day comparison
 
-- Common full UTC days: **2** (v3 full 2, v4 full 2).
-- Signal in both: **1**; v3-only: **0**; v4-only: **0**; neither: **1**.
+- Common full UTC days: **3** (v3 full 3, v4 full 3).
+- Signal in both: **1**; v3-only: **0**; v4-only: **0**; neither: **2**.
 - Paired full UTC days where both accounts have all six OK 4H closes for BTC and ETH. Days and windows overlap and are dependent; descriptive only, not an independent-sample test.
 
 ## Data quality / missed data vs genuine no-signal
 
-- Run status counts: `{"OK":282}`
+- Run status counts: `{"OK":283}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - v3 incomplete expected full UTC days: none
