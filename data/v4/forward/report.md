@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: PROSPECTIVE FORWARD PAPER COMPARISON - v3 frozen vs v4-runner-up experiment - NOT LIVE TRADING
-Generated: 2026-12-22T23:46:03.998Z
+Generated: 2026-12-23T00:01:08.067Z
 Pre-registration: `analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md`
 First eligible prospective decision close: **2026-12-21T00:00:00.000Z** (bar open 2026-12-20T20:00:00.000Z)
 Matched accounts: frozen v3 shadow comparison (not production) vs v4 runner-up experimental paper; both flat $10000.
@@ -24,14 +24,14 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | Both symbols same day | 0 (0%) | 0 (0%) |
 | Signals total (first-choice / runner-up) | 1 (1 / 0) | 1 (1 / 0) |
 | Fills total (first-choice / runner-up) | 1 (1 / 0) | 1 (1 / 0) |
-| Closed trades / open / pending | 0 / 1 / 0 | 0 / 1 / 0 |
+| Closed trades / open / pending | 1 / 0 / 0 | 1 / 0 / 0 |
 | Longest dry spell (full days) | 1 days | 1 days |
 | 5-day dry windows | 0/0 (—) | 0/0 (—) |
 | 10-day dry windows | 0/0 (—) | 0/0 (—) |
-| Net realized P&L after costs | +$0.00 (0%) | +$0.00 (0%) |
-| Net MTM P&L after costs | -$24.14 (-0.24%) | -$24.14 (-0.24%) |
-| Max drawdown | -0.24% | -0.24% |
-| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 1 / 20 / 0 / 3 / 0 | 1 / 20 / 0 / 3 / 0 |
+| Net realized P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
+| Net MTM P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
+| Max drawdown | -0.77% | -0.77% |
+| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 1 / 22 / 0 / 3 / 0 | 1 / 22 / 0 / 3 / 0 |
 | Stale/missed-data run events | 0 | 0 |
 | Failed run events | 0 | 0 |
 | Incomplete expected UTC days | 0 | 0 |
@@ -44,7 +44,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 ## Data quality / missed data vs genuine no-signal
 
-- Run status counts: `{"OK":199}`
+- Run status counts: `{"OK":200}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - v3 incomplete expected full UTC days: none
@@ -55,7 +55,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 | Strategy | Closed | W/L | Win % | Total R | Exp. R | Net P&L $ | First-choice / runner-up closed |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| DONCHIAN_4H | 0 | 0/0 | — | 0 | — | +$0.00 | 0 / 0 |
+| DONCHIAN_4H | 1 | 0/1 | 0% | -1.02 | -1.02 | -$76.64 | 1 / 0 |
 | PULLBACK_TREND | 0 | 0/0 | — | 0 | — | +$0.00 | 0 / 0 |
 | FAILED_BREAKOUT_REVERSAL | 0 | 0/0 | — | 0 | — | +$0.00 | 0 / 0 |
 | SQUEEZE_BREAKOUT | 0 | 0/0 | — | 0 | — | +$0.00 | 0 / 0 |
@@ -65,7 +65,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 | Strategy | Closed | W/L | Win % | Total R | Exp. R | Net P&L $ |
 |---|---:|---:|---:|---:|---:|---:|
-| DONCHIAN_4H | 0 | 0/0 | — | 0 | — | +$0.00 |
+| DONCHIAN_4H | 1 | 0/1 | 0% | -1.02 | -1.02 | -$76.64 |
 | PULLBACK_TREND | 0 | 0/0 | — | 0 | — | +$0.00 |
 | FAILED_BREAKOUT_REVERSAL | 0 | 0/0 | — | 0 | — | +$0.00 |
 | SQUEEZE_BREAKOUT | 0 | 0/0 | — | 0 | — | +$0.00 |
