@@ -152,6 +152,21 @@ jobs:
             git clean -f -- web/data/v4_forward.json web/data/v4_forward.json.tmp 2>/dev/null || true
             exit 0
           fi
+      - name: Export optional Strategy Lab widget (diagnostic paper only, not live trading)
+        run: |
+          set +e
+          node scripts/strategy_lab_export_widget.js
+          code=$?
+          set -e
+          # The Strategy Lab widget is an optional read-only view of the isolated
+          # diagnostic paper accounts. If its export fails, keep the last published
+          # widget and let production publication continue normally.
+          if [ "$code" -ne 0 ]; then
+            echo "WARNING: Strategy Lab widget export failed (exit $code). Keeping last published Strategy Lab widget; production dashboard unaffected."
+            git restore --source=HEAD --worktree -- web/data/strategy_lab.json 2>/dev/null || true
+            find web/data -maxdepth 1 -name 'strategy_lab.json.tmp*' -delete 2>/dev/null || true
+            exit 0
+          fi
       - name: Commit paper state
         run: |
           git config user.name "market-bot"

@@ -207,9 +207,15 @@ own isolated state; it is not added automatically.
 ## 9. File map and commands
 
 - Runner: `scripts/strategy_lab.js`
-- Tests: `test/strategy_lab.test.mjs`
+- Read-only website exporter: `scripts/strategy_lab_export_widget.js`
+  (reads only verified lab output; writes `web/data/strategy_lab.json`; never
+  changes production v3, v4, or any lab state; optional and fail-safe in the
+  workflow, keeping the last published widget if it fails)
+- Tests: `test/strategy_lab.test.mjs`, `test/strategy_lab_export_widget.test.mjs`
 - State/registration/logs: `data/strategy_lab/` (accounts under `accounts/`,
   first-seen closed bars under `bars/`)
+- Dashboard widget: `web/index.html` (`#strategyLabWidget`) and
+  `web/styles.css`; labeled diagnostic paper only, not live trading
 - Commands:
   - `node scripts/strategy_lab.js --init` — register the frozen start and empty
     five-account state (refuses to backdate after the first close);
@@ -217,6 +223,8 @@ own isolated state; it is not added automatically.
     and the lab report;
   - `node scripts/strategy_lab.js --summary` — print the latest lab summary;
   - `node scripts/strategy_lab.js --verify` — reconcile all accounts/logs;
+  - `node scripts/strategy_lab_export_widget.js` — publish the verified
+    read-only widget payload to `web/data/strategy_lab.json`;
   - `node scripts/strategy_lab.js --now <ISO>` — deterministic replay/test clock.
 
 ## 10. Registration statement

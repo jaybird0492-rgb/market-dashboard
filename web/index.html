@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTC/ETH paper dashboard</title>
-<link rel="stylesheet" href="styles.css?v=20261220v4">
+<link rel="stylesheet" href="styles.css?v=20261225lab">
 </head>
 <body>
 <header>
@@ -32,6 +32,7 @@
 
   <div class="cards" id="cards"></div>
   <section class="card v4card" id="v4Widget"></section>
+  <section class="card labcard" id="strategyLabWidget"></section>
   <section class="card entriescard" id="entries"></section>
   <div class="charts" id="charts"></div>
 
@@ -45,6 +46,7 @@
           <li><b>Entry check</b> — whether the chosen strategy’s own entry rule ran. It is deliberately skipped while a trade is already open.</li>
           <li><b>Paper position</b> — what the Chooser paper account actually holds. The strategy that opened a trade keeps managing its stop and exit.</li>
           <li><b>V4 runner-up test</b> — a separate paper-only comparison account. It is not live trading and does not replace the production v3 chooser; its entry signals are shown only in the V4 widget.</li>
+          <li><b>Strategy Lab</b> &mdash; five separate $10,000 diagnostic paper sleeve accounts (Donchian 4H, Pullback trend, Failed breakout reversal, Squeeze breakout, Range fade). They are not live trading, not production v3 or v4, and not a combined portfolio; fired signals and blocked-setup hypothetical outcomes appear only in the Strategy Lab widget.</li>
           <li><b>Charts</b> — the same 4H candles the engine used, with Chooser entries, exits and stops. They are not a live exchange feed.</li>
           <li><b>Fixed 4H, Daily Core and the full journal</b> — on <a href="history.html">Accounts &amp; history</a>.</li>
         </ul>
@@ -181,8 +183,9 @@ function refreshStatusText(state) {
     chooser: 'data/chooser.json',
     candles: 'data/candles.json',
     v4: 'data/v4_forward.json',
+    strategyLab: 'data/strategy_lab.json',
   };
-  const OPTIONAL_URLS = new Set(['v4']);
+  const OPTIONAL_URLS = new Set(['v4', 'strategyLab']);
   const STALE_MS = 20 * 60000;
   const H4 = 144e5;
   const CHART_BARS = 100;
@@ -194,6 +197,7 @@ function refreshStatusText(state) {
     errors: [],
     refresh: { sig: null, lastGoodAt: null, attemptedAt: null, failed: false, error: null },
     v4Error: null,
+    strategyLabError: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -235,18 +239,22 @@ function refreshStatusText(state) {
     const next = { ...state.data };
     const errors = [];
     let v4Error = null;
+    let strategyLabError = null;
     results.forEach((r, i) => {
       const key = entries[i][0];
       if (r.status === 'fulfilled') next[key] = r.value;
       else if (OPTIONAL_URLS.has(key)) {
-        v4Error = key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable');
+        const msg = key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable');
+        if (key === 'v4') v4Error = msg;
+        else if (key === 'strategyLab') strategyLabError = msg;
       } else {
         errors.push(key + ': ' + (r.reason && r.reason.message ? r.reason.message : 'unavailable'));
       }
     });
     state.errors = errors;
     state.v4Error = v4Error;
-    if (next.chooser || next.candles || next.v4) state.data = next;
+    state.strategyLabError = strategyLabError;
+    if (next.chooser || next.candles || next.v4 || next.strategyLab) state.data = next;
     state.loading = false;
     state.lastLoad = new Date();
 
@@ -274,6 +282,7 @@ function refreshStatusText(state) {
   const chooser = () => state.data.chooser || null;
   const candles = () => state.data.candles || null;
   const v4 = () => state.data.v4 || null;
+  const strategyLab = () => state.data.strategyLab || null;
 
   function symbolMismatch(sym) {
     const p = chooser() && chooser().processedCloses ? chooser().processedCloses[sym] : null;
@@ -849,6 +858,297 @@ function refreshStatusText(state) {
       meta;
   }
 
+  function labStatusClass(status) {
+    const s = String(status || '').toUpperCase();
+    if (s === 'INITIALIZED') return 'WAIT';
+    return v4StatusClass(status);
+  }
+
+  function labStatusLabel(status) {
+    return String(status || 'UNAVAILABLE').replace(/_/g, ' ');
+  }
+
+  function labSleeveName(data, id) {
+    const list = data && Array.isArray(data.sleeves) ? data.sleeves : [];
+    const a = list.find((x) => x && (x.accountId === id || x.sleeve === id));
+    return a && a.name ? a.name : (id || '-');
+  }
+
+  function labFillLabel(status) {
+    switch (String(status || '').toUpperCase()) {
+      case 'FILLED_CLOSED': return 'Filled / closed';
+      case 'FILLED_OPEN': return 'Filled / open';
+      case 'PENDING_NEXT_OPEN': return 'Pending next open';
+      case 'BLOCKED_POSITION': return 'Blocked / sleeve holds symbol';
+      case 'BLOCKED_PORTFOLIO': return 'Blocked / sleeve position or risk cap';
+      case 'UNFILLED_PORTFOLIO': return 'Unfilled / sleeve position or risk cap';
+      case 'UNFILLED_NO_ATR': return 'Unfilled / no ATR';
+      case 'UNFILLED': return 'Unfilled';
+      default: return String(status || '-').replace(/_/g, ' ');
+    }
+  }
+
+  function labDecisionLabel(d) {
+    if (!d) return '-';
+    if (d.entryResult === 'LONG' || d.entryResult === 'SHORT') return d.entryResult + ' signal';
+    if (d.entryCheckStatus === 'HELD_POSITION' || d.blockedBy === 'POSITION') return 'Held / position open';
+    if (d.entryCheckStatus === 'HELD_PENDING') return 'Held / entry pending';
+    if (d.entryCheckStatus === 'EVALUATED' && d.entryResult === 'NO_SIGNAL') return 'Checked / no entry';
+    if (d.dataStatus && d.dataStatus !== 'OK') return 'No data / not evaluated';
+    return String(d.entryCheckStatus || d.dataStatus || '-').replace(/_/g, ' ');
+  }
+
+  function labSignalOutcome(sig) {
+    const blocked = sig.hypothetical === true || !!sig.blockedBy;
+    const parts = [];
+    if (sig.outcomeStatus) parts.push((blocked ? 'hyp. ' : '') + String(sig.outcomeStatus).replace(/_/g, ' '));
+    if (Number.isFinite(sig.outcomeR)) parts.push(signed(sig.outcomeR) + 'R');
+    if (Number.isFinite(sig.outcomePnlUsd)) {
+      parts.push((sig.outcomePnlUsd > 0 ? '+$' : sig.outcomePnlUsd < 0 ? '-$' : '$') + fmt(Math.abs(sig.outcomePnlUsd), 2));
+    }
+    if (sig.exitReason) parts.push(String(sig.exitReason).replace(/_/g, ' '));
+    return parts.join(' / ');
+  }
+
+  function labSleeveCard(a, data) {
+    const status = String(a.lastStatus || 'UNAVAILABLE');
+    const ex = a.execution || {};
+    const blocked = a.blockedSetups || {};
+    const dm = a.firedDayMetrics || {};
+    const open = Array.isArray(a.open) ? a.open : [];
+    const pending = Array.isArray(a.pending) ? a.pending : [];
+    const posLines = [];
+    for (const p of open) {
+      posLines.push((p.side || '-') + ' ' + (p.sym || '-') + ' @ ' + money(p.entry) +
+        (Number.isFinite(p.unrealR) ? ' (' + signed(p.unrealR) + 'R)' : ''));
+    }
+    for (const p of pending) {
+      posLines.push('Queued ' + (p.side || '-') + ' ' + (p.sym || '-') + ' fills ' + shortTime(p.nextOpenAt));
+    }
+    const positionText = posLines.length ? posLines.join('; ') : 'Flat';
+    const processedVals = Object.values(a.processedCloses || {})
+      .filter((v) => Number.isFinite(Date.parse(v))).sort();
+    const latestClose = processedVals.length ? processedVals[processedVals.length - 1] : null;
+    const n0 = (v) => (Number.isFinite(v) ? v : 0);
+    const n2 = (v) => (Number.isFinite(v) ? v : null);
+    const signedMoney = (v) => (Number.isFinite(v)
+      ? (v > 0 ? '+$' : v < 0 ? '-$' : '$') + fmt(Math.abs(v), 2) : '-');
+    const firedDays = n0(dm.daysWithAnySignal);
+    const fullDays = n0(dm.fullUtcDays);
+    const rate = n2(dm.daySignalRatePct);
+    const winExp = (Number.isFinite(a.winRatePct) ? fmt(a.winRatePct, 1) + '%' : '-') + ' / ' +
+      (Number.isFinite(a.expectancyR) ? signed(a.expectancyR) + 'R' : '-');
+    const winSub = n0(a.wins) + 'W ' + n0(a.losses) + 'L / total ' + signed(a.totalClosedR || 0) + 'R / PF ' +
+      (Number.isFinite(a.profitFactor) ? fmt(a.profitFactor, 2) : '-');
+    const netVal = signedMoney(ex.netRealizedPnlUsd) + ' / ' + signedMoney(ex.netMtmPnlUsd);
+    const netSub = 'Net realized / MTM / max DD ' +
+      (Number.isFinite(ex.maxDrawdownPct) ? fmt(ex.maxDrawdownPct, 2) + '%' : '-') + ' / MTM equity ' + money(ex.mtmEquity);
+    const covSub = 'Fired day rate ' + (rate == null ? '-' : fmt(rate, 1) + '%') +
+      ' / executable day rate ' + (Number.isFinite(a.dayMetrics && a.dayMetrics.daySignalRatePct)
+        ? fmt(a.dayMetrics.daySignalRatePct, 1) + '%' : '-') +
+      ' / sample ' + String(ex.sampleStatus || 'insufficient');
+    const blkVal = n0(blocked.total) + ' hypothetical';
+    const blkSub = 'Closed ' + n0(blocked.closed) + ' / exp. ' +
+      (Number.isFinite(blocked.closedExpectancyR) ? signed(blocked.closedExpectancyR) + 'R' : '-') +
+      ' / P&L ' + signedMoney(blocked.closedTotalPnlUsd);
+    const kv = (k, v, sub) => '<div class="labkv"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>' +
+      (sub ? '<div class="fine labsub">' + esc(sub) + '</div>' : '');
+    return '<div class="labsleeve">' +
+      '<div class="labsleevehead"><div><b>' + esc(a.name || a.accountId || '-') + '</b>' +
+      '<div class="fine">' + esc(a.accountId || '') + '</div></div>' +
+      '<span class="status ' + labStatusClass(status) + '">' + esc(labStatusLabel(status)) + '</span></div>' +
+      kv('Fired signals', String(n0(a.signalsTotal)),
+        n0(a.executableSignals) + ' executable / ' + n0(a.blockedSignals) + ' blocked shadow') +
+      kv('Closed / open / pending',
+        [a.closedTrades, a.openPositions, a.pendingEntries].map(n0).join(' / '),
+        n0(a.fillsTotal) + ' fills / ' + n0(a.fillEventsTotal) + ' fill events') +
+      kv('Win / expectancy', winExp, winSub) +
+      kv('Net P&L', netVal, netSub) +
+      kv('Signal days', firedDays + '/' + fullDays, covSub) +
+      kv('Blocked setups', blkVal, blkSub) +
+      '<div class="labpos"><b>Position:</b> ' + esc(positionText) + '</div>' +
+      '<div class="fine labfoot">Latest processed close ' + esc(latestClose ? shortTime(latestClose) : '-') +
+      ' / last good ' + esc(shortTime(a.lastGoodAt)) + '</div>' +
+      '</div>';
+  }
+
+  function labSignalTable(signals, data, start) {
+    if (!signals.length) {
+      return '<div class="empty">No sleeve signals have fired yet. A signal appears here as soon as any frozen sleeve entry rule fires at a closed 4H bar. The first eligible close is ' +
+        esc(shortTime(start && start.firstEligibleDecisionClose)) + '.</div>';
+    }
+    return '<div class="scroll labscroll"><table class="entrytable labtable"><thead><tr>' +
+      '<th>Close</th><th>Sleeve</th><th>Symbol</th><th>Signal</th><th>Type / fill</th><th>Outcome</th>' +
+      '</tr></thead><tbody>' + signals.map((sig) => {
+        const dir = String(sig.direction || '').toUpperCase();
+        const dirCls = dir === 'LONG' ? 'LONG' : dir === 'SHORT' ? 'SHORT' : 'NO_DATA';
+        const blocked = sig.hypothetical === true || !!sig.blockedBy;
+        const tag = blocked
+          ? '<span class="labtag blocked">BLOCKED / HYPOTHETICAL</span>'
+          : '<span class="labtag exec">EXECUTABLE</span>';
+        return '<tr' + (blocked ? ' class="labblockedrow"' : '') + '>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(sig.at)) + '</td>' +
+          '<td data-label="Sleeve"><b>' + esc(labSleeveName(data, sig.sleeve)) + '</b></td>' +
+          '<td data-label="Symbol"><b>' + esc(sig.sym || '-') + '</b></td>' +
+          '<td data-label="Signal"><span class="status ' + dirCls + '">' + esc(dir || '-') + '</span></td>' +
+          '<td data-label="Type / fill">' + tag + '<div class="fine">' + esc(labFillLabel(sig.fillStatus)) + '</div></td>' +
+          '<td data-label="Outcome">' + esc(labSignalOutcome(sig) || '-') + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function labBlockedTable(rows, data) {
+    if (!rows.length) {
+      return '<div class="empty">No blocked eligible setups yet. When a sleeve setup fires while that sleeve already holds the symbol, or the fill is rejected by that sleeve\'s risk or position cap, it is logged here with a hypothetical outcome and excluded from account fills, trades and P&amp;L.</div>';
+    }
+    return '<div class="scroll labscroll"><table class="entrytable labtable"><thead><tr>' +
+      '<th>Close</th><th>Sleeve</th><th>Symbol</th><th>Signal</th><th>Blocked by</th><th>Hypothetical outcome</th>' +
+      '</tr></thead><tbody>' + rows.map((b) => {
+        const h = b.hypotheticalOutcome || {};
+        const dir = String(b.direction || b.entryResult || '').toUpperCase();
+        const dirCls = dir === 'LONG' ? 'LONG' : dir === 'SHORT' ? 'SHORT' : 'NO_DATA';
+        const blockedBy = b.blockedBy === 'POSITION'
+          ? 'Sleeve already holds symbol'
+          : b.blockedBy === 'PORTFOLIO' ? 'Sleeve position or risk cap' : String(b.blockedBy || '-').replace(/_/g, ' ');
+        const parts = [];
+        if (h.status) parts.push(String(h.status).replace(/_/g, ' '));
+        if (Number.isFinite(h.rMultiple)) parts.push(signed(h.rMultiple) + 'R');
+        if (Number.isFinite(h.pnlUsd)) {
+          parts.push((h.pnlUsd > 0 ? '+$' : h.pnlUsd < 0 ? '-$' : '$') + fmt(Math.abs(h.pnlUsd), 2));
+        }
+        if (h.exitReason) parts.push(String(h.exitReason).replace(/_/g, ' '));
+        else if (h.pendingExitReason) parts.push(String(h.pendingExitReason).replace(/_/g, ' '));
+        if (Number.isFinite(h.mtmR) && h.status !== 'CLOSED') parts.push(signed(h.mtmR) + 'R MTM');
+        return '<tr>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(b.at)) + '</td>' +
+          '<td data-label="Sleeve"><b>' + esc(labSleeveName(data, b.sleeve)) + '</b></td>' +
+          '<td data-label="Symbol"><b>' + esc(b.sym || '-') + '</b></td>' +
+          '<td data-label="Signal"><span class="status ' + dirCls + '">' + esc(dir || '-') + '</span></td>' +
+          '<td data-label="Blocked by">' + esc(blockedBy) + '</td>' +
+          '<td data-label="Hypothetical outcome"><span class="labtag hyp">HYPOTHETICAL</span> ' + esc(parts.join(' / ') || '-') + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="fine labnote">Hypothetical only: same frozen direction, exit rule, costs, 2.5 ATR stop, 360-bar max hold and 0.75% risk sizing from the next open, never executed and excluded from account fills, trades and P&amp;L.</div>';
+  }
+
+  function labDecisionTable(decisions, data, start) {
+    if (!decisions.length) {
+      return '<div class="empty">No forward 4H checks yet. All five accounts count decisions starting at the first eligible close ' +
+        esc(shortTime(start && start.firstEligibleDecisionClose)) + '.</div>';
+    }
+    return '<div class="scroll labscroll"><table class="entrytable labtable"><thead><tr>' +
+      '<th>Close</th><th>Sleeve</th><th>Symbol</th><th>Data</th><th>Entry check</th>' +
+      '</tr></thead><tbody>' + decisions.map((d) => {
+        const label = labDecisionLabel(d);
+        const isSig = d.entryResult === 'LONG' || d.entryResult === 'SHORT';
+        const blocked = d.hypothetical === true || d.blockedBy === 'POSITION';
+        return '<tr>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(d.at)) + '</td>' +
+          '<td data-label="Sleeve"><b>' + esc(labSleeveName(data, d.sleeve)) + '</b></td>' +
+          '<td data-label="Symbol"><b>' + esc(d.sym || '-') + '</b></td>' +
+          '<td data-label="Data">' + esc(d.dataStatus || '-') + '</td>' +
+          '<td data-label="Entry check">' + esc(label) +
+          (isSig && blocked ? ' <span class="labtag blocked">BLOCKED SHADOW</span>' : '') +
+          (isSig && !blocked ? ' <span class="labtag exec">FIRED</span>' : '') +
+          '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function renderStrategyLabWidget() {
+    const el = $('strategyLabWidget');
+    if (!el) return;
+    const data = strategyLab();
+    if (!data) {
+      el.innerHTML = '<div class="labhead"><div><h2>Strategy Lab <span class="badge labtest">DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING</span></h2>' +
+        '<div class="fine">Five separate $10,000 diagnostic sleeve accounts. Paper only; not production v3 or v4.</div></div></div>' +
+        '<div class="empty">Strategy Lab widget data is not published yet. ' +
+        esc(state.strategyLabError || 'Waiting for the first workflow export.') + '</div>';
+      return;
+    }
+    const start = data.start || {};
+    const s = data.summary || {};
+    const dq = data.dataQuality || {};
+    const u = s.unionCoverage || {};
+    const status = String(data.status || 'UNAVAILABLE');
+    const sleeves = Array.isArray(data.sleeves) ? data.sleeves : [];
+    const signals = Array.isArray(data.recentSignals) ? data.recentSignals : [];
+    const blocked = Array.isArray(data.recentBlockedSetups) ? data.recentBlockedSetups : [];
+    const decisions = Array.isArray(data.recentDecisions) ? data.recentDecisions : [];
+    const n0 = (v) => (Number.isFinite(v) ? v : 0);
+    const signedMoney = (v) => (Number.isFinite(v)
+      ? (v > 0 ? '+$' : v < 0 ? '-$' : '$') + fmt(Math.abs(v), 2) : '-');
+
+    const alerts = [];
+    if (status === 'STALE_DATA') {
+      alerts.push('<div class="note warn labalert"><b>Stale data:</b> Strategy Lab decisions and accounts did not advance. The last good state is kept; stale runs never count as no-signal closes.</div>');
+    } else if (status === 'FAILED') {
+      alerts.push('<div class="note bad labalert"><b>Failed run:</b> Strategy Lab decisions and accounts were not advanced by the failed attempt. The last good state is kept.</div>');
+    }
+    const lf = dq.lastFailedRun || dq.lastDataFailure;
+    if (lf && (status === 'STALE_DATA' || status === 'FAILED')) {
+      const reasons = Array.isArray(lf.reasons) ? lf.reasons.join('; ') : '';
+      alerts.push('<div class="fine laberr">Last failure: ' + esc(String(lf.status || status)) + ' ' +
+        esc(shortTime(lf.at || '')) + (reasons ? ' - ' + esc(reasons) : '') + '</div>');
+    }
+
+    const waitingNote = status === 'WAITING_FOR_START'
+      ? '<div class="note labalert"><b>Waiting for the first eligible 4H close:</b> ' +
+        esc(shortTime(start.firstEligibleDecisionClose)) + ' (bar opens ' + esc(shortTime(start.firstEligibleBarOpen)) +
+        ', registered ' + esc(shortTime(start.registeredAt)) + '). All five accounts start flat at ' +
+        esc(money(start.startEquity)) + ' each. Historical bars only warm indicators; no signal exists until that close.</div>'
+      : '';
+    const widgetErr = state.strategyLabError
+      ? '<div class="fine laberr">Strategy Lab widget refresh problem: ' + esc(state.strategyLabError) +
+        ' - showing the last good published Strategy Lab view.</div>'
+      : '';
+
+    const cp = start.reviewCheckpoints || {};
+    const cpAt = (k) => (cp[k] && cp[k].at ? cp[k].at : null);
+    const unionVal = n0(u.anyFiredSignalDays) + '/' + n0(u.commonFullUtcDays);
+    const unionRate = Number.isFinite(u.anyFiredSignalDayRatePct) ? fmt(u.anyFiredSignalDayRatePct, 1) + '%' : '-';
+    const sleeveCount = Math.max(1, n0(s.sleeves) || sleeves.length || 5);
+    const withSignals = Array.isArray(s.sleevesWithSignals) ? s.sleevesWithSignals.length : 0;
+    const stat = (k, v, sub) => '<div class="labstat"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) +
+      '</div><div class="s">' + esc(sub) + '</div></div>';
+    const stats = '<div class="labstats">' +
+      stat('Fired signals (' + sleeveCount + ' accounts)', String(n0(s.totalFiredSignalsAcrossAccounts)),
+        n0(s.totalExecutableSignalsAcrossAccounts) + ' executable / ' + n0(s.totalBlockedSignalsAcrossAccounts) +
+        ' blocked shadows / ' + withSignals + '/' + sleeveCount + ' sleeves with signals') +
+      stat('Closed trades (' + sleeveCount + ' accounts)', String(n0(s.totalClosedTradesAcrossAccounts)),
+        n0(s.totalOpenPositionsAcrossAccounts) + ' open across accounts / separate diagnostic accounts, not a portfolio') +
+      stat('Signal-day union (diagnostic)', unionVal,
+        'Days with any fired signal (' + unionRate + ') / executable-only ' + n0(u.anyExecutableSignalDays) +
+        ' / common full UTC days ' + n0(u.commonFullUtcDays)) +
+      stat('Blocked setups', String(n0(s.totalBlockedSetupsAcrossAccounts)),
+        'Hypothetical only / excluded from account fills, trades and P&L / per-sleeve outcomes below') +
+      '</div>';
+
+    const totalSignals = n0(s.totalFiredSignalsAcrossAccounts);
+    const totalBlocked = n0(s.totalBlockedSetupsAcrossAccounts);
+    const meta = '<div class="fine labmeta">State generated ' + esc(shortTime(data.generatedAt)) +
+      ' / start registered ' + esc(shortTime(start.registeredAt)) +
+      ' / first eligible close ' + esc(shortTime(start.firstEligibleDecisionClose)) +
+      ' / checkpoints observation ' + esc(shortTime(cpAt('observation'))) +
+      ', primary ' + esc(shortTime(cpAt('primary'))) +
+      ', final ' + esc(shortTime(cpAt('final'))) +
+      ' / stale or missed-data runs ' + n0(dq.dataFailureRuns) +
+      ' / failed runs ' + n0(dq.failedRuns) + '</div>';
+
+    el.innerHTML =
+      '<div class="labhead"><div><h2>Strategy Lab - five independent paper sleeves <span class="badge labtest">DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING</span></h2>' +
+      '<div class="fine">Five separate $10,000 diagnostic accounts on BTC/ETH with frozen sleeve rules, same FUT costs and next-open fills. Paper only; not production v3, not v4, and not a combined portfolio. No automatic promotion or retuning.</div></div>' +
+      '<span class="status ' + labStatusClass(status) + '">' + esc(labStatusLabel(status)) + '</span></div>' +
+      widgetErr + waitingNote + alerts.join('') + stats +
+      '<div class="labsleeves">' + sleeves.map((a) => labSleeveCard(a, data)).join('') + '</div>' +
+      '<details class="labrecent" open><summary>Recent fired signals across the five sleeves (showing ' + signals.length + ' of ' + totalSignals + ')</summary><div class="body">' +
+      labSignalTable(signals, data, start) + '</div></details>' +
+      '<details class="labrecent"><summary>Recent blocked eligible setups - hypothetical only (showing ' + blocked.length + ' of ' + totalBlocked + ')</summary><div class="body">' +
+      labBlockedTable(blocked, data) + '</div></details>' +
+      '<details class="labrecent"><summary>Latest 4H checks across the five sleeves (last ' + decisions.length + ')</summary><div class="body">' +
+      labDecisionTable(decisions, data, start) + '</div></details>' +
+      meta;
+  }
+
   function renderFoot() {
     const ch = chooser();
     $('foot').textContent = 'Paper only · read-only · no orders, no model calls. Chooser ' + shortTime(ch && ch.updatedAt) +
@@ -861,6 +1161,7 @@ function refreshStatusText(state) {
     renderTopNote();
     renderCards();
     renderV4Widget();
+    renderStrategyLabWidget();
     renderEntries();
     renderCharts();
     renderFoot();
