@@ -110,6 +110,33 @@ jobs:
           else
             echo "v4 forward comparison OK and verified."
           fi
+      - name: Advance isolated Strategy Lab (five diagnostic paper sleeves, not live trading)
+        run: |
+          set +e
+          node scripts/strategy_lab.js
+          code=$?
+          set -e
+          # Exit 2 = STALE_DATA: decisions/accounts were not advanced, a stale
+          # failure event was recorded, and the last good state is kept. Any
+          # other non-zero exit is a failed run: discard partial lab writes so
+          # production, v4 and the last good lab state keep publishing.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "ERROR: Strategy Lab failed (exit $code). Discarding partial lab writes."
+            git restore --source=HEAD --worktree -- data/strategy_lab 2>/dev/null || true
+            git clean -f -- data/strategy_lab 2>/dev/null || true
+            exit 0
+          fi
+          if ! node scripts/strategy_lab.js --verify; then
+            echo "ERROR: Strategy Lab failed verification. Discarding partial lab writes."
+            git restore --source=HEAD --worktree -- data/strategy_lab 2>/dev/null || true
+            git clean -f -- data/strategy_lab 2>/dev/null || true
+            exit 0
+          fi
+          if [ "$code" -eq 2 ]; then
+            echo "STALE_DATA verified: Strategy Lab decisions/accounts unchanged; stale status recorded."
+          else
+            echo "Strategy Lab OK and verified."
+          fi
       - name: Export optional v4 paper-test widget (not live trading)
         run: |
           set +e
@@ -129,7 +156,7 @@ jobs:
         run: |
           git config user.name "market-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/v2 web/data data/v4/forward
+          git add data/v2 web/data data/v4/forward data/strategy_lab
           if git diff --cached --quiet; then
             echo "no paper changes"
           else

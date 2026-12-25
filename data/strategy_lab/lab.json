@@ -1,0 +1,1202 @@
+{
+  "schema": 1,
+  "label": "STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING",
+  "experiment": "Strategy Lab - five independent diagnostic paper sleeve accounts",
+  "paperOnly": true,
+  "diagnosticOnly": true,
+  "notLiveTrading": true,
+  "generatedAt": "2026-12-25T12:28:10.232Z",
+  "status": "WAITING_FOR_START",
+  "start": {
+    "schema": 1,
+    "experiment": "Strategy Lab - five independent diagnostic paper sleeve accounts",
+    "status": "REGISTERED_WAITING_FOR_FIRST_CLOSE",
+    "label": "STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING",
+    "paperOnly": true,
+    "diagnosticOnly": true,
+    "notLiveTrading": true,
+    "registeredAt": "2026-12-25T12:28:10.232Z",
+    "preRegistration": "analysis/STRATEGY_LAB.md",
+    "startRule": "first closed 4H decision bar at or after 2027-01-04T00:00:00.000Z",
+    "firstEligibleDecisionClose": "2027-01-04T00:00:00.000Z",
+    "firstEligibleBarOpen": "2027-01-03T20:00:00.000Z",
+    "startEquity": 10000,
+    "startState": "five separate flat $10,000 diagnostic accounts; no shared positions, capital, chooser or ranking",
+    "universe": [
+      "BTC",
+      "ETH"
+    ],
+    "timeframe": "4H",
+    "maxHoldBars": 360,
+    "costs": {
+      "feeSide": 0.0005,
+      "slipSide": 0.0002,
+      "fundingDay": 0.0003
+    },
+    "sizing": {
+      "riskFrac": 0.0075,
+      "maxPositions": 2,
+      "totalRiskCap": 0.015,
+      "notionalCap": 0.6,
+      "stopAtrMult": 2.5,
+      "fillConvention": "next_bar_open"
+    },
+    "reviewCheckpoints": {
+      "observation": {
+        "months": 3,
+        "at": "2027-04-04T00:00:00.000Z",
+        "purpose": "process, data quality, signal counts and log integrity only; no performance verdict or rule changes"
+      },
+      "primary": {
+        "months": 6,
+        "at": "2027-07-04T00:00:00.000Z",
+        "purpose": "per-sleeve descriptive performance and observation counts; no automatic promotion or retuning"
+      },
+      "final": {
+        "months": 12,
+        "at": "2028-01-04T00:00:00.000Z",
+        "purpose": "final review of the frozen lab experiment"
+      }
+    },
+    "blockedSetupRule": "a fired sleeve setup on a symbol-bar where that sleeve account already holds that symbol (or a fill rejected by the portfolio) is logged separately as blocked with a hypothetical forward outcome; it is excluded from executable trades and account P&L",
+    "barArchive": {
+      "dir": "data/strategy_lab/bars",
+      "files": {
+        "BTC_4h": "data/strategy_lab/bars/BTC_4h.jsonl",
+        "BTC_1d": "data/strategy_lab/bars/BTC_1d.jsonl",
+        "ETH_4h": "data/strategy_lab/bars/ETH_4h.jsonl",
+        "ETH_1d": "data/strategy_lab/bars/ETH_1d.jsonl"
+      },
+      "rule": "first-seen closed live bars (warmup + forward) kept only to make unattended replay deterministic after data/live rolls past 1,500 bars; never written before a successful fresh-feed replay and never a trading input by itself"
+    },
+    "sleeves": {
+      "DONCHIAN_4H": {
+        "key": "donchian_4h",
+        "version": "donchian-4h@2026-12-07-v1",
+        "detector": "stratA Donchian 20/10 + native 4H SMA200 + dual daily gate",
+        "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Donchian 4H) - paper only; not production, not v4, not an allocation recommendation",
+        "stateFile": "data/strategy_lab/accounts/donchian_4h/state.json",
+        "tradeLog": "data/strategy_lab/accounts/donchian_4h/trades.jsonl",
+        "fillLog": "data/strategy_lab/accounts/donchian_4h/fills.jsonl",
+        "signalLog": "data/strategy_lab/accounts/donchian_4h/signals.jsonl",
+        "blockedLog": "data/strategy_lab/accounts/donchian_4h/blocked_setups.jsonl",
+        "runLog": "data/strategy_lab/accounts/donchian_4h/runs.jsonl"
+      },
+      "PULLBACK_TREND": {
+        "key": "pullback_trend",
+        "version": "pullback-trend@2026-12-07-v1",
+        "detector": "pullbackTrendStrat + dual daily gate",
+        "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Pullback in trend) - paper only; not production, not v4, not an allocation recommendation",
+        "stateFile": "data/strategy_lab/accounts/pullback_trend/state.json",
+        "tradeLog": "data/strategy_lab/accounts/pullback_trend/trades.jsonl",
+        "fillLog": "data/strategy_lab/accounts/pullback_trend/fills.jsonl",
+        "signalLog": "data/strategy_lab/accounts/pullback_trend/signals.jsonl",
+        "blockedLog": "data/strategy_lab/accounts/pullback_trend/blocked_setups.jsonl",
+        "runLog": "data/strategy_lab/accounts/pullback_trend/runs.jsonl"
+      },
+      "FAILED_BREAKOUT_REVERSAL": {
+        "key": "failed_breakout_reversal",
+        "version": "failed-breakout-reversal@683dd1b",
+        "detector": "failedBreakoutStrat + dual daily gate + native 4H SMA200",
+        "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Failed breakout reversal) - paper only; not production, not v4, not an allocation recommendation",
+        "stateFile": "data/strategy_lab/accounts/failed_breakout_reversal/state.json",
+        "tradeLog": "data/strategy_lab/accounts/failed_breakout_reversal/trades.jsonl",
+        "fillLog": "data/strategy_lab/accounts/failed_breakout_reversal/fills.jsonl",
+        "signalLog": "data/strategy_lab/accounts/failed_breakout_reversal/signals.jsonl",
+        "blockedLog": "data/strategy_lab/accounts/failed_breakout_reversal/blocked_setups.jsonl",
+        "runLog": "data/strategy_lab/accounts/failed_breakout_reversal/runs.jsonl"
+      },
+      "SQUEEZE_BREAKOUT": {
+        "key": "squeeze_breakout",
+        "version": "squeeze-breakout@2026-12-07-v1",
+        "detector": "squeezeBreakoutStrat (no daily gate)",
+        "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Squeeze breakout) - paper only; not production, not v4, not an allocation recommendation",
+        "stateFile": "data/strategy_lab/accounts/squeeze_breakout/state.json",
+        "tradeLog": "data/strategy_lab/accounts/squeeze_breakout/trades.jsonl",
+        "fillLog": "data/strategy_lab/accounts/squeeze_breakout/fills.jsonl",
+        "signalLog": "data/strategy_lab/accounts/squeeze_breakout/signals.jsonl",
+        "blockedLog": "data/strategy_lab/accounts/squeeze_breakout/blocked_setups.jsonl",
+        "runLog": "data/strategy_lab/accounts/squeeze_breakout/runs.jsonl"
+      },
+      "RANGE_FADE": {
+        "key": "range_fade",
+        "version": "range-fade@2026-12-07-v1",
+        "detector": "rangeFadeStrat (no daily gate)",
+        "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Range fade) - paper only; not production, not v4, not an allocation recommendation",
+        "stateFile": "data/strategy_lab/accounts/range_fade/state.json",
+        "tradeLog": "data/strategy_lab/accounts/range_fade/trades.jsonl",
+        "fillLog": "data/strategy_lab/accounts/range_fade/fills.jsonl",
+        "signalLog": "data/strategy_lab/accounts/range_fade/signals.jsonl",
+        "blockedLog": "data/strategy_lab/accounts/range_fade/blocked_setups.jsonl",
+        "runLog": "data/strategy_lab/accounts/range_fade/runs.jsonl"
+      }
+    },
+    "note": "Diagnostic only. Five independent accounts are not a claim that all five sleeves should trade simultaneously or a combined portfolio. No live orders, no v3/v4 changes, no automatic promotion."
+  },
+  "preRegistration": "analysis/STRATEGY_LAB.md",
+  "firstEligibleDecisionClose": "2027-01-04T00:00:00.000Z",
+  "firstEligibleBarOpen": "2027-01-03T20:00:00.000Z",
+  "reviewCheckpoints": {
+    "observation": {
+      "months": 3,
+      "at": "2027-04-04T00:00:00.000Z",
+      "purpose": "process, data quality, signal counts and log integrity only; no performance verdict or rule changes"
+    },
+    "primary": {
+      "months": 6,
+      "at": "2027-07-04T00:00:00.000Z",
+      "purpose": "per-sleeve descriptive performance and observation counts; no automatic promotion or retuning"
+    },
+    "final": {
+      "months": 12,
+      "at": "2028-01-04T00:00:00.000Z",
+      "purpose": "final review of the frozen lab experiment"
+    }
+  },
+  "currentRun": {
+    "at": "2026-12-25T12:28:10.232Z",
+    "status": "WAITING_FOR_START",
+    "firstEligibleDecisionClose": "2027-01-04T00:00:00.000Z"
+  },
+  "accounts": {
+    "DONCHIAN_4H": {
+      "accountId": "DONCHIAN_4H",
+      "sleeve": "DONCHIAN_4H",
+      "name": "Donchian 4H",
+      "key": "donchian_4h",
+      "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Donchian 4H) - paper only; not production, not v4, not an allocation recommendation",
+      "label": "STRATEGY LAB SLEEVE DONCHIAN_4H - DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING",
+      "version": {
+        "strategy": "donchian-4h@2026-12-07-v1",
+        "detector": "stratA Donchian 20/10 + native 4H SMA200 + dual daily gate"
+      },
+      "stateFile": "data/strategy_lab/accounts/donchian_4h/state.json",
+      "tradeLog": "data/strategy_lab/accounts/donchian_4h/trades.jsonl",
+      "fillLog": "data/strategy_lab/accounts/donchian_4h/fills.jsonl",
+      "signalLog": "data/strategy_lab/accounts/donchian_4h/signals.jsonl",
+      "blockedLog": "data/strategy_lab/accounts/donchian_4h/blocked_setups.jsonl",
+      "runLog": "data/strategy_lab/accounts/donchian_4h/runs.jsonl",
+      "lastStatus": "WAITING_FOR_START",
+      "lastGoodAt": null,
+      "lastAttemptAt": null,
+      "processedCloses": {},
+      "observations": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "observationsBreakdown": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "signalsTotal": 0,
+      "executableSignals": 0,
+      "blockedSignals": 0,
+      "fillsTotal": 0,
+      "fillEventsTotal": 0,
+      "closedTrades": 0,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "unfilledSignals": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "totalClosedR": 0,
+      "expectancyR": null,
+      "profitFactor": null,
+      "execution": {
+        "closedTrades": 0,
+        "openPositions": 0,
+        "pendingEntries": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRatePct": null,
+        "totalClosedR": 0,
+        "expectancyR": null,
+        "profitFactor": null,
+        "totalPnlUsd": 0,
+        "finalRealizedEquity": 10000,
+        "openUnrealizedPnlUsd": 0,
+        "mtmEquity": 10000,
+        "netRealizedPnlUsd": 0,
+        "netRealizedPct": 0,
+        "netMtmPnlUsd": 0,
+        "netMtmPct": 0,
+        "maxDrawdownPct": 0,
+        "sampleStatus": "insufficient",
+        "lastTradeAt": null
+      },
+      "dayMetrics": {
+        "mode": "executable",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "firedDayMetrics": {
+        "mode": "all",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "blockedSetups": {
+        "total": 0,
+        "positionBlocked": 0,
+        "portfolioBlocked": 0,
+        "closed": 0,
+        "open": 0,
+        "pendingExit": 0,
+        "pendingNextOpen": 0,
+        "unresolved": 0,
+        "closedWins": 0,
+        "closedWinRatePct": null,
+        "closedExpectancyR": null,
+        "closedTotalR": 0,
+        "closedTotalPnlUsd": 0,
+        "hypotheticalOnly": true,
+        "note": "Hypothetical outcomes of blocked setups; excluded from executable account execution and P&L."
+      },
+      "blockedSetupsTotal": 0,
+      "tradesByStrategy": {
+        "DONCHIAN_4H": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRatePct": null,
+          "totalR": 0,
+          "expectancyR": null,
+          "totalPnlUsd": 0,
+          "profitFactor": null
+        }
+      },
+      "dataFailureRuns": 0,
+      "failedRuns": 0,
+      "openUnrealizedPnlUsd": 0,
+      "open": [],
+      "pending": []
+    },
+    "PULLBACK_TREND": {
+      "accountId": "PULLBACK_TREND",
+      "sleeve": "PULLBACK_TREND",
+      "name": "Pullback in trend",
+      "key": "pullback_trend",
+      "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Pullback in trend) - paper only; not production, not v4, not an allocation recommendation",
+      "label": "STRATEGY LAB SLEEVE PULLBACK_TREND - DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING",
+      "version": {
+        "strategy": "pullback-trend@2026-12-07-v1",
+        "detector": "pullbackTrendStrat + dual daily gate"
+      },
+      "stateFile": "data/strategy_lab/accounts/pullback_trend/state.json",
+      "tradeLog": "data/strategy_lab/accounts/pullback_trend/trades.jsonl",
+      "fillLog": "data/strategy_lab/accounts/pullback_trend/fills.jsonl",
+      "signalLog": "data/strategy_lab/accounts/pullback_trend/signals.jsonl",
+      "blockedLog": "data/strategy_lab/accounts/pullback_trend/blocked_setups.jsonl",
+      "runLog": "data/strategy_lab/accounts/pullback_trend/runs.jsonl",
+      "lastStatus": "WAITING_FOR_START",
+      "lastGoodAt": null,
+      "lastAttemptAt": null,
+      "processedCloses": {},
+      "observations": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "observationsBreakdown": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "signalsTotal": 0,
+      "executableSignals": 0,
+      "blockedSignals": 0,
+      "fillsTotal": 0,
+      "fillEventsTotal": 0,
+      "closedTrades": 0,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "unfilledSignals": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "totalClosedR": 0,
+      "expectancyR": null,
+      "profitFactor": null,
+      "execution": {
+        "closedTrades": 0,
+        "openPositions": 0,
+        "pendingEntries": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRatePct": null,
+        "totalClosedR": 0,
+        "expectancyR": null,
+        "profitFactor": null,
+        "totalPnlUsd": 0,
+        "finalRealizedEquity": 10000,
+        "openUnrealizedPnlUsd": 0,
+        "mtmEquity": 10000,
+        "netRealizedPnlUsd": 0,
+        "netRealizedPct": 0,
+        "netMtmPnlUsd": 0,
+        "netMtmPct": 0,
+        "maxDrawdownPct": 0,
+        "sampleStatus": "insufficient",
+        "lastTradeAt": null
+      },
+      "dayMetrics": {
+        "mode": "executable",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "firedDayMetrics": {
+        "mode": "all",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "blockedSetups": {
+        "total": 0,
+        "positionBlocked": 0,
+        "portfolioBlocked": 0,
+        "closed": 0,
+        "open": 0,
+        "pendingExit": 0,
+        "pendingNextOpen": 0,
+        "unresolved": 0,
+        "closedWins": 0,
+        "closedWinRatePct": null,
+        "closedExpectancyR": null,
+        "closedTotalR": 0,
+        "closedTotalPnlUsd": 0,
+        "hypotheticalOnly": true,
+        "note": "Hypothetical outcomes of blocked setups; excluded from executable account execution and P&L."
+      },
+      "blockedSetupsTotal": 0,
+      "tradesByStrategy": {
+        "PULLBACK_TREND": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRatePct": null,
+          "totalR": 0,
+          "expectancyR": null,
+          "totalPnlUsd": 0,
+          "profitFactor": null
+        }
+      },
+      "dataFailureRuns": 0,
+      "failedRuns": 0,
+      "openUnrealizedPnlUsd": 0,
+      "open": [],
+      "pending": []
+    },
+    "FAILED_BREAKOUT_REVERSAL": {
+      "accountId": "FAILED_BREAKOUT_REVERSAL",
+      "sleeve": "FAILED_BREAKOUT_REVERSAL",
+      "name": "Failed breakout reversal",
+      "key": "failed_breakout_reversal",
+      "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Failed breakout reversal) - paper only; not production, not v4, not an allocation recommendation",
+      "label": "STRATEGY LAB SLEEVE FAILED_BREAKOUT_REVERSAL - DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING",
+      "version": {
+        "strategy": "failed-breakout-reversal@683dd1b",
+        "detector": "failedBreakoutStrat + dual daily gate + native 4H SMA200"
+      },
+      "stateFile": "data/strategy_lab/accounts/failed_breakout_reversal/state.json",
+      "tradeLog": "data/strategy_lab/accounts/failed_breakout_reversal/trades.jsonl",
+      "fillLog": "data/strategy_lab/accounts/failed_breakout_reversal/fills.jsonl",
+      "signalLog": "data/strategy_lab/accounts/failed_breakout_reversal/signals.jsonl",
+      "blockedLog": "data/strategy_lab/accounts/failed_breakout_reversal/blocked_setups.jsonl",
+      "runLog": "data/strategy_lab/accounts/failed_breakout_reversal/runs.jsonl",
+      "lastStatus": "WAITING_FOR_START",
+      "lastGoodAt": null,
+      "lastAttemptAt": null,
+      "processedCloses": {},
+      "observations": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "observationsBreakdown": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "signalsTotal": 0,
+      "executableSignals": 0,
+      "blockedSignals": 0,
+      "fillsTotal": 0,
+      "fillEventsTotal": 0,
+      "closedTrades": 0,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "unfilledSignals": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "totalClosedR": 0,
+      "expectancyR": null,
+      "profitFactor": null,
+      "execution": {
+        "closedTrades": 0,
+        "openPositions": 0,
+        "pendingEntries": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRatePct": null,
+        "totalClosedR": 0,
+        "expectancyR": null,
+        "profitFactor": null,
+        "totalPnlUsd": 0,
+        "finalRealizedEquity": 10000,
+        "openUnrealizedPnlUsd": 0,
+        "mtmEquity": 10000,
+        "netRealizedPnlUsd": 0,
+        "netRealizedPct": 0,
+        "netMtmPnlUsd": 0,
+        "netMtmPct": 0,
+        "maxDrawdownPct": 0,
+        "sampleStatus": "insufficient",
+        "lastTradeAt": null
+      },
+      "dayMetrics": {
+        "mode": "executable",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "firedDayMetrics": {
+        "mode": "all",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "blockedSetups": {
+        "total": 0,
+        "positionBlocked": 0,
+        "portfolioBlocked": 0,
+        "closed": 0,
+        "open": 0,
+        "pendingExit": 0,
+        "pendingNextOpen": 0,
+        "unresolved": 0,
+        "closedWins": 0,
+        "closedWinRatePct": null,
+        "closedExpectancyR": null,
+        "closedTotalR": 0,
+        "closedTotalPnlUsd": 0,
+        "hypotheticalOnly": true,
+        "note": "Hypothetical outcomes of blocked setups; excluded from executable account execution and P&L."
+      },
+      "blockedSetupsTotal": 0,
+      "tradesByStrategy": {
+        "FAILED_BREAKOUT_REVERSAL": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRatePct": null,
+          "totalR": 0,
+          "expectancyR": null,
+          "totalPnlUsd": 0,
+          "profitFactor": null
+        }
+      },
+      "dataFailureRuns": 0,
+      "failedRuns": 0,
+      "openUnrealizedPnlUsd": 0,
+      "open": [],
+      "pending": []
+    },
+    "SQUEEZE_BREAKOUT": {
+      "accountId": "SQUEEZE_BREAKOUT",
+      "sleeve": "SQUEEZE_BREAKOUT",
+      "name": "Squeeze breakout",
+      "key": "squeeze_breakout",
+      "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Squeeze breakout) - paper only; not production, not v4, not an allocation recommendation",
+      "label": "STRATEGY LAB SLEEVE SQUEEZE_BREAKOUT - DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING",
+      "version": {
+        "strategy": "squeeze-breakout@2026-12-07-v1",
+        "detector": "squeezeBreakoutStrat (no daily gate)"
+      },
+      "stateFile": "data/strategy_lab/accounts/squeeze_breakout/state.json",
+      "tradeLog": "data/strategy_lab/accounts/squeeze_breakout/trades.jsonl",
+      "fillLog": "data/strategy_lab/accounts/squeeze_breakout/fills.jsonl",
+      "signalLog": "data/strategy_lab/accounts/squeeze_breakout/signals.jsonl",
+      "blockedLog": "data/strategy_lab/accounts/squeeze_breakout/blocked_setups.jsonl",
+      "runLog": "data/strategy_lab/accounts/squeeze_breakout/runs.jsonl",
+      "lastStatus": "WAITING_FOR_START",
+      "lastGoodAt": null,
+      "lastAttemptAt": null,
+      "processedCloses": {},
+      "observations": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "observationsBreakdown": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "signalsTotal": 0,
+      "executableSignals": 0,
+      "blockedSignals": 0,
+      "fillsTotal": 0,
+      "fillEventsTotal": 0,
+      "closedTrades": 0,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "unfilledSignals": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "totalClosedR": 0,
+      "expectancyR": null,
+      "profitFactor": null,
+      "execution": {
+        "closedTrades": 0,
+        "openPositions": 0,
+        "pendingEntries": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRatePct": null,
+        "totalClosedR": 0,
+        "expectancyR": null,
+        "profitFactor": null,
+        "totalPnlUsd": 0,
+        "finalRealizedEquity": 10000,
+        "openUnrealizedPnlUsd": 0,
+        "mtmEquity": 10000,
+        "netRealizedPnlUsd": 0,
+        "netRealizedPct": 0,
+        "netMtmPnlUsd": 0,
+        "netMtmPct": 0,
+        "maxDrawdownPct": 0,
+        "sampleStatus": "insufficient",
+        "lastTradeAt": null
+      },
+      "dayMetrics": {
+        "mode": "executable",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "firedDayMetrics": {
+        "mode": "all",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "blockedSetups": {
+        "total": 0,
+        "positionBlocked": 0,
+        "portfolioBlocked": 0,
+        "closed": 0,
+        "open": 0,
+        "pendingExit": 0,
+        "pendingNextOpen": 0,
+        "unresolved": 0,
+        "closedWins": 0,
+        "closedWinRatePct": null,
+        "closedExpectancyR": null,
+        "closedTotalR": 0,
+        "closedTotalPnlUsd": 0,
+        "hypotheticalOnly": true,
+        "note": "Hypothetical outcomes of blocked setups; excluded from executable account execution and P&L."
+      },
+      "blockedSetupsTotal": 0,
+      "tradesByStrategy": {
+        "SQUEEZE_BREAKOUT": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRatePct": null,
+          "totalR": 0,
+          "expectancyR": null,
+          "totalPnlUsd": 0,
+          "profitFactor": null
+        }
+      },
+      "dataFailureRuns": 0,
+      "failedRuns": 0,
+      "openUnrealizedPnlUsd": 0,
+      "open": [],
+      "pending": []
+    },
+    "RANGE_FADE": {
+      "accountId": "RANGE_FADE",
+      "sleeve": "RANGE_FADE",
+      "name": "Range fade",
+      "key": "range_fade",
+      "role": "INDEPENDENT DIAGNOSTIC PAPER SLEEVE (Range fade) - paper only; not production, not v4, not an allocation recommendation",
+      "label": "STRATEGY LAB SLEEVE RANGE_FADE - DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING",
+      "version": {
+        "strategy": "range-fade@2026-12-07-v1",
+        "detector": "rangeFadeStrat (no daily gate)"
+      },
+      "stateFile": "data/strategy_lab/accounts/range_fade/state.json",
+      "tradeLog": "data/strategy_lab/accounts/range_fade/trades.jsonl",
+      "fillLog": "data/strategy_lab/accounts/range_fade/fills.jsonl",
+      "signalLog": "data/strategy_lab/accounts/range_fade/signals.jsonl",
+      "blockedLog": "data/strategy_lab/accounts/range_fade/blocked_setups.jsonl",
+      "runLog": "data/strategy_lab/accounts/range_fade/runs.jsonl",
+      "lastStatus": "WAITING_FOR_START",
+      "lastGoodAt": null,
+      "lastAttemptAt": null,
+      "processedCloses": {},
+      "observations": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "observationsBreakdown": {
+        "total": 0,
+        "signals": 0,
+        "executableSignals": 0,
+        "blockedSignals": 0,
+        "heldNoSignal": 0,
+        "evaluatedNoSignal": 0,
+        "noData": 0,
+        "other": 0
+      },
+      "signalsTotal": 0,
+      "executableSignals": 0,
+      "blockedSignals": 0,
+      "fillsTotal": 0,
+      "fillEventsTotal": 0,
+      "closedTrades": 0,
+      "openPositions": 0,
+      "pendingEntries": 0,
+      "unfilledSignals": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRatePct": null,
+      "totalClosedR": 0,
+      "expectancyR": null,
+      "profitFactor": null,
+      "execution": {
+        "closedTrades": 0,
+        "openPositions": 0,
+        "pendingEntries": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRatePct": null,
+        "totalClosedR": 0,
+        "expectancyR": null,
+        "profitFactor": null,
+        "totalPnlUsd": 0,
+        "finalRealizedEquity": 10000,
+        "openUnrealizedPnlUsd": 0,
+        "mtmEquity": 10000,
+        "netRealizedPnlUsd": 0,
+        "netRealizedPct": 0,
+        "netMtmPnlUsd": 0,
+        "netMtmPct": 0,
+        "maxDrawdownPct": 0,
+        "sampleStatus": "insufficient",
+        "lastTradeAt": null
+      },
+      "dayMetrics": {
+        "mode": "executable",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "firedDayMetrics": {
+        "mode": "all",
+        "fullUtcDays": 0,
+        "firstFullDay": null,
+        "lastFullDay": null,
+        "expectedFullDaysToDate": 0,
+        "incompleteExpectedDays": [],
+        "notYetCompleteDays": [],
+        "daysWithAnySignal": 0,
+        "daySignalRatePct": null,
+        "daySignalRateWilson95": null,
+        "perSymbol": {
+          "BTC": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          },
+          "ETH": {
+            "signalDays": 0,
+            "signalDayRatePct": null,
+            "signalEventsAllBars": 0,
+            "signalEventsOnFullDays": 0
+          }
+        },
+        "bothSymbolsSameDay": 0,
+        "bothSymbolsSameDayRatePct": null,
+        "fullDaySignalEvents": 0,
+        "totalSignalEvents": 0,
+        "longestDryDays": 0,
+        "dryWindow": {
+          "5": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          },
+          "10": {
+            "dryWindows": 0,
+            "totalWindows": 0,
+            "ratePct": null
+          }
+        }
+      },
+      "blockedSetups": {
+        "total": 0,
+        "positionBlocked": 0,
+        "portfolioBlocked": 0,
+        "closed": 0,
+        "open": 0,
+        "pendingExit": 0,
+        "pendingNextOpen": 0,
+        "unresolved": 0,
+        "closedWins": 0,
+        "closedWinRatePct": null,
+        "closedExpectancyR": null,
+        "closedTotalR": 0,
+        "closedTotalPnlUsd": 0,
+        "hypotheticalOnly": true,
+        "note": "Hypothetical outcomes of blocked setups; excluded from executable account execution and P&L."
+      },
+      "blockedSetupsTotal": 0,
+      "tradesByStrategy": {
+        "RANGE_FADE": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRatePct": null,
+          "totalR": 0,
+          "expectancyR": null,
+          "totalPnlUsd": 0,
+          "profitFactor": null
+        }
+      },
+      "dataFailureRuns": 0,
+      "failedRuns": 0,
+      "openUnrealizedPnlUsd": 0,
+      "open": [],
+      "pending": []
+    }
+  },
+  "summary": {
+    "sleeves": 5,
+    "sleevesWithSignals": [],
+    "sleevesWithClosedTrades": [],
+    "totalFiredSignalsAcrossAccounts": 0,
+    "totalExecutableSignalsAcrossAccounts": 0,
+    "totalBlockedSignalsAcrossAccounts": 0,
+    "totalClosedTradesAcrossAccounts": 0,
+    "totalOpenPositionsAcrossAccounts": 0,
+    "totalBlockedSetupsAcrossAccounts": 0,
+    "unionCoverage": {
+      "commonFullUtcDays": 0,
+      "anyFiredSignalDays": 0,
+      "anyFiredSignalDayRatePct": null,
+      "anyExecutableSignalDays": 0,
+      "anyExecutableSignalDayRatePct": null,
+      "hypotheticalOnly": true,
+      "note": "Diagnostic union across independent sleeve accounts only; not a combined portfolio, allocation recommendation, or claim that all five sleeves should trade simultaneously."
+    },
+    "note": "Accounts are separate diagnostics; do not sum their P&L as a single portfolio or read simultaneous signals as an allocation recommendation. No automatic promotion or retuning."
+  },
+  "dataQuality": {
+    "runEvents": 0,
+    "statusCounts": {},
+    "dataFailureRuns": 0,
+    "failedRuns": 0,
+    "nonMarketRuns": 0,
+    "lastDataFailure": null,
+    "lastFailedRun": null,
+    "incompleteExpectedDays": {
+      "DONCHIAN_4H": [],
+      "PULLBACK_TREND": [],
+      "FAILED_BREAKOUT_REVERSAL": [],
+      "SQUEEZE_BREAKOUT": [],
+      "RANGE_FADE": []
+    },
+    "note": "Stale/missed-data runs and failed runs are tracked separately from genuine NO_SIGNAL / NO_TRADE observations and do not advance decisions. Day-rate, dry-spell and union metrics use only complete UTC days with OK data for both symbols."
+  },
+  "note": "Diagnostic paper-only lab. Read only at frozen checkpoints; early samples are not proof of an edge and no sleeve is recommended for live trading."
+}
