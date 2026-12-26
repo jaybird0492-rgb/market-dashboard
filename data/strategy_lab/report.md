@@ -2,7 +2,7 @@
 
 Status: **WAITING_FOR_START**
 Label: STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING
-Generated: 2026-12-26T09:16:09.231Z
+Generated: 2026-12-26T09:31:08.848Z
 Pre-registration: `analysis/STRATEGY_LAB.md`
 First eligible prospective decision close: **2027-01-04T00:00:00.000Z** (bar open 2027-01-03T20:00:00.000Z)
 Five separate accounts start flat at $10000.
