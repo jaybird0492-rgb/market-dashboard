@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: PROSPECTIVE FORWARD PAPER COMPARISON - v3 frozen vs v4-runner-up experiment - NOT LIVE TRADING
-Generated: 2026-12-28T11:16:11.587Z
+Generated: 2026-12-29T11:35:18.962Z
 Pre-registration: `analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md`
 First eligible prospective decision close: **2026-12-21T00:00:00.000Z** (bar open 2026-12-20T20:00:00.000Z)
 Matched accounts: frozen v3 shadow comparison (not production) vs v4 runner-up experimental paper; both flat $10000.
@@ -17,34 +17,34 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | Account status | OK | OK |
 | First eligible decision close | 2026-12-21T00:00:00.000Z | 2026-12-21T00:00:00.000Z |
 | Start equity | $10000 | $10000 |
-| Full UTC days analysed | 7 | 7 |
-| Days with ≥1 signal (BTC/ETH) | 1 (14.29%) | 1 (14.29%) |
-| BTC signal days | 0 (0%) | 0 (0%) |
-| ETH signal days | 1 (14.29%) | 1 (14.29%) |
-| Both symbols same day | 0 (0%) | 0 (0%) |
+| Full UTC days analysed | 8 | 8 |
+| Days with ≥1 signal (BTC/ETH) | 2 (25%) | 2 (25%) |
+| BTC signal days | 1 (12.5%) | 1 (12.5%) |
+| ETH signal days | 2 (25%) | 2 (25%) |
+| Both symbols same day | 1 (12.5%) | 1 (12.5%) |
 | Signals total (first-choice / runner-up) | 3 (3 / 0) | 3 (3 / 0) |
-| Fills total (first-choice / runner-up) | 1 (1 / 0) | 1 (1 / 0) |
-| Closed trades / open / pending | 1 / 0 / 2 | 1 / 0 / 2 |
+| Fills total (first-choice / runner-up) | 3 (3 / 0) | 3 (3 / 0) |
+| Closed trades / open / pending | 1 / 2 / 0 | 1 / 2 / 0 |
 | Longest dry spell (full days) | 5 days | 5 days |
-| 5-day dry windows | 1/3 (33.33%) | 1/3 (33.33%) |
+| 5-day dry windows | 1/4 (25%) | 1/4 (25%) |
 | 10-day dry windows | 0/0 (—) | 0/0 (—) |
 | Net realized P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
-| Net MTM P&L after costs | -$76.64 (-0.77%) | -$76.64 (-0.77%) |
-| Max drawdown | -0.77% | -0.77% |
-| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 3 / 84 / 0 / 3 / 0 | 3 / 84 / 0 / 3 / 0 |
+| Net MTM P&L after costs | -$120.29 (-1.2%) | -$120.29 (-1.2%) |
+| Max drawdown | -1.7% | -1.7% |
+| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 3 / 84 / 0 / 15 / 0 | 3 / 84 / 0 / 15 / 0 |
 | Stale/missed-data run events | 0 | 0 |
 | Failed run events | 0 | 0 |
 | Incomplete expected UTC days | 0 | 0 |
 
 ## Paired full-day comparison
 
-- Common full UTC days: **7** (v3 full 7, v4 full 7).
-- Signal in both: **1**; v3-only: **0**; v4-only: **0**; neither: **6**.
+- Common full UTC days: **8** (v3 full 8, v4 full 8).
+- Signal in both: **2**; v3-only: **0**; v4-only: **0**; neither: **6**.
 - Paired full UTC days where both accounts have all six OK 4H closes for BTC and ETH. Days and windows overlap and are dependent; descriptive only, not an independent-sample test.
 
 ## Data quality / missed data vs genuine no-signal
 
-- Run status counts: `{"OK":747}`
+- Run status counts: `{"OK":748}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - v3 incomplete expected full UTC days: none
