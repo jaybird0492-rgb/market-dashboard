@@ -328,6 +328,11 @@ test('lab accounts stay isolated and production/v4/web/workflow files are untouc
     assert.ok(readJsonl(lab.accountPaths(dir, s.id).runs).every((r) => r.accountId === s.id && r.sleeve === s.id));
     assert.ok(!JSON.stringify(st).includes(`"accountId":"${other.id}"`));
     assert.ok(path.dirname(lab.accountPaths(dir, s.id).state).includes(s.key));
+    for (const row of readJsonl(lab.accountPaths(dir, s.id).runs)) {
+      assert.equal(Object.prototype.hasOwnProperty.call(row.merge, 'decisions'), false);
+      assert.equal(Object.prototype.hasOwnProperty.call(row.tradeMerge, 'trades'), false);
+      assert.ok(JSON.stringify(row).length < 4000, `run row too large: ${JSON.stringify(row).length}`);
+    }
   }
   assert.deepEqual(lab.verifyLabOutputs(dir), []);
 

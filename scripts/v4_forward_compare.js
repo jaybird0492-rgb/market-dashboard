@@ -1129,6 +1129,15 @@ function writeComparisonFiles(outDir, report) {
   fs.writeFileSync(p.report, renderReportMarkdown(report), 'utf8');
 }
 
+// Run logs are append-only. Keep only merge counters, never the accumulated
+// decisions/trades arrays, or the log grows quadratically and eventually
+// exceeds GitHub's 100 MB file limit.
+function compactMergeSummary(m) {
+  if (!m) return null;
+  const { decisions, trades, ...summary } = m;
+  return summary;
+}
+
 function writeAccountStateAndLogs({ outDir, version, state, mergeInfo, tradeMerge, runEvent, nowIso }) {
   const ap = accountPaths(outDir, version);
   writeJsonAtomic(ap.state, state);
@@ -1140,8 +1149,8 @@ function writeAccountStateAndLogs({ outDir, version, state, mergeInfo, tradeMerg
     kind: 'RUN',
     status: state.lastStatus,
     ...runEvent,
-    merge: mergeInfo || null,
-    tradeMerge: tradeMerge || null,
+    merge: compactMergeSummary(mergeInfo),
+    tradeMerge: compactMergeSummary(tradeMerge),
   });
 }
 
@@ -1404,7 +1413,7 @@ function executeForward({
     };
     writeAccountStateAndLogs({ outDir, version, state, mergeInfo: merge, tradeMerge, runEvent, nowIso });
     states[version] = state;
-    runDetails[version] = { ...runEvent, merge: { ...merge, decisions: undefined }, tradeMerge: { ...tradeMerge, trades: undefined } };
+    runDetails[version] = { ...runEvent, merge: compactMergeSummary(merge), tradeMerge: compactMergeSummary(tradeMerge) };
   }
 
   const summaryForRun = {
@@ -1694,6 +1703,7 @@ module.exports = {
   mergeTrades,
   annotateOpenPositions,
   annotatePending,
+  compactMergeSummary,
   daySignalFlags,
   pairedDayComparison,
   computeDayMetrics,

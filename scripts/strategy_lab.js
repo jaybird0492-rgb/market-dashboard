@@ -1910,6 +1910,15 @@ function initializeLab({ outDir = DEFAULT_OUT_DIR, registeredAt = null, now = Da
   return { status: report.status, start, states, report };
 }
 
+// Run logs are append-only. Store only merge counters, never accumulated
+// decisions/trades arrays, so the log cannot grow quadratically past the repo
+// file-size ceiling.
+function compactMergeSummary(m) {
+  if (!m) return null;
+  const { decisions, trades, ...summary } = m;
+  return summary;
+}
+
 function writeAccountFiles({ outDir, sleeveId, state, tradeRows, fillRows, signalRows, blockedRows, mergeInfo, tradeMerge, runEvent, nowIso }) {
   const ap = accountPaths(outDir, sleeveId);
   writeJsonAtomic(ap.state, state);
@@ -1925,8 +1934,8 @@ function writeAccountFiles({ outDir, sleeveId, state, tradeRows, fillRows, signa
     kind: 'RUN',
     status: state.lastStatus,
     ...runEvent,
-    merge: mergeInfo || null,
-    tradeMerge: tradeMerge || null,
+    merge: compactMergeSummary(mergeInfo),
+    tradeMerge: compactMergeSummary(tradeMerge),
   });
 }
 
@@ -2253,8 +2262,8 @@ function executeLab({
     states[s.id] = state;
     accountRunDetails[s.id] = {
       ...runEvent,
-      merge: { ...merge, decisions: undefined },
-      tradeMerge: { ...tradeMerge, trades: undefined },
+      merge: compactMergeSummary(merge),
+      tradeMerge: compactMergeSummary(tradeMerge),
     };
   }
 

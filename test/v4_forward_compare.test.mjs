@@ -788,3 +788,28 @@ test('verifier rejects duplicate decisions, paired-close mismatches, historical 
   });
   assert.ok(tradeOwner.some((f) => /open position owner mismatch/.test(f)), tradeOwner.join('\n'));
 });
+
+// --- 10. Run logs stay bounded --------------------------------------------
+
+test('per-account run logs store compact merge summaries, not accumulated decisions/trades', () => {
+  const { dir } = initAt();
+  const out = fc.executeForward({ outDir: dir, now: LATE_NOW, ...makeFeed(LATE_NOW) });
+  assert.equal(out.status, 'OK');
+
+  for (const version of ['v3', 'v4']) {
+    const rows = readJsonl(fc.accountPaths(dir, version).runs);
+    assert.ok(rows.length >= 1);
+    for (const row of rows) {
+      assert.equal(Object.prototype.hasOwnProperty.call(row.merge, 'decisions'), false);
+      assert.equal(Object.prototype.hasOwnProperty.call(row.tradeMerge, 'trades'), false);
+      assert.equal(typeof row.merge.added, 'number');
+      assert.equal(typeof row.merge.duplicates, 'number');
+      assert.equal(typeof row.merge.conflicts, 'number');
+      assert.equal(typeof row.tradeMerge.added, 'number');
+      assert.equal(typeof row.tradeMerge.duplicates, 'number');
+      assert.equal(typeof row.tradeMerge.conflicts, 'number');
+      assert.ok(JSON.stringify(row).length < 4000, `run row too large: ${JSON.stringify(row).length}`);
+    }
+  }
+  assert.deepEqual(fc.verifyForwardOutputs(dir), []);
+});
