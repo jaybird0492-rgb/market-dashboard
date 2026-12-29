@@ -22,10 +22,11 @@ const widget = require('../scripts/strategy_lab_export_widget.js');
 
 const H4 = 144e5;
 const DAY = 864e5;
-const INIT_NOW = Date.parse('2026-12-25T12:00:00Z');
+const FIRST_CLOSE = '2027-01-04T00:00:00.000Z';
+const FIRST_DECISION_MS = Date.parse(FIRST_CLOSE);
+const INIT_NOW = FIRST_DECISION_MS - H4;
 const LATE_NOW = Date.parse('2027-02-15T12:05:00Z');
 const ANCHOR_DAY = Date.UTC(2027, 0, 1);
-const FIRST_CLOSE = '2027-01-04T00:00:00.000Z';
 
 const iso = (ms) => new Date(ms).toISOString();
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'strategy-lab-widget-'));
@@ -148,7 +149,7 @@ test('active lab exports fired signals and marks blocked setups hypothetical-onl
     assert.ok(sleeveIds.has(sig.sleeve));
     assert.equal(sig.accountId, sig.sleeve);
     assert.ok(sig.direction === 'LONG' || sig.direction === 'SHORT');
-    assert.ok(Date.parse(sig.at) >= lab.FIRST_DECISION_MS);
+    assert.ok(Date.parse(sig.at) >= FIRST_DECISION_MS);
     if (sig.hypothetical) {
       assert.ok(sig.blockedBy === 'POSITION' || sig.blockedBy === 'PORTFOLIO');
     }
@@ -164,13 +165,13 @@ test('active lab exports fired signals and marks blocked setups hypothetical-onl
     assert.equal(b.hypotheticalOutcome.hypothetical, true);
     assert.equal(b.hypotheticalOutcome.excludedFromAccountPnl, true);
     assert.equal(b.hypotheticalOutcome.diagnosticOnly, true);
-    assert.ok(Date.parse(b.at) >= lab.FIRST_DECISION_MS);
+    assert.ok(Date.parse(b.at) >= FIRST_DECISION_MS);
   }
 
   for (const d of payload.recentDecisions) {
     assert.ok(sleeveIds.has(d.sleeve));
     assert.equal(d.accountId, d.sleeve);
-    assert.ok(Date.parse(d.at) >= lab.FIRST_DECISION_MS);
+    assert.ok(Date.parse(d.at) >= FIRST_DECISION_MS);
   }
   assert.deepEqual(readJson(outFile), payload);
 });

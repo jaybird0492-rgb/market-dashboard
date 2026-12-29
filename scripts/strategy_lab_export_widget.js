@@ -365,11 +365,12 @@ function buildStrategyLabWidgetPayload({
   if (report.label !== lab.LABEL) {
     throw new Error('refusing to export: lab report label mismatch');
   }
-  if (!report.start || report.start.registeredAt !== start.registeredAt) {
+  if (!report.start || report.start.registeredAt !== start.registeredAt
+    || report.start.firstEligibleDecisionClose !== start.firstEligibleDecisionClose) {
     throw new Error('refusing to export: report start does not match start registration');
   }
   if (report.firstEligibleDecisionClose !== start.firstEligibleDecisionClose
-    || start.firstEligibleDecisionClose !== lab.FIRST_DECISION_ISO) {
+    || report.firstEligibleBarOpen !== start.firstEligibleBarOpen) {
     throw new Error('refusing to export: first eligible close mismatch');
   }
 

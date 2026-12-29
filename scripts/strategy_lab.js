@@ -12,14 +12,14 @@
 //     eligible setup with a clearly-separated hypothetical outcome;
 //   - verifies all accounts and logs before the unattended workflow commits.
 //
-// Frozen specification: analysis/STRATEGY_LAB.md
+// Specification: analysis/STRATEGY_LAB.md
 //
 // Usage:
 //   node scripts/strategy_lab.js --init          # register start + empty states
 //   node scripts/strategy_lab.js                 # advance all five sleeves
 //   node scripts/strategy_lab.js --summary       # print latest lab summary
 //   node scripts/strategy_lab.js --verify        # reconcile state and logs
-//   node scripts/strategy_lab.js --now 2027-01-04T04:05:00Z
+//   node scripts/strategy_lab.js --now 2026-12-29T16:05:00Z
 //   node scripts/strategy_lab.js --json
 
 const fs = require('fs');
@@ -46,16 +46,42 @@ const {
 const ROOT = path.join(__dirname, '..');
 const DEFAULT_OUT_DIR = path.join(ROOT, 'data', 'strategy_lab');
 
-// Frozen prospective start (registered 2026-12-25, before the first close).
-const FIRST_DECISION_MS = Date.parse('2027-01-04T00:00:00.000Z');
-const FIRST_BAR_OPEN_MS = FIRST_DECISION_MS - H4;
-const FIRST_DECISION_ISO = new Date(FIRST_DECISION_MS).toISOString();
-const FIRST_BAR_OPEN_ISO = new Date(FIRST_BAR_OPEN_MS).toISOString();
+// Prospective start is derived from the registration time, never hardcoded:
+// the first 4H decision bar that closes strictly after registration.
+function nextEligibleCloseAfter(ms) {
+  if (!Number.isFinite(ms)) throw new Error(`invalid registration time: ${ms}`);
+  return (Math.floor(ms / H4) + 1) * H4;
+}
 
-// Fixed review checkpoints from the frozen first eligible close.
-const OBSERVATION_CHECKPOINT_MS = Date.parse('2027-04-04T00:00:00.000Z');
-const PRIMARY_CHECKPOINT_MS = Date.parse('2027-07-04T00:00:00.000Z');
-const FINAL_CHECKPOINT_MS = Date.parse('2028-01-04T00:00:00.000Z');
+function addUtcMonths(ms, months) {
+  const d = new Date(ms);
+  const day = d.getUTCDate();
+  const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, 1,
+    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), d.getUTCMilliseconds()));
+  const dim = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day, dim));
+  return target.getTime();
+}
+
+function reviewCheckpointsFor(firstDecisionMs) {
+  return {
+    observation: {
+      months: 3,
+      at: iso(addUtcMonths(firstDecisionMs, 3)),
+      purpose: 'process, data quality, signal counts and log integrity only; no performance verdict or rule changes',
+    },
+    primary: {
+      months: 6,
+      at: iso(addUtcMonths(firstDecisionMs, 6)),
+      purpose: 'per-sleeve descriptive performance and observation counts; no automatic promotion or retuning',
+    },
+    final: {
+      months: 12,
+      at: iso(addUtcMonths(firstDecisionMs, 12)),
+      purpose: 'final review of the frozen lab experiment',
+    },
+  };
+}
 
 const MAX_HOLD_BARS = 360;
 const MAX_POSITIONS = 2;
@@ -205,6 +231,11 @@ function relativePath(outDir, file) {
 }
 
 function makeStartRecord(registeredAt = iso(Date.now())) {
+  const regMs = Date.parse(registeredAt);
+  if (!Number.isFinite(regMs)) throw new Error(`invalid registration time: ${registeredAt}`);
+  const firstDecisionMs = nextEligibleCloseAfter(regMs);
+  const firstDecisionIso = iso(firstDecisionMs);
+  const firstBarOpenIso = iso(firstDecisionMs - H4);
   const sleeves = {};
   for (const s of SLEEVE_LIST) {
     const base = `data/strategy_lab/accounts/${s.key}`;
@@ -229,11 +260,11 @@ function makeStartRecord(registeredAt = iso(Date.now())) {
     paperOnly: true,
     diagnosticOnly: true,
     notLiveTrading: true,
-    registeredAt,
+    registeredAt: iso(regMs),
     preRegistration: PRE_REGISTRATION,
-    startRule: 'first closed 4H decision bar at or after 2027-01-04T00:00:00.000Z',
-    firstEligibleDecisionClose: FIRST_DECISION_ISO,
-    firstEligibleBarOpen: FIRST_BAR_OPEN_ISO,
+    startRule: `first closed 4H decision bar strictly after registration time ${iso(regMs)}`,
+    firstEligibleDecisionClose: firstDecisionIso,
+    firstEligibleBarOpen: firstBarOpenIso,
     startEquity: START_EQUITY,
     startState: 'five separate flat $10,000 diagnostic accounts; no shared positions, capital, chooser or ranking',
     universe: ['BTC', 'ETH'],
@@ -248,23 +279,7 @@ function makeStartRecord(registeredAt = iso(Date.now())) {
       stopAtrMult: STOP_ATR_MULT,
       fillConvention: 'next_bar_open',
     },
-    reviewCheckpoints: {
-      observation: {
-        months: 3,
-        at: iso(OBSERVATION_CHECKPOINT_MS),
-        purpose: 'process, data quality, signal counts and log integrity only; no performance verdict or rule changes',
-      },
-      primary: {
-        months: 6,
-        at: iso(PRIMARY_CHECKPOINT_MS),
-        purpose: 'per-sleeve descriptive performance and observation counts; no automatic promotion or retuning',
-      },
-      final: {
-        months: 12,
-        at: iso(FINAL_CHECKPOINT_MS),
-        purpose: 'final review of the frozen lab experiment',
-      },
-    },
+    reviewCheckpoints: reviewCheckpointsFor(firstDecisionMs),
     blockedSetupRule: 'a fired sleeve setup on a symbol-bar where that sleeve account already holds that symbol (or a fill rejected by the portfolio) is logged separately as blocked with a hypothetical forward outcome; it is excluded from executable trades and account P&L',
     barArchive: archiveStartInfo(),
     sleeves,
@@ -276,11 +291,23 @@ function readStart(outDir) {
   const { start: startFile } = labPaths(outDir);
   const s = readJson(startFile, null);
   if (!s) throw new Error(`missing start registration: ${startFile}; run --init before processing results`);
-  if (s.firstEligibleDecisionClose !== FIRST_DECISION_ISO || s.firstEligibleBarOpen !== FIRST_BAR_OPEN_ISO) {
-    throw new Error(`start registration mismatch in ${startFile}; frozen first close is ${FIRST_DECISION_ISO}`);
+  const regMs = Date.parse(s.registeredAt);
+  const closeMs = Date.parse(s.firstEligibleDecisionClose);
+  const openMs = Date.parse(s.firstEligibleBarOpen);
+  if (![regMs, closeMs, openMs].every(Number.isFinite)) {
+    throw new Error(`start registration has invalid timestamps in ${startFile}`);
   }
-  if (!(Date.parse(s.registeredAt) < FIRST_DECISION_MS)) {
-    throw new Error(`start registration time ${s.registeredAt} is not before the first eligible close ${FIRST_DECISION_ISO}`);
+  if (closeMs % H4 !== 0) {
+    throw new Error(`start registration firstEligibleDecisionClose is not a 4H close boundary: ${s.firstEligibleDecisionClose}`);
+  }
+  if (openMs !== closeMs - H4) {
+    throw new Error(`start registration firstEligibleBarOpen mismatch: expected ${iso(closeMs - H4)}`);
+  }
+  if (nextEligibleCloseAfter(regMs) !== closeMs) {
+    throw new Error(`start registration is not the first 4H close after registration ${s.registeredAt}`);
+  }
+  if (!(regMs < closeMs)) {
+    throw new Error(`start registration time ${s.registeredAt} is not before the first eligible close ${s.firstEligibleDecisionClose}`);
   }
   if (s.paperOnly !== true || s.diagnosticOnly !== true || s.notLiveTrading !== true) {
     throw new Error('start registration is not marked paper-only / diagnostic / not-live-trading');
@@ -304,9 +331,11 @@ function readStart(outDir) {
   })) {
     throw new Error('start registration sizing mismatch');
   }
-  if (!s.reviewCheckpoints || s.reviewCheckpoints.observation.at !== iso(OBSERVATION_CHECKPOINT_MS)
-    || s.reviewCheckpoints.primary.at !== iso(PRIMARY_CHECKPOINT_MS)
-    || s.reviewCheckpoints.final.at !== iso(FINAL_CHECKPOINT_MS)) {
+  const expectedCheckpoints = reviewCheckpointsFor(closeMs);
+  if (!s.reviewCheckpoints
+    || s.reviewCheckpoints.observation?.at !== expectedCheckpoints.observation.at
+    || s.reviewCheckpoints.primary?.at !== expectedCheckpoints.primary.at
+    || s.reviewCheckpoints.final?.at !== expectedCheckpoints.final.at) {
     throw new Error('start registration review checkpoints mismatch');
   }
   if (!s.barArchive || stable(s.barArchive.files) !== stable(archiveStartInfo().files)) {
@@ -686,8 +715,10 @@ function makeLabSleeveStrat({ sleeveId, sym, bars, ind, dailyBars }) {
   return strat;
 }
 
-function runSleeveReplay(sleeveOrId, barsBySym, dailyBySym, { startMs = FIRST_BAR_OPEN_MS, now = Date.now() } = {}) {
+function runSleeveReplay(sleeveOrId, barsBySym, dailyBySym, { startMs = null, now = Date.now() } = {}) {
   const sleeve = typeof sleeveOrId === 'string' ? sleeveMeta(sleeveOrId) : sleeveOrId;
+  if (!Number.isFinite(startMs)) throw new Error('runSleeveReplay requires startMs (first eligible bar open)');
+  const firstDecisionMs = startMs + H4;
   const strategies = {};
   const res = runPortfolio(barsBySym, {
     allowShort: true,
@@ -710,7 +741,7 @@ function runSleeveReplay(sleeveOrId, barsBySym, dailyBySym, { startMs = FIRST_BA
   for (const sym of ['BTC', 'ETH']) {
     const strat = strategies[sym];
     for (const d of arr(strat && strat.observations)) {
-      if (Date.parse(d.at) < FIRST_DECISION_MS) continue; // historical warmup only
+      if (Date.parse(d.at) < firstDecisionMs) continue; // historical warmup only
       observations.push({ ...d, accountId: sleeve.id, sleeve: sleeve.id, key: `${sym}@${d.at}` });
     }
   }
@@ -885,14 +916,15 @@ function tradeStats(trades = []) {
   };
 }
 
-function buildExecution({ res, closedTrades, openPositions, startEquity = START_EQUITY }) {
+function buildExecution({ res, closedTrades, openPositions, startEquity = START_EQUITY, startMs }) {
+  if (!Number.isFinite(startMs)) throw new Error('buildExecution requires startMs (first eligible bar open)');
   const openUnreal = sum(openPositions.map((p) => p.unrealPnl || 0));
   const mtmEquity = res.finalEquity + openUnreal;
   let curve = arr(res.curve)
-    .filter((p) => p.t >= FIRST_BAR_OPEN_MS)
+    .filter((p) => p.t >= startMs)
     .map((p) => ({ t: p.t, equity: p.eq }));
-  if (!curve.length || curve[0].t > FIRST_BAR_OPEN_MS) curve.unshift({ t: FIRST_BAR_OPEN_MS, equity: startEquity });
-  if (curve[0].t === FIRST_BAR_OPEN_MS) curve[0].equity = startEquity;
+  if (!curve.length || curve[0].t > startMs) curve.unshift({ t: startMs, equity: startEquity });
+  if (curve[0].t === startMs) curve[0].equity = startEquity;
   const maxDD = drawdown(curve.map((p) => ({ equity: p.equity }))) * 100;
   const ts = tradeStats(closedTrades);
   const realizedNet = res.finalEquity - startEquity;
@@ -973,8 +1005,18 @@ function dayKey(ms) {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-function fullUtcDaysFor(decisions = [], { startMs = FIRST_DECISION_MS } = {}) {
-  const forward = decisions.filter((d) => Date.parse(d.at) >= startMs);
+function earliestDecisionMs(decisions = []) {
+  let min = null;
+  for (const d of decisions) {
+    const t = Date.parse(d && d.at);
+    if (Number.isFinite(t) && (min === null || t < min)) min = t;
+  }
+  return min;
+}
+
+function fullUtcDaysFor(decisions = [], { startMs = null } = {}) {
+  const resolvedStartMs = Number.isFinite(startMs) ? startMs : earliestDecisionMs(decisions);
+  const forward = resolvedStartMs === null ? [] : decisions.filter((d) => Date.parse(d.at) >= resolvedStartMs);
   const bySymDay = { BTC: new Map(), ETH: new Map() };
   const observedDays = new Set();
   for (const d of forward) {
@@ -994,10 +1036,11 @@ function fullUtcDaysFor(decisions = [], { startMs = FIRST_DECISION_MS } = {}) {
   return { fullDays, observedDays };
 }
 
-function computeDayMetrics(decisions = [], { now = Date.now(), startMs = FIRST_DECISION_MS, mode = 'all' } = {}) {
-  const forward = decisions.filter((d) => Date.parse(d.at) >= startMs);
-  const { fullDays, observedDays } = fullUtcDaysFor(forward, { startMs });
-  const startDay = dayStart(startMs);
+function computeDayMetrics(decisions = [], { now = Date.now(), startMs = null, mode = 'all' } = {}) {
+  const resolvedStartMs = Number.isFinite(startMs) ? startMs : earliestDecisionMs(decisions);
+  const forward = resolvedStartMs === null ? [] : decisions.filter((d) => Date.parse(d.at) >= resolvedStartMs);
+  const { fullDays, observedDays } = fullUtcDaysFor(forward, { startMs: resolvedStartMs });
+  const startDay = dayStart(resolvedStartMs === null ? now : resolvedStartMs);
   const lastCompleteDay = dayStart(now) - DAY;
   const expectedFullDays = [];
   for (let t = startDay; t <= lastCompleteDay; t += DAY) expectedFullDays.push(dayKey(t));
@@ -1578,8 +1621,11 @@ function summarizeAccount(sleeveId, state, { now = Date.now(), runEvents = [] } 
   const pending = arr(state.pending);
   const blocked = arr(state.blockedSetups);
   const obs = classifyObservations(decisions);
-  const dayAll = computeDayMetrics(decisions, { now, mode: 'all' });
-  const dayExec = computeDayMetrics(decisions, { now, mode: 'executable' });
+  const startMs = state.start && Number.isFinite(Date.parse(state.start.firstEligibleDecisionClose))
+    ? Date.parse(state.start.firstEligibleDecisionClose)
+    : null;
+  const dayAll = computeDayMetrics(decisions, { now, startMs, mode: 'all' });
+  const dayExec = computeDayMetrics(decisions, { now, startMs, mode: 'executable' });
   const signals = decisions.filter(isSignal);
   const executableSignals = signals.filter((d) => !isBlockedShadowSignal(d));
   const blockedSignals = signals.filter(isBlockedShadowSignal);
@@ -1655,8 +1701,8 @@ function summarizeAccount(sleeveId, state, { now = Date.now(), runEvents = [] } 
   };
 }
 
-function unionCoverage(states, { now = Date.now() } = {}) {
-  const perSleeveFull = SLEEVE_IDS.map((id) => new Set(fullUtcDaysFor(arr(states[id] && states[id].decisions)).fullDays));
+function unionCoverage(states, { now = Date.now(), startMs = null } = {}) {
+  const perSleeveFull = SLEEVE_IDS.map((id) => new Set(fullUtcDaysFor(arr(states[id] && states[id].decisions), { startMs }).fullDays));
   const first = perSleeveFull[0] || new Set();
   const commonFullDays = [...first].filter((d) => perSleeveFull.every((s) => s.has(d))).sort();
   const allDays = new Set();
@@ -1732,7 +1778,7 @@ function buildLabReport({
       totalClosedTradesAcrossAccounts: sum(SLEEVE_IDS.map((id) => accounts[id].closedTrades)),
       totalOpenPositionsAcrossAccounts: sum(SLEEVE_IDS.map((id) => accounts[id].openPositions)),
       totalBlockedSetupsAcrossAccounts: sum(SLEEVE_IDS.map((id) => accounts[id].blockedSetupsTotal)),
-      unionCoverage: unionCoverage(states, { now }),
+      unionCoverage: unionCoverage(states, { now, startMs: Date.parse(start.firstEligibleDecisionClose) }),
       note: 'Accounts are separate diagnostics; do not sum their P&L as a single portfolio or read simultaneous signals as an allocation recommendation. No automatic promotion or retuning.',
     },
     dataQuality: {
@@ -1867,17 +1913,17 @@ function ensureEmptyIfAbsent(outDir, sleeveId, start, now) {
 
 function initializeLab({ outDir = DEFAULT_OUT_DIR, registeredAt = null, now = Date.now() } = {}) {
   const paths = labPaths(outDir);
+  if (!Number.isFinite(now)) throw new Error('invalid now');
   let start = readJson(paths.start, null);
   if (start) {
     start = readStart(outDir);
   } else {
-    if (!Number.isFinite(now)) throw new Error('invalid now');
-    if (now >= FIRST_DECISION_MS) {
-      throw new Error(`cannot register a prospective start after the first eligible close ${FIRST_DECISION_ISO}; refusing to backdate`);
-    }
     const regMs = registeredAt ? Date.parse(registeredAt) : now;
-    if (!Number.isFinite(regMs) || regMs >= FIRST_DECISION_MS) {
-      throw new Error(`invalid registration time ${registeredAt}; must be before ${FIRST_DECISION_ISO}`);
+    if (!Number.isFinite(regMs)) {
+      throw new Error(`invalid registration time ${registeredAt}`);
+    }
+    if (regMs > now) {
+      throw new Error(`invalid registration time ${registeredAt}; must not be after now ${iso(now)}`);
     }
     start = makeStartRecord(iso(regMs));
     writeJsonAtomic(paths.start, start);
@@ -1889,7 +1935,8 @@ function initializeLab({ outDir = DEFAULT_OUT_DIR, registeredAt = null, now = Da
   const states = loadAllStates(outDir);
   const statuses = SLEEVE_IDS.map((id) => states[id] && states[id].lastStatus);
   const allGood = SLEEVE_IDS.every((id) => states[id] && states[id].lastGoodAt);
-  const status = now < FIRST_DECISION_MS
+  const firstCloseMs = Date.parse(start.firstEligibleDecisionClose);
+  const status = now < firstCloseMs
     ? 'WAITING_FOR_START'
     : (statuses.includes('STALE_DATA') ? 'STALE_DATA'
       : statuses.includes('FAILED') ? 'FAILED'
@@ -1903,7 +1950,7 @@ function initializeLab({ outDir = DEFAULT_OUT_DIR, registeredAt = null, now = Da
     currentRun: {
       at: iso(now),
       status,
-      firstEligibleDecisionClose: FIRST_DECISION_ISO,
+      firstEligibleDecisionClose: start.firstEligibleDecisionClose,
     },
   });
   writeLabSummaryFiles(outDir, report);
@@ -2029,8 +2076,10 @@ function executeLab({
   if (!Number.isFinite(now)) throw new Error(`invalid now: ${now}`);
   const start = readStart(outDir);
   const paths = labPaths(outDir);
+  const firstCloseMs = Date.parse(start.firstEligibleDecisionClose);
+  const startMs = Date.parse(start.firstEligibleBarOpen);
 
-  if (now < FIRST_DECISION_MS) {
+  if (now < firstCloseMs) {
     for (const s of SLEEVE_LIST) ensureEmptyIfAbsent(outDir, s.id, start, now);
     if (!fs.existsSync(paths.runs)) writeJsonl(paths.runs, []);
     const states = loadAllStates(outDir);
@@ -2043,7 +2092,7 @@ function executeLab({
       currentRun: {
         at: iso(now),
         status: 'WAITING_FOR_START',
-        firstEligibleDecisionClose: FIRST_DECISION_ISO,
+        firstEligibleDecisionClose: start.firstEligibleDecisionClose,
         note: 'No prospective close is due yet; no results viewed or processed.',
       },
     });
@@ -2107,7 +2156,7 @@ function executeLab({
   let indBySym;
   try {
     runs = {};
-    for (const s of SLEEVE_LIST) runs[s.id] = runSleeveReplay(s, replayBars, replayDaily);
+    for (const s of SLEEVE_LIST) runs[s.id] = runSleeveReplay(s, replayBars, replayDaily, { startMs });
     indBySym = computeIndicators(replayBars);
   } catch (e) {
     return recordDataOrRunFailure({
@@ -2152,6 +2201,7 @@ function executeLab({
       closedTrades: tradeMerge.trades,
       openPositions,
       startEquity: start.startEquity,
+      startMs,
     });
     execution.pendingEntries = pending.length;
     const blockedSetups = computeBlockedSetups({
@@ -2308,6 +2358,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
     fail(e.message);
     return failures;
   }
+  const firstDecisionMs = Date.parse(start.firstEligibleDecisionClose);
   const states = {};
   const decisionKeySets = {};
   for (const s of SLEEVE_LIST) {
@@ -2322,6 +2373,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
     if (state.paperOnly !== true || state.diagnosticOnly !== true) fail(`${id}: must be paper-only diagnostic`);
     if (!state.version || state.version.strategy !== start.sleeves[id].version) fail(`${id}: strategy version mismatch`);
     if (!state.start || state.start.firstEligibleDecisionClose !== start.firstEligibleDecisionClose
+      || state.start.firstEligibleBarOpen !== start.firstEligibleBarOpen
       || state.start.registeredAt !== start.registeredAt || state.start.startEquity !== start.startEquity) {
       fail(`${id}: start metadata mismatch`);
     }
@@ -2339,7 +2391,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
       if (d.accountId !== id) fail(`${id}: decision cross-account/missing accountId ${d.key} (${d.accountId})`);
       if (d.sleeve !== id) fail(`${id}: decision sleeve mismatch ${d.key} (${d.sleeve})`);
       if (d.strategy !== id) fail(`${id}: decision strategy mismatch ${d.key} (${d.strategy})`);
-      if (Date.parse(d.at) < FIRST_DECISION_MS) fail(`${id}: historical decision counted ${d.key}`);
+      if (Date.parse(d.at) < firstDecisionMs) fail(`${id}: historical decision counted ${d.key}`);
       if (d.blockedBy === 'POSITION' && !d.shadow) fail(`${id}: held decision not marked shadow ${d.key}`);
       if (d.blockedBy === 'POSITION' && d.entryCheckStatus !== 'HELD_POSITION') fail(`${id}: held decision status mismatch ${d.key}`);
     }
@@ -2361,7 +2413,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
       if (tradeKeys.has(t.tradeId)) fail(`${id}: duplicate trade log id ${t.tradeId}`);
       tradeKeys.add(t.tradeId);
       if (t.accountId !== id || t.sleeve !== id) fail(`${id}: trade cross-account/missing accountId ${t.tradeId}`);
-      if (t.entryT < FIRST_DECISION_MS) fail(`${id}: historical trade counted ${t.tradeId}`);
+      if (t.entryT < firstDecisionMs) fail(`${id}: historical trade counted ${t.tradeId}`);
       if (t.strategy !== id) fail(`${id}: trade strategy mismatch ${t.tradeId} (${t.strategy})`);
       const rec = decisionByKey.get(t.signalKey);
       if (!rec) fail(`${id}: trade missing decision ${t.tradeId} ${t.signalKey}`);
@@ -2384,7 +2436,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
     const openKeys = new Set();
     for (const p of arr(state.openPositions)) {
       if (p.accountId !== id) fail(`${id}: open position cross-account/missing accountId ${p.sym}`);
-      if (p.entryT < FIRST_DECISION_MS) fail(`${id}: historical open position ${p.sym}`);
+      if (p.entryT < firstDecisionMs) fail(`${id}: historical open position ${p.sym}`);
       if (p.strategy !== id) fail(`${id}: open position strategy mismatch ${p.sym}`);
       const rec = decisionByKey.get(p.signalKey);
       if (!rec) fail(`${id}: open position missing decision ${p.signalKey}`);
@@ -2393,7 +2445,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
     }
     for (const p of arr(state.pending)) {
       if (p.accountId !== id) fail(`${id}: pending cross-account/missing accountId ${p.sym}`);
-      if (Date.parse(p.nextOpenAt) < FIRST_DECISION_MS) fail(`${id}: pending next open before start ${p.sym}`);
+      if (Date.parse(p.nextOpenAt) < firstDecisionMs) fail(`${id}: pending next open before start ${p.sym}`);
       const rec = decisionByKey.get(p.signalKey);
       if (!rec) fail(`${id}: pending missing decision ${p.signalKey}`);
       if (rec) {
@@ -2461,7 +2513,7 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
       if (fillIds.has(f.fillId)) fail(`${id}: duplicate fill id ${f.fillId}`);
       fillIds.add(f.fillId);
       if (f.accountId !== id || f.sleeve !== id) fail(`${id}: fill cross-account ${f.fillId}`);
-      if (Date.parse(f.at) < FIRST_DECISION_MS) fail(`${id}: historical fill ${f.fillId}`);
+      if (Date.parse(f.at) < firstDecisionMs) fail(`${id}: historical fill ${f.fillId}`);
       if (!(f.feeUsd >= 0) || !(f.fundingUsd >= 0)) fail(`${id}: invalid fill costs ${f.fillId}`);
     }
     const expectedFillIds = [];
@@ -2518,10 +2570,16 @@ function verifyLabOutputs(outDir = DEFAULT_OUT_DIR) {
     if (report.paperOnly !== true || report.diagnosticOnly !== true || report.notLiveTrading !== true) {
       fail('lab report must be paper-only / diagnostic / not-live-trading');
     }
-    if (report.firstEligibleDecisionClose !== FIRST_DECISION_ISO) fail('lab report start mismatch');
-    if (!report.reviewCheckpoints || report.reviewCheckpoints.primary.at !== iso(PRIMARY_CHECKPOINT_MS)
-      || report.reviewCheckpoints.final.at !== iso(FINAL_CHECKPOINT_MS)
-      || report.reviewCheckpoints.observation.at !== iso(OBSERVATION_CHECKPOINT_MS)) {
+    if (report.firstEligibleDecisionClose !== start.firstEligibleDecisionClose
+      || report.firstEligibleBarOpen !== start.firstEligibleBarOpen
+      || !report.start || report.start.registeredAt !== start.registeredAt
+      || report.start.firstEligibleDecisionClose !== start.firstEligibleDecisionClose) {
+      fail('lab report start mismatch');
+    }
+    if (!report.reviewCheckpoints
+      || report.reviewCheckpoints.primary?.at !== start.reviewCheckpoints.primary.at
+      || report.reviewCheckpoints.final?.at !== start.reviewCheckpoints.final.at
+      || report.reviewCheckpoints.observation?.at !== start.reviewCheckpoints.observation.at) {
       fail('lab report review checkpoints mismatch');
     }
     for (const s of SLEEVE_LIST) {
@@ -2680,13 +2738,9 @@ if (require.main === module) main();
 module.exports = {
   ROOT,
   DEFAULT_OUT_DIR,
-  FIRST_DECISION_MS,
-  FIRST_DECISION_ISO,
-  FIRST_BAR_OPEN_MS,
-  FIRST_BAR_OPEN_ISO,
-  OBSERVATION_CHECKPOINT_MS,
-  PRIMARY_CHECKPOINT_MS,
-  FINAL_CHECKPOINT_MS,
+  nextEligibleCloseAfter,
+  addUtcMonths,
+  reviewCheckpointsFor,
   MAX_HOLD_BARS,
   MAX_POSITIONS,
   TOTAL_RISK_CAP,

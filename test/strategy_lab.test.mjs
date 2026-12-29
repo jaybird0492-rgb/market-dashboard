@@ -35,8 +35,12 @@ const { FUT } = require('../scripts/v2_timeframes.js');
 
 const H4 = 144e5;
 const DAY = 864e5;
-const INIT_NOW = Date.parse('2026-12-25T12:00:00Z');
 const FIRST_CLOSE = '2027-01-04T00:00:00.000Z';
+const FIRST_DECISION_MS = Date.parse(FIRST_CLOSE);
+const FIRST_BAR_OPEN_MS = FIRST_DECISION_MS - H4;
+// Fixture registration immediately at the first eligible bar's open: the next
+// closed 4H bar is the fixture's first decision close.
+const INIT_NOW = FIRST_BAR_OPEN_MS;
 const FRESH_NOW = Date.parse('2027-01-04T12:05:00Z');
 const LATE_NOW = Date.parse('2027-02-15T12:05:00Z');
 const ANCHOR_DAY = Date.UTC(2027, 0, 1);
@@ -135,9 +139,10 @@ test('start is registered before the first close and five accounts start flat at
   const startPath = lab.labPaths(dir).start;
   const start = readJson(startPath);
   assert.equal(start.registeredAt, iso(INIT_NOW));
-  assert.ok(Date.parse(start.registeredAt) < lab.FIRST_DECISION_MS);
+  assert.ok(Date.parse(start.registeredAt) < FIRST_DECISION_MS);
   assert.equal(start.firstEligibleDecisionClose, FIRST_CLOSE);
   assert.equal(start.firstEligibleBarOpen, '2027-01-03T20:00:00.000Z');
+  assert.match(start.startRule, /strictly after registration time/);
   assert.equal(start.startEquity, 10000);
   assert.equal(start.paperOnly, true);
   assert.equal(start.diagnosticOnly, true);
@@ -193,14 +198,42 @@ test('start is registered before the first close and five accounts start flat at
   assert.equal(again.start.registeredAt, iso(INIT_NOW));
   assert.equal(readJson(startPath).registeredAt, iso(INIT_NOW));
 
-  // Prospective registration refuses to backdate after the first eligible close.
+  // Future registration timestamps are invalid; registration itself can happen
+  // at any real time and starts on the next closed 4H bar (no fixed date).
   assert.throws(
-    () => lab.initializeLab({ outDir: tmpDir(), now: lab.FIRST_DECISION_MS }),
-    /refusing to backdate/,
-  );
-  assert.throws(
-    () => lab.initializeLab({ outDir: tmpDir(), now: INIT_NOW, registeredAt: FIRST_CLOSE }),
+    () => lab.initializeLab({ outDir: tmpDir(), now: INIT_NOW, registeredAt: iso(INIT_NOW + 1000) }),
     /invalid registration time/,
+  );
+
+  const dynamicNow = Date.parse('2026-12-29T12:04:10Z');
+  const dynamic = lab.initializeLab({ outDir: tmpDir(), now: dynamicNow });
+  assert.equal(dynamic.status, 'WAITING_FOR_START');
+  assert.equal(dynamic.start.registeredAt, iso(dynamicNow));
+  assert.equal(dynamic.start.firstEligibleDecisionClose, '2026-12-29T16:00:00.000Z');
+  assert.equal(dynamic.start.firstEligibleBarOpen, '2026-12-29T12:00:00.000Z');
+  assert.equal(dynamic.start.reviewCheckpoints.observation.at, '2027-03-29T16:00:00.000Z');
+  assert.equal(dynamic.start.reviewCheckpoints.primary.at, '2027-06-29T16:00:00.000Z');
+  assert.equal(dynamic.start.reviewCheckpoints.final.at, '2027-12-29T16:00:00.000Z');
+
+  // Registering exactly on a 4H close boundary still waits for the next close.
+  const boundary = lab.initializeLab({
+    outDir: tmpDir(),
+    now: Date.parse('2026-12-29T16:00:00Z'),
+  });
+  assert.equal(boundary.start.firstEligibleDecisionClose, '2026-12-29T20:00:00.000Z');
+  assert.equal(boundary.start.firstEligibleBarOpen, '2026-12-29T16:00:00.000Z');
+
+  // Tampered start records (skipping the immediate next close) are refused.
+  const tamperedDir = tmpDir();
+  lab.initializeLab({ outDir: tamperedDir, now: INIT_NOW });
+  const tamperedPath = lab.labPaths(tamperedDir).start;
+  const tamperedStart = readJson(tamperedPath);
+  tamperedStart.firstEligibleDecisionClose = '2027-01-04T04:00:00.000Z';
+  tamperedStart.firstEligibleBarOpen = '2027-01-04T00:00:00.000Z';
+  fs.writeFileSync(tamperedPath, JSON.stringify(tamperedStart, null, 2) + '\n');
+  assert.throws(
+    () => lab.readStart(tamperedDir),
+    /not the first 4H close after registration/,
   );
 });
 
@@ -215,9 +248,9 @@ test('historical bars warm indicators only; all five accounts count decisions fr
     '2027-01-04T12:00:00.000Z',
   ];
   for (const s of lab.SLEEVES) {
-    const run = lab.runSleeveReplay(s, barsBySym, dailyBySym);
+    const run = lab.runSleeveReplay(s, barsBySym, dailyBySym, { startMs: FIRST_BAR_OPEN_MS });
     assert.ok(run.observations.length > 0);
-    assert.ok(run.observations.every((d) => Date.parse(d.at) >= lab.FIRST_DECISION_MS));
+    assert.ok(run.observations.every((d) => Date.parse(d.at) >= FIRST_DECISION_MS));
     assert.ok(run.observations.every((d) => d.accountId === s.id && d.sleeve === s.id));
     assert.ok(run.observations.every((d) => d.dataStatus === 'OK'));
     const ats = [...new Set(run.observations.map((d) => d.at))].sort();
@@ -227,9 +260,9 @@ test('historical bars warm indicators only; all five accounts count decisions fr
       run.observations.map((d) => d.key).sort(),
       expectedCloses.flatMap((at) => [`BTC@${at}`, `ETH@${at}`]).sort(),
     );
-    assert.ok(run.res.trades.every((t) => t.entryT >= lab.FIRST_DECISION_MS));
-    assert.ok(run.res.openPositions.every((p) => p.entryT >= lab.FIRST_DECISION_MS));
-    assert.ok(run.res.pending.every((p) => p.nextOpenT >= lab.FIRST_DECISION_MS));
+    assert.ok(run.res.trades.every((t) => t.entryT >= FIRST_DECISION_MS));
+    assert.ok(run.res.openPositions.every((p) => p.entryT >= FIRST_DECISION_MS));
+    assert.ok(run.res.pending.every((p) => p.nextOpenT >= FIRST_DECISION_MS));
   }
 });
 
@@ -385,7 +418,7 @@ test('late deterministic execution reconciles signals, fills, trades, blocked se
     assert.equal(blocked.length, st.blockedSetups.length);
 
     for (const t of trades) {
-      assert.ok(t.entryT >= lab.FIRST_DECISION_MS);
+      assert.ok(t.entryT >= FIRST_DECISION_MS);
       assert.ok(t.exitT >= t.entryT);
       assert.equal(t.accountId, s.id);
       assert.equal(t.strategy, s.id);
@@ -396,7 +429,7 @@ test('late deterministic execution reconciles signals, fills, trades, blocked se
     }
     for (const f of fills) {
       assert.equal(f.accountId, s.id);
-      assert.ok(Date.parse(f.at) >= lab.FIRST_DECISION_MS);
+      assert.ok(Date.parse(f.at) >= FIRST_DECISION_MS);
       assert.ok(f.price > 0 && f.qty > 0);
     }
     for (const b of blocked) {

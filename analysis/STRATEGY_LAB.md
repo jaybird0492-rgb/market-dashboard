@@ -1,8 +1,8 @@
 # Strategy Lab — five independent paper sleeve accounts (diagnostic only)
 
-**Status: FROZEN SPECIFICATION / PAPER-ONLY DIAGNOSTIC.**  
-Registered before the first eligible forward close: **2027-01-04T00:00:00.000Z**
-(4H bar open **2027-01-03T20:00:00.000Z**).
+**Status: REGISTERED / PAPER-ONLY DIAGNOSTIC.**  
+Registered: **2026-12-29T12:07:50.407Z**. First eligible forward close:
+**2026-12-29T16:00:00.000Z** (4H bar open **2026-12-29T12:00:00.000Z**).
 
 The Strategy Lab is an isolated diagnostic experiment. It does **not** change
 production v3, the frozen v4-runner-up forward protocol, or any live state.
@@ -54,9 +54,11 @@ the frozen rules untouched and gives each sleeve its own diagnostic account so:
 - Universe: BTC and ETH only.
 - Timeframe: closed 4H bars; closed daily bars are used only for the sleeve's
   daily gate where specified below.
-- Start: the first closed 4H decision bar at or after
-  **2027-01-04T00:00:00.000Z**. Historical bars warm indicators only; they are
-  never counted as forward observations, signals or trades.
+- Start: the first closed 4H decision bar strictly after the registration
+  time. The current registration (`2026-12-29T12:07:50.407Z`) therefore starts
+  at **2026-12-29T16:00:00.000Z** (bar open **2026-12-29T12:00:00.000Z**).
+  There is no fixed calendar start date. Historical bars warm indicators only;
+  they are never counted as forward observations, signals or trades.
 - Replay data: the live feed under `data/live/` is a rolling ~1,500-bar window.
   To keep a 12-month unattended replay from silently restarting when the first
   forward close falls out of that window, the lab keeps a first-seen archive of
@@ -171,13 +173,14 @@ union of days with any sleeve signal may be shown and is explicitly labelled as
 
 ## 7. Review checkpoints and decision rules
 
-Fixed calendar checkpoints from the frozen first eligible close:
+Calendar checkpoints derived from the frozen first eligible close
+(**2026-12-29T16:00:00.000Z**):
 
 | Checkpoint | Date (UTC) | Purpose |
 |---|---|---|
-| Observation review | **2027-04-04T00:00:00.000Z** (3 months) | Process, data quality, signal counts and log integrity only; no performance verdict and no rule changes. |
-| Primary review | **2027-07-04T00:00:00.000Z** (6 months) | Per-sleeve descriptive performance and observation counts. |
-| Final review | **2028-01-04T00:00:00.000Z** (12 months) | Final review of the frozen lab experiment. |
+| Observation review | **2027-03-29T16:00:00.000Z** (3 months) | Process, data quality, signal counts and log integrity only; no performance verdict and no rule changes. |
+| Primary review | **2027-06-29T16:00:00.000Z** (6 months) | Per-sleeve descriptive performance and observation counts. |
+| Final review | **2027-12-29T16:00:00.000Z** (12 months) | Final review of the frozen lab experiment. |
 
 Additional sample-size labels are descriptive only: `insufficient` below 10
 closed trades, `building` from 10 to 29, `usable` from 30. These labels do not
@@ -217,8 +220,8 @@ own isolated state; it is not added automatically.
 - Dashboard widget: `web/index.html` (`#strategyLabWidget`) and
   `web/styles.css`; labeled diagnostic paper only, not live trading
 - Commands:
-  - `node scripts/strategy_lab.js --init` — register the frozen start and empty
-    five-account state (refuses to backdate after the first close);
+  - `node scripts/strategy_lab.js --init` — register the prospective start and empty
+    five-account state (start is the first 4H close strictly after registration);
   - `node scripts/strategy_lab.js` — advance all five accounts and refresh logs
     and the lab report;
   - `node scripts/strategy_lab.js --summary` — print the latest lab summary;
@@ -229,7 +232,10 @@ own isolated state; it is not added automatically.
 
 ## 10. Registration statement
 
-This document, the runner, the initial empty states and the frozen start record
-are committed before the first eligible forward close
-(2027-01-04T00:00:00.000Z). The start record is immutable once registered;
-the runner refuses a registration at or after that close.
+This document, the runner, the initial empty states and the start record are
+committed before the first eligible forward close
+(2026-12-29T16:00:00.000Z). The start record is treated as immutable once
+registered: the runner derives the first eligible close as the first 4H close
+strictly after `registeredAt` and the verifier rejects a start record that
+skips that close, has a mismatched bar open, or has inconsistent checkpoints.
+Any later rule or schedule change requires a new experiment registration.
