@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING
-Generated: 2026-12-31T19:46:01.614Z
+Generated: 2026-12-31T20:01:01.174Z
 Pre-registration: `analysis/STRATEGY_LAB.md`
 First eligible prospective decision close: **2026-12-29T16:00:00.000Z** (bar open 2026-12-29T12:00:00.000Z)
 Five separate accounts start flat at $10000.
@@ -34,7 +34,7 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 ## Signal coverage (diagnostic)
 
-- Common full UTC days: **1**; days with any fired signal: **0** (0%); executable-only: **0** (0%).
+- Common full UTC days: **2**; days with any fired signal: **0** (0%); executable-only: **0** (0%).
 - Sleeves with any signal: none; with closed trades: none.
 - Diagnostic union across independent sleeve accounts only; not a combined portfolio, allocation recommendation, or claim that all five sleeves should trade simultaneously.
 
@@ -42,15 +42,15 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 | Sleeve | Full UTC days | Fired day rate | Executable day rate | Exec signals | Blocked signals | Closed trades | Exp. R | Total R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| DONCHIAN_4H | 1 | 0% | 0% | 0 | 0 | 0 | — | 0 |
-| PULLBACK_TREND | 1 | 0% | 0% | 0 | 0 | 0 | — | 0 |
-| FAILED_BREAKOUT_REVERSAL | 1 | 0% | 0% | 0 | 0 | 0 | — | 0 |
-| SQUEEZE_BREAKOUT | 1 | 0% | 0% | 0 | 0 | 0 | — | 0 |
-| RANGE_FADE | 1 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| DONCHIAN_4H | 2 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| PULLBACK_TREND | 2 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| FAILED_BREAKOUT_REVERSAL | 2 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| SQUEEZE_BREAKOUT | 2 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| RANGE_FADE | 2 | 0% | 0% | 0 | 0 | 0 | — | 0 |
 
 ## Data quality
 
-- Run status counts: `{"OK":215}`
+- Run status counts: `{"OK":216}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - Incomplete expected full UTC days are tracked per sleeve in `data/strategy_lab/lab.json`; missing/NO_DATA observations are never counted as market NO_SIGNAL.
