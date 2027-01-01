@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING
-Generated: 2027-01-01T09:01:02.254Z
+Generated: 2027-01-01T09:16:23.205Z
 Pre-registration: `analysis/STRATEGY_LAB.md`
 First eligible prospective decision close: **2026-12-29T16:00:00.000Z** (bar open 2026-12-29T12:00:00.000Z)
 Five separate accounts start flat at $10000.
@@ -50,7 +50,7 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 ## Data quality
 
-- Run status counts: `{"OK":270}`
+- Run status counts: `{"OK":271}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - Incomplete expected full UTC days are tracked per sleeve in `data/strategy_lab/lab.json`; missing/NO_DATA observations are never counted as market NO_SIGNAL.
