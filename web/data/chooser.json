@@ -1,31 +1,47 @@
 {
   "schema": 3,
-  "updatedAt": "2027-01-02T03:45:58.607Z",
+  "updatedAt": "2027-01-02T04:01:07.134Z",
   "strategy": "Experimental Strategy Chooser — scored: DONCHIAN_4H vs PULLBACK_TREND vs FAILED_BREAKOUT_REVERSAL vs SQUEEZE_BREAKOUT vs RANGE_FADE vs NO_TRADE (paper only)",
   "rules": "Chooser v3: closed 4H + completed daily context only; score every selectable strategy 0-100 from the same context; pick the highest score at or above the minimum threshold (default 65, configurable); record the choice before any entry check; run only the chosen strategy; no fallback. A score does not create a trade - the chosen strategy's own entry rules must fire. DONCHIAN_4H = 4H Donchian 20/10 + dual daily gate + native 4H SMA200. PULLBACK_TREND = intact 4H/daily trend, pullback touch of 4H SMA20, reclaim close with a rejection wick, 2.5xATR stop, opposite 10-bar channel exit. FAILED_BREAKOUT_REVERSAL = close outside prior 20-bar range then back inside within 3 bars + dual daily gate. SQUEEZE_BREAKOUT = 6 closed bars of ATR%/bandwidth compression then close beyond the prior 10-bar range; exit on opposite 10-bar channel or 180 bars. RANGE_FADE = weak trend + close near a 40-60 bar range edge + rejection candle; exit at range midpoint or 120 bars. Otherwise NO_TRADE. 0.75% risk/trade; max 2 positions; max hold 360 4H bars; futures costs.",
   "paperStart": "2026-11-29T00:00:00.000Z",
   "startEquity": 10000,
-  "equity": 9699.06,
+  "equity": 9701.76,
   "realizedEquity": 9699.06,
-  "openRiskUsd": 0,
-  "openRiskPct": 0,
-  "openNotionalUsd": 0,
+  "openRiskUsd": 72.74,
+  "openRiskPct": 0.75,
+  "openNotionalUsd": 1597.57,
   "drawdownFromPeak": -7.01,
   "losingStreak": 6,
   "halted": false,
   "killRule": "Experimental, unvalidated. Review at 30 closed trades; halt if drawdown > 25% or 15 consecutive losers. No retuning on forward results.",
   "daysElapsed": 35,
   "daysTotal": 90,
-  "open": [],
-  "pending": [
+  "open": [
     {
       "sym": "BTC",
       "side": "SHORT",
+      "entry": 47371.53,
+      "stop": 49528.53,
+      "mark": 47291.41,
+      "markAt": "2027-01-02T00:00:00.000Z",
       "strategy": "DONCHIAN_4H",
-      "signalAt": "2027-01-01T20:00:00.000Z",
-      "fillsAt": "2027-01-02T00:00:00.000Z"
+      "qty": 0.03372419,
+      "notionalUsd": 1597.57,
+      "riskUsd": 72.74,
+      "riskPct": 0.75,
+      "stopDistPct": 4.55,
+      "pctToStop": 4.73,
+      "unrealUsd": 2.7,
+      "unrealR": 0.04,
+      "openedAt": "2027-01-02T00:00:00.000Z",
+      "barsHeld": 0,
+      "holdHours": 4.02,
+      "mfeR": 0.45,
+      "maeR": -0.02,
+      "catchUpSimulation": true
     }
   ],
+  "pending": [],
   "closed": [
     {
       "id": "BTC-1795982400000-1",
@@ -290,7 +306,7 @@
   ],
   "stats": {
     "closed": 10,
-    "open": 0,
+    "open": 1,
     "wins": 2,
     "losses": 8,
     "winRatePct": 20,
@@ -300,13 +316,13 @@
     "profitFactor": 0.49,
     "totalR": -3.97,
     "totalPnlUsd": -300.94,
-    "netPnlUsd": -300.94,
+    "netPnlUsd": -298.24,
     "maxDDPct": -7.01,
     "currentStreak": 6,
     "bestR": 2.79,
     "worstR": -1.04,
     "avgHoldHours": 53.6,
-    "openRiskUsd": 0,
+    "openRiskUsd": 72.74,
     "since": "2026-11-29T00:00:00.000Z",
     "lastTradeAt": "2026-12-31T00:00:00.000Z",
     "sampleStatus": "building"
@@ -1129,8 +1145,12 @@
       "equity": 9699.06
     },
     {
-      "t": "2027-01-02T03:45:58.607Z",
-      "equity": 9699.06
+      "t": "2027-01-02T00:00:00.000Z",
+      "equity": 9701.76
+    },
+    {
+      "t": "2027-01-02T04:01:07.134Z",
+      "equity": 9701.76
     }
   ],
   "reference": {
@@ -1208,9 +1228,9 @@
   },
   "freshness": {
     "status": "OK",
-    "checkedAt": "2027-01-02T03:45:58.607Z",
+    "checkedAt": "2027-01-02T04:01:07.134Z",
     "expected": {
-      "h4": "2027-01-01T20:00:00.000Z",
+      "h4": "2027-01-02T00:00:00.000Z",
       "daily": "2027-01-01T00:00:00.000Z"
     },
     "symbols": {
@@ -1220,10 +1240,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2027-01-01T20:00:00.000Z",
-          "latestClose": "2027-01-02T00:00:00.000Z",
-          "expected": "2027-01-01T20:00:00.000Z",
-          "fileMtime": "2027-01-02T03:45:54.353Z",
+          "latest": "2027-01-02T00:00:00.000Z",
+          "latestClose": "2027-01-02T04:00:00.000Z",
+          "expected": "2027-01-02T00:00:00.000Z",
+          "fileMtime": "2027-01-02T04:01:03.384Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -1237,7 +1257,7 @@
           "latest": "2027-01-01T00:00:00.000Z",
           "latestClose": "2027-01-02T00:00:00.000Z",
           "expected": "2027-01-01T00:00:00.000Z",
-          "fileMtime": "2027-01-02T03:45:54.964Z",
+          "fileMtime": "2027-01-02T04:01:04.021Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -1250,10 +1270,10 @@
           "tf": "4h",
           "rows": 1499,
           "minBars": 225,
-          "latest": "2027-01-01T20:00:00.000Z",
-          "latestClose": "2027-01-02T00:00:00.000Z",
-          "expected": "2027-01-01T20:00:00.000Z",
-          "fileMtime": "2027-01-02T03:45:56.189Z",
+          "latest": "2027-01-02T00:00:00.000Z",
+          "latestClose": "2027-01-02T04:00:00.000Z",
+          "expected": "2027-01-02T00:00:00.000Z",
+          "fileMtime": "2027-01-02T04:01:05.290Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -1267,7 +1287,7 @@
           "latest": "2027-01-01T00:00:00.000Z",
           "latestClose": "2027-01-02T00:00:00.000Z",
           "expected": "2027-01-01T00:00:00.000Z",
-          "fileMtime": "2027-01-02T03:45:56.798Z",
+          "fileMtime": "2027-01-02T04:01:05.924Z",
           "stale": false,
           "reasons": [],
           "gaps": [],
@@ -1278,11 +1298,11 @@
     "reasons": []
   },
   "processedCloses": {
-    "BTC": "2027-01-02T00:00:00.000Z",
-    "ETH": "2027-01-02T00:00:00.000Z"
+    "BTC": "2027-01-02T04:00:00.000Z",
+    "ETH": "2027-01-02T04:00:00.000Z"
   },
-  "decisionsAddedThisRun": 0,
-  "observationsAddedThisRun": 0,
+  "decisionsAddedThisRun": 2,
+  "observationsAddedThisRun": 2,
   "observationStart": "2026-11-29T00:00:00.000Z",
   "executionStart": "2026-11-29T00:00:00.000Z",
   "observationPolicy": {
@@ -1294,31 +1314,31 @@
   "observationProgress": {
     "BTC": {
       "sym": "BTC",
-      "observations": 204,
+      "observations": 205,
       "entryEvaluated": 136,
-      "held": 68,
+      "held": 69,
       "noData": 0,
-      "latestAt": "2027-01-02T00:00:00.000Z",
+      "latestAt": "2027-01-02T04:00:00.000Z",
       "latestStrategy": "DONCHIAN_4H",
-      "latestSignalState": "PENDING"
+      "latestSignalState": "HELD"
     },
     "ETH": {
       "sym": "ETH",
-      "observations": 204,
-      "entryEvaluated": 138,
+      "observations": 205,
+      "entryEvaluated": 139,
       "held": 66,
       "noData": 0,
-      "latestAt": "2027-01-02T00:00:00.000Z",
+      "latestAt": "2027-01-02T04:00:00.000Z",
       "latestStrategy": "SQUEEZE_BREAKOUT",
       "latestSignalState": "NO_SIGNAL"
     }
   },
   "execution": {
-    "openPositions": 0,
+    "openPositions": 1,
     "closedTrades": 10,
-    "pendingEntries": 1,
+    "pendingEntries": 0,
     "finalEquity": 9699.06,
-    "mtmEquity": 9699.06,
+    "mtmEquity": 9701.76,
     "note": "Execution checkpoint is separate from observation progress."
   },
   "decisions": [
@@ -1435,7 +1455,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1449,
@@ -1550,7 +1570,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1450,
@@ -1665,7 +1685,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1450,
@@ -1780,7 +1800,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1451,
@@ -1895,7 +1915,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1451,
@@ -2010,7 +2030,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1452,
@@ -2125,7 +2145,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1452,
@@ -2240,7 +2260,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1453,
@@ -2357,7 +2377,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1453,
@@ -2472,7 +2492,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1454,
@@ -2587,7 +2607,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1454,
@@ -2702,7 +2722,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1455,
@@ -2817,7 +2837,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1455,
@@ -2932,7 +2952,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1456,
@@ -3047,7 +3067,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1456,
@@ -3162,7 +3182,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1457,
@@ -3283,7 +3303,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1457,
@@ -3404,7 +3424,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1458,
@@ -3519,7 +3539,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1458,
@@ -3634,7 +3654,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1459,
@@ -3751,7 +3771,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1459,
@@ -3866,7 +3886,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1460,
@@ -3987,7 +4007,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1460,
@@ -4102,7 +4122,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1461,
@@ -4223,7 +4243,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1461,
@@ -4338,7 +4358,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1462,
@@ -4453,7 +4473,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1462,
@@ -4568,7 +4588,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1463,
@@ -4683,7 +4703,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1463,
@@ -4798,7 +4818,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1464,
@@ -4913,7 +4933,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1464,
@@ -5028,7 +5048,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1465,
@@ -5143,7 +5163,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1465,
@@ -5258,7 +5278,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1466,
@@ -5373,7 +5393,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1466,
@@ -5488,7 +5508,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1467,
@@ -5603,7 +5623,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1467,
@@ -5718,7 +5738,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1468,
@@ -5833,7 +5853,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1468,
@@ -5948,7 +5968,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1469,
@@ -6063,7 +6083,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1469,
@@ -6178,7 +6198,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1470,
@@ -6293,7 +6313,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1470,
@@ -6408,7 +6428,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1471,
@@ -6523,7 +6543,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1471,
@@ -6638,7 +6658,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1472,
@@ -6753,7 +6773,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1472,
@@ -6868,7 +6888,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1473,
@@ -6983,7 +7003,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1473,
@@ -7098,7 +7118,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1474,
@@ -7215,7 +7235,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1474,
@@ -7332,7 +7352,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1475,
@@ -7447,7 +7467,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1475,
@@ -7562,7 +7582,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1476,
@@ -7677,7 +7697,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1476,
@@ -7792,7 +7812,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1477,
@@ -7907,7 +7927,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1477,
@@ -8022,7 +8042,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1478,
@@ -8137,7 +8157,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1478,
@@ -8252,7 +8272,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1479,
@@ -8367,7 +8387,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1479,
@@ -8482,7 +8502,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1480,
@@ -8597,7 +8617,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1480,
@@ -8712,7 +8732,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1481,
@@ -8827,7 +8847,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1481,
@@ -8942,7 +8962,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1482,
@@ -9057,7 +9077,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1482,
@@ -9172,7 +9192,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1483,
@@ -9287,7 +9307,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1483,
@@ -9402,7 +9422,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1484,
@@ -9517,7 +9537,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1484,
@@ -9632,7 +9652,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1485,
@@ -9747,7 +9767,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1485,
@@ -9862,7 +9882,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1486,
@@ -9977,7 +9997,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1486,
@@ -10092,7 +10112,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1487,
@@ -10207,7 +10227,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1487,
@@ -10322,7 +10342,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1488,
@@ -10437,7 +10457,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1488,
@@ -10552,7 +10572,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1489,
@@ -10667,7 +10687,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1489,
@@ -10782,7 +10802,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1490,
@@ -10897,7 +10917,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1490,
@@ -11012,7 +11032,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1491,
@@ -11127,7 +11147,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1491,
@@ -11242,7 +11262,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1492,
@@ -11357,7 +11377,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1492,
@@ -11472,7 +11492,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1493,
@@ -11587,7 +11607,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1493,
@@ -11702,7 +11722,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -11817,7 +11837,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -11932,7 +11952,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -12047,7 +12067,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -12162,7 +12182,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -12277,7 +12297,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -12392,7 +12412,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -12507,7 +12527,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -12622,7 +12642,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -12737,7 +12757,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -12852,7 +12872,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -12967,7 +12987,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -13082,7 +13102,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -13197,7 +13217,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -13312,7 +13332,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -13427,7 +13447,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -13542,7 +13562,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -13657,7 +13677,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -13772,7 +13792,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -13887,7 +13907,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -14002,7 +14022,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -14117,7 +14137,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -14232,7 +14252,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -14347,7 +14367,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -14462,7 +14482,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -14577,7 +14597,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -14698,7 +14718,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -14813,7 +14833,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -14928,7 +14948,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -15043,7 +15063,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -15158,7 +15178,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -15273,7 +15293,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -15388,7 +15408,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -15503,7 +15523,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -15618,7 +15638,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -15733,7 +15753,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -15854,7 +15874,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -15969,7 +15989,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -16084,7 +16104,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -16199,7 +16219,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -16314,7 +16334,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -16429,7 +16449,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -16544,7 +16564,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -16659,7 +16679,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -16774,7 +16794,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -16889,7 +16909,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -17004,7 +17024,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -17125,7 +17145,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -17240,7 +17260,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -17355,7 +17375,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -17476,7 +17496,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -17591,7 +17611,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -17706,7 +17726,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -17821,7 +17841,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -17942,7 +17962,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -18057,7 +18077,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -18178,7 +18198,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -18293,7 +18313,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -18408,7 +18428,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -18523,7 +18543,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -18644,7 +18664,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -18759,7 +18779,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -18874,7 +18894,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -18989,7 +19009,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -19104,7 +19124,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -19219,7 +19239,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -19340,7 +19360,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -19455,7 +19475,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -19576,7 +19596,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -19691,7 +19711,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -19812,7 +19832,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -19933,7 +19953,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -20054,7 +20074,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -20175,7 +20195,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -20296,7 +20316,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -20417,7 +20437,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -20538,7 +20558,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -20653,7 +20673,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -20768,7 +20788,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -20883,7 +20903,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -20998,7 +21018,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21113,7 +21133,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21230,7 +21250,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21351,7 +21371,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21466,7 +21486,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21581,7 +21601,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21696,7 +21716,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21811,7 +21831,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -21926,7 +21946,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22047,7 +22067,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22162,7 +22182,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22283,7 +22303,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22398,7 +22418,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22519,7 +22539,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22640,7 +22660,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22761,7 +22781,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22876,7 +22896,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -22997,7 +23017,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23118,7 +23138,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23239,7 +23259,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23360,7 +23380,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23475,7 +23495,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23592,7 +23612,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23707,7 +23727,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23822,7 +23842,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -23939,7 +23959,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24054,7 +24074,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24169,7 +24189,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24284,7 +24304,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24399,7 +24419,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24514,7 +24534,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24629,7 +24649,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24744,7 +24764,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24859,7 +24879,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -24974,7 +24994,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25089,7 +25109,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25204,7 +25224,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25319,7 +25339,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25434,7 +25454,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25549,7 +25569,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25664,7 +25684,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25779,7 +25799,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -25894,7 +25914,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26009,7 +26029,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26124,7 +26144,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26239,7 +26259,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26354,7 +26374,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26469,7 +26489,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26584,7 +26604,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26705,7 +26725,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26826,7 +26846,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -26941,7 +26961,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27056,7 +27076,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27171,7 +27191,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27286,7 +27306,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27401,7 +27421,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27516,7 +27536,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27637,7 +27657,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27752,7 +27772,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27873,7 +27893,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -27988,7 +28008,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28109,7 +28129,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28224,7 +28244,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28345,7 +28365,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28460,7 +28480,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28575,7 +28595,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28690,7 +28710,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28805,7 +28825,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -28920,7 +28940,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29041,7 +29061,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29156,7 +29176,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29271,7 +29291,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29386,7 +29406,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29501,7 +29521,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29616,7 +29636,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29731,7 +29751,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29846,7 +29866,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -29961,7 +29981,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30076,7 +30096,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30191,7 +30211,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30306,7 +30326,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30421,7 +30441,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30536,7 +30556,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30651,7 +30671,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30766,7 +30786,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30881,7 +30901,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -30996,7 +31016,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31117,7 +31137,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31232,7 +31252,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31347,7 +31367,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31462,7 +31482,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31577,7 +31597,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31692,7 +31712,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31807,7 +31827,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -31928,7 +31948,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32043,7 +32063,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32164,7 +32184,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32279,7 +32299,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32400,7 +32420,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32521,7 +32541,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32636,7 +32656,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32751,7 +32771,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32866,7 +32886,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -32981,7 +33001,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33096,7 +33116,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33211,7 +33231,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33332,7 +33352,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33447,7 +33467,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33568,7 +33588,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33683,7 +33703,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33800,7 +33820,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -33915,7 +33935,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34030,7 +34050,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34145,7 +34165,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34260,7 +34280,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34375,7 +34395,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34490,7 +34510,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34605,7 +34625,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34726,7 +34746,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34841,7 +34861,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -34956,7 +34976,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35071,7 +35091,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35186,7 +35206,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35301,7 +35321,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35416,7 +35436,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35531,7 +35551,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35646,7 +35666,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35761,7 +35781,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35876,7 +35896,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -35991,7 +36011,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36112,7 +36132,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36233,7 +36253,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36348,7 +36368,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36469,7 +36489,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36584,7 +36604,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36699,7 +36719,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36814,7 +36834,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -36929,7 +36949,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37044,7 +37064,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37159,7 +37179,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37280,7 +37300,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37395,7 +37415,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37510,7 +37530,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37625,7 +37645,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37740,7 +37760,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37855,7 +37875,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -37970,7 +37990,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38085,7 +38105,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38200,7 +38220,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38315,7 +38335,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38430,7 +38450,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38545,7 +38565,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38660,7 +38680,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38775,7 +38795,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -38890,7 +38910,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39005,7 +39025,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39120,7 +39140,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39241,7 +39261,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39356,7 +39376,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39471,7 +39491,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39592,7 +39612,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39707,7 +39727,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39822,7 +39842,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -39937,7 +39957,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40058,7 +40078,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40173,7 +40193,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40294,7 +40314,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40409,7 +40429,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40530,7 +40550,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40645,7 +40665,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40766,7 +40786,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -40881,7 +40901,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41002,7 +41022,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41117,7 +41137,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41232,7 +41252,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41347,7 +41367,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41462,7 +41482,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41577,7 +41597,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41692,7 +41712,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41807,7 +41827,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -41922,7 +41942,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -42039,7 +42059,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -42156,7 +42176,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1493,
@@ -42277,7 +42297,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1493,
@@ -42392,7 +42412,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -42513,7 +42533,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1494,
@@ -42628,7 +42648,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -42743,7 +42763,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1495,
@@ -42864,7 +42884,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -42979,7 +42999,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1496,
@@ -43094,7 +43114,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -43215,7 +43235,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1497,
@@ -43330,7 +43350,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -43445,7 +43465,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -43560,7 +43580,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -43675,7 +43695,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -43790,7 +43810,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -43905,7 +43925,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44020,7 +44040,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44135,7 +44155,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44250,7 +44270,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44365,7 +44385,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44480,7 +44500,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44595,7 +44615,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44710,7 +44730,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44831,7 +44851,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -44946,7 +44966,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45067,7 +45087,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45182,7 +45202,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45303,7 +45323,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45418,7 +45438,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45539,7 +45559,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45660,7 +45680,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45775,7 +45795,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -45890,7 +45910,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46005,7 +46025,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46120,7 +46140,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46235,7 +46255,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46356,7 +46376,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46471,7 +46491,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46592,7 +46612,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46713,7 +46733,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46828,7 +46848,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -46943,7 +46963,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47058,7 +47078,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47173,7 +47193,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47288,7 +47308,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47403,7 +47423,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47518,7 +47538,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47633,7 +47653,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47748,7 +47768,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47863,7 +47883,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -47978,7 +47998,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48099,7 +48119,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48214,7 +48234,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48335,7 +48355,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48450,7 +48470,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48558,8 +48578,8 @@
       "key": "BTC@2027-01-02T00:00:00.000Z",
       "firstSeenAt": "2027-01-02T00:00:59.766Z",
       "processedInRun": false,
-      "signalState": "PENDING",
-      "catchUp": false,
+      "signalState": "FILLED",
+      "catchUp": true,
       "side": "SHORT",
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
@@ -48567,7 +48587,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -48680,7 +48700,7 @@
       "firstSeenAt": "2027-01-02T00:00:59.766Z",
       "processedInRun": false,
       "signalState": "NO_SIGNAL",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "marketChoice": {
         "strategy": "SQUEEZE_BREAKOUT",
@@ -48688,242 +48708,238 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
+    },
+    {
+      "i": 1498,
+      "at": "2027-01-02T04:00:00.000Z",
+      "barOpenT": "2027-01-02T00:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2027-01-02",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47291.41,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.018443109246250953,
+        "atrRank100": 0.39,
+        "range20Pct": 0.09875197208118758,
+        "directionality20": 0.11807919163400012,
+        "ret20Pct": -0.011660553035609977,
+        "sma200Slope24Pct": -0.02677226517909259,
+        "closeOverSma200Pct": -0.030206456891197164,
+        "sma20_4h": 49169.61550000006,
+        "closeOverSma20Pct": -0.038198498826985006,
+        "dailyCloseOverSma200Pct": -0.30301929151903073,
+        "dailySma50OverSma200Pct": -0.21891013513986823,
+        "rangePos20": 0.05779294750456128,
+        "edgeProximity20": 0.05779294750456128,
+        "utcDay": "2027-01-02",
+        "utcHour": 4,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
+        "dailyAsOf": "2027-01-02T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 68,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 66,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 68,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 66,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 13.5,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 25.7,
+          "bandwidth": 20.8,
+          "lowDirectionality": 20
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": false,
+      "entryResult": null,
+      "entryCheckStatus": "HELD_POSITION",
+      "blockedBy": "POSITION",
+      "key": "BTC@2027-01-02T04:00:00.000Z",
+      "firstSeenAt": "2027-01-02T04:01:07.134Z",
+      "processedInRun": true,
+      "signalState": "HELD",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2027-01-02T04:00:00.000Z",
+      "barOpenT": "2027-01-02T00:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2027-01-02",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1544.48,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.019905333763960604,
+        "atrRank100": 0.38,
+        "range20Pct": 0.08779653993577136,
+        "directionality20": 0.09833431946860637,
+        "ret20Pct": 0.008633413006282398,
+        "sma200Slope24Pct": -0.0072832428386131465,
+        "closeOverSma200Pct": 0.017496689881308702,
+        "sma20_4h": 1591.5439999999985,
+        "closeOverSma20Pct": -0.029571284237192685,
+        "dailyCloseOverSma200Pct": -0.23740129789057496,
+        "dailySma50OverSma200Pct": -0.21908029547773133,
+        "rangePos20": 0.14882005899705048,
+        "edgeProximity20": 0.14882005899705048,
+        "utcDay": "2027-01-02",
+        "utcHour": 4,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
+        "dailyAsOf": "2027-01-02T00:00:00.000Z",
+        "trendAgreement": 3,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 61,
+          "PULLBACK_TREND": 63,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 71,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 71,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "SQUEEZE_BREAKOUT",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 61,
+        "PULLBACK_TREND": 63,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 71,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 41.3,
+          "slope": 4.7,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 22.5,
+          "proximityToSma20": 0.5,
+          "trendIntegrity": 15,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 26.9,
+          "bandwidth": 23.7,
+          "lowDirectionality": 20
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 71,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "VOLATILITY_SQUEEZE",
+      "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2027-01-02T04:00:00.000Z",
+      "firstSeenAt": "2027-01-02T04:01:07.134Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "SQUEEZE_BREAKOUT",
+        "outcome": "SELECTED",
+        "reason_code": "VOLATILITY_SQUEEZE"
+      }
     }
   ],
   "recentDecisions": [
     {
       "i": 1498,
-      "at": "2026-12-29T20:00:00.000Z",
-      "barOpenT": "2026-12-29T16:00:00.000Z",
-      "sym": "BTC",
-      "utcDay": "2026-12-29",
-      "utcHour": 20,
-      "dataStatus": "OK",
-      "context": {
-        "close": 47849.36,
-        "closeT": "2026-12-29T20:00:00.000Z",
-        "atrPct": 0.015970384836103094,
-        "atrRank100": 0.04,
-        "range20Pct": 0.05732469566991083,
-        "directionality20": 0.5074043118359559,
-        "ret20Pct": -0.029086797757596705,
-        "sma200Slope24Pct": -0.026686964606301267,
-        "closeOverSma200Pct": -0.040289565980263786,
-        "sma20_4h": 48978.84500000005,
-        "closeOverSma20Pct": -0.02306067037718118,
-        "dailyCloseOverSma200Pct": -0.28229124535869077,
-        "dailySma50OverSma200Pct": -0.19342086129558045,
-        "rangePos20": 0.0630780728777425,
-        "edgeProximity20": 0.0630780728777425,
-        "utcDay": "2026-12-29",
-        "utcHour": 20,
-        "h4Bars": 1499,
-        "dailyBars": 1499,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-29T20:00:00.000Z",
-        "dailyAsOf": "2026-12-29T00:00:00.000Z",
-        "trendAgreement": 4,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 93,
-          "PULLBACK_TREND": 70,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 82,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 93,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "DONCHIAN_4H",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 93,
-        "PULLBACK_TREND": 70,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 82,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 55,
-          "slope": 15,
-          "directionality": 9.4,
-          "dailyDistance": 10,
-          "volatility": 3.4
-        },
-        "PULLBACK_TREND": {
-          "alignment": 30,
-          "proximityToSma20": 7.4,
-          "trendIntegrity": 12,
-          "volatility": 21
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 55,
-          "bandwidth": 25,
-          "lowDirectionality": 2.1
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 93,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 93, PULLBACK_TREND 70, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 82, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "BTC@2026-12-29T20:00:00.000Z",
-      "firstSeenAt": "2026-12-29T20:01:05.355Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "DONCHIAN_4H",
-        "outcome": "SELECTED",
-        "reason_code": "TREND_ALIGNED"
-      },
-      "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
-    },
-    {
-      "i": 1498,
-      "at": "2026-12-29T20:00:00.000Z",
-      "barOpenT": "2026-12-29T16:00:00.000Z",
-      "sym": "ETH",
-      "utcDay": "2026-12-29",
-      "utcHour": 20,
-      "dataStatus": "OK",
-      "context": {
-        "close": 1531.26,
-        "closeT": "2026-12-29T20:00:00.000Z",
-        "atrPct": 0.017761886152471325,
-        "atrRank100": 0.1,
-        "range20Pct": 0.06281754894661916,
-        "directionality20": 0.4328540640199395,
-        "ret20Pct": -0.02719083135331557,
-        "sma200Slope24Pct": -0.010059606258907006,
-        "closeOverSma200Pct": 0.0034082894908218364,
-        "sma20_4h": 1567.302999999999,
-        "closeOverSma20Pct": -0.022996829585599565,
-        "dailyCloseOverSma200Pct": -0.2265076675548452,
-        "dailySma50OverSma200Pct": -0.20074456539225138,
-        "rangePos20": 0.09834702151990883,
-        "edgeProximity20": 0.09834702151990883,
-        "utcDay": "2026-12-29",
-        "utcHour": 20,
-        "h4Bars": 1499,
-        "dailyBars": 1499,
-        "h4Stale": false,
-        "dailyStale": false,
-        "h4AsOf": "2026-12-29T20:00:00.000Z",
-        "dailyAsOf": "2026-12-29T00:00:00.000Z",
-        "trendAgreement": 3,
-        "trendDirection": -1,
-        "scores": {
-          "DONCHIAN_4H": 67,
-          "PULLBACK_TREND": 70,
-          "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 86,
-          "RANGE_FADE": 0
-        },
-        "chosenScore": 86,
-        "minScore": 65,
-        "nearTie": false,
-        "runnerUp": null
-      },
-      "strategy": "SQUEEZE_BREAKOUT",
-      "outcome": "SELECTED",
-      "chooserVersion": "chooser@2026-12-07-v3",
-      "scoringVersion": "chooser-scoring@2026-12-07-v2",
-      "scores": {
-        "DONCHIAN_4H": 67,
-        "PULLBACK_TREND": 70,
-        "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 86,
-        "RANGE_FADE": 0
-      },
-      "scoreDetails": {
-        "DONCHIAN_4H": {
-          "alignment": 41.3,
-          "slope": 6.9,
-          "directionality": 5,
-          "dailyDistance": 10,
-          "volatility": 4.3
-        },
-        "PULLBACK_TREND": {
-          "alignment": 22.5,
-          "proximityToSma20": 7.5,
-          "trendIntegrity": 15,
-          "volatility": 25
-        },
-        "FAILED_BREAKOUT_REVERSAL": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "lowDirectionality": 0,
-          "nearMean": 0,
-          "volatility": 0
-        },
-        "SQUEEZE_BREAKOUT": {
-          "compression": 55,
-          "bandwidth": 25,
-          "lowDirectionality": 5.9
-        },
-        "RANGE_FADE": {
-          "nonTrend": 0,
-          "flatSlope": 0,
-          "nearEdge": 0,
-          "nearMean": 0,
-          "volatility": 0
-        }
-      },
-      "chosenScore": 86,
-      "minScore": 65,
-      "nearTie": false,
-      "runnerUp": null,
-      "reason_code": "VOLATILITY_SQUEEZE",
-      "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 67, PULLBACK_TREND 70, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 86, RANGE_FADE 0 (min 65)",
-      "entryEvaluated": false,
-      "entryResult": null,
-      "entryCheckStatus": "HELD_POSITION",
-      "blockedBy": "POSITION",
-      "key": "ETH@2026-12-29T20:00:00.000Z",
-      "firstSeenAt": "2026-12-29T20:01:05.355Z",
-      "processedInRun": false,
-      "signalState": "HELD",
-      "catchUp": true,
-      "side": null,
-      "marketChoice": {
-        "strategy": "SQUEEZE_BREAKOUT",
-        "outcome": "SELECTED",
-        "reason_code": "VOLATILITY_SQUEEZE"
-      },
-      "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
-    },
-    {
-      "i": 1498,
       "at": "2026-12-30T00:00:00.000Z",
       "barOpenT": "2026-12-29T20:00:00.000Z",
       "sym": "BTC",
@@ -49035,7 +49051,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49150,7 +49166,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49265,7 +49281,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49380,7 +49396,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49501,7 +49517,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49616,7 +49632,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49737,7 +49753,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49852,7 +49868,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -49973,7 +49989,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50088,7 +50104,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50209,7 +50225,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50330,7 +50346,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50445,7 +50461,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50560,7 +50576,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50675,7 +50691,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50790,7 +50806,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -50905,7 +50921,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51026,7 +51042,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51141,7 +51157,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51262,7 +51278,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51383,7 +51399,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51498,7 +51514,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51613,7 +51629,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51728,7 +51744,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51843,7 +51859,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -51958,7 +51974,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52073,7 +52089,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52188,7 +52204,7 @@
         "reason_code": "PULLBACK_IN_TREND"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52303,7 +52319,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52418,7 +52434,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52533,7 +52549,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52648,7 +52664,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52769,7 +52785,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -52884,7 +52900,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -53005,7 +53021,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -53120,7 +53136,7 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -53228,8 +53244,8 @@
       "key": "BTC@2027-01-02T00:00:00.000Z",
       "firstSeenAt": "2027-01-02T00:00:59.766Z",
       "processedInRun": false,
-      "signalState": "PENDING",
-      "catchUp": false,
+      "signalState": "FILLED",
+      "catchUp": true,
       "side": "SHORT",
       "marketChoice": {
         "strategy": "DONCHIAN_4H",
@@ -53237,7 +53253,7 @@
         "reason_code": "TREND_ALIGNED"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
     },
     {
       "i": 1498,
@@ -53350,7 +53366,7 @@
       "firstSeenAt": "2027-01-02T00:00:59.766Z",
       "processedInRun": false,
       "signalState": "NO_SIGNAL",
-      "catchUp": false,
+      "catchUp": true,
       "side": null,
       "marketChoice": {
         "strategy": "SQUEEZE_BREAKOUT",
@@ -53358,12 +53374,238 @@
         "reason_code": "VOLATILITY_SQUEEZE"
       },
       "conflict": false,
-      "lastSeenAt": "2027-01-02T03:45:58.607Z"
+      "lastSeenAt": "2027-01-02T04:01:07.134Z"
+    },
+    {
+      "i": 1498,
+      "at": "2027-01-02T04:00:00.000Z",
+      "barOpenT": "2027-01-02T00:00:00.000Z",
+      "sym": "BTC",
+      "utcDay": "2027-01-02",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 47291.41,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.018443109246250953,
+        "atrRank100": 0.39,
+        "range20Pct": 0.09875197208118758,
+        "directionality20": 0.11807919163400012,
+        "ret20Pct": -0.011660553035609977,
+        "sma200Slope24Pct": -0.02677226517909259,
+        "closeOverSma200Pct": -0.030206456891197164,
+        "sma20_4h": 49169.61550000006,
+        "closeOverSma20Pct": -0.038198498826985006,
+        "dailyCloseOverSma200Pct": -0.30301929151903073,
+        "dailySma50OverSma200Pct": -0.21891013513986823,
+        "rangePos20": 0.05779294750456128,
+        "edgeProximity20": 0.05779294750456128,
+        "utcDay": "2027-01-02",
+        "utcHour": 4,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
+        "dailyAsOf": "2027-01-02T00:00:00.000Z",
+        "trendAgreement": 4,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 85,
+          "PULLBACK_TREND": 68,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 66,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 85,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "DONCHIAN_4H",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 85,
+        "PULLBACK_TREND": 68,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 66,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 55,
+          "slope": 15,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 30,
+          "proximityToSma20": 0,
+          "trendIntegrity": 13.5,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 25.7,
+          "bandwidth": 20.8,
+          "lowDirectionality": 20
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 85,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "TREND_ALIGNED",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": false,
+      "entryResult": null,
+      "entryCheckStatus": "HELD_POSITION",
+      "blockedBy": "POSITION",
+      "key": "BTC@2027-01-02T04:00:00.000Z",
+      "firstSeenAt": "2027-01-02T04:01:07.134Z",
+      "processedInRun": true,
+      "signalState": "HELD",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "DONCHIAN_4H",
+        "outcome": "SELECTED",
+        "reason_code": "TREND_ALIGNED"
+      }
+    },
+    {
+      "i": 1498,
+      "at": "2027-01-02T04:00:00.000Z",
+      "barOpenT": "2027-01-02T00:00:00.000Z",
+      "sym": "ETH",
+      "utcDay": "2027-01-02",
+      "utcHour": 4,
+      "dataStatus": "OK",
+      "context": {
+        "close": 1544.48,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.019905333763960604,
+        "atrRank100": 0.38,
+        "range20Pct": 0.08779653993577136,
+        "directionality20": 0.09833431946860637,
+        "ret20Pct": 0.008633413006282398,
+        "sma200Slope24Pct": -0.0072832428386131465,
+        "closeOverSma200Pct": 0.017496689881308702,
+        "sma20_4h": 1591.5439999999985,
+        "closeOverSma20Pct": -0.029571284237192685,
+        "dailyCloseOverSma200Pct": -0.23740129789057496,
+        "dailySma50OverSma200Pct": -0.21908029547773133,
+        "rangePos20": 0.14882005899705048,
+        "edgeProximity20": 0.14882005899705048,
+        "utcDay": "2027-01-02",
+        "utcHour": 4,
+        "h4Bars": 1499,
+        "dailyBars": 1499,
+        "h4Stale": false,
+        "dailyStale": false,
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
+        "dailyAsOf": "2027-01-02T00:00:00.000Z",
+        "trendAgreement": 3,
+        "trendDirection": -1,
+        "scores": {
+          "DONCHIAN_4H": 61,
+          "PULLBACK_TREND": 63,
+          "FAILED_BREAKOUT_REVERSAL": 0,
+          "SQUEEZE_BREAKOUT": 71,
+          "RANGE_FADE": 0
+        },
+        "chosenScore": 71,
+        "minScore": 65,
+        "nearTie": false,
+        "runnerUp": null
+      },
+      "strategy": "SQUEEZE_BREAKOUT",
+      "outcome": "SELECTED",
+      "chooserVersion": "chooser@2026-12-07-v3",
+      "scoringVersion": "chooser-scoring@2026-12-07-v2",
+      "scores": {
+        "DONCHIAN_4H": 61,
+        "PULLBACK_TREND": 63,
+        "FAILED_BREAKOUT_REVERSAL": 0,
+        "SQUEEZE_BREAKOUT": 71,
+        "RANGE_FADE": 0
+      },
+      "scoreDetails": {
+        "DONCHIAN_4H": {
+          "alignment": 41.3,
+          "slope": 4.7,
+          "directionality": 0,
+          "dailyDistance": 10,
+          "volatility": 5
+        },
+        "PULLBACK_TREND": {
+          "alignment": 22.5,
+          "proximityToSma20": 0.5,
+          "trendIntegrity": 15,
+          "volatility": 25
+        },
+        "FAILED_BREAKOUT_REVERSAL": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "lowDirectionality": 0,
+          "nearMean": 0,
+          "volatility": 0
+        },
+        "SQUEEZE_BREAKOUT": {
+          "compression": 26.9,
+          "bandwidth": 23.7,
+          "lowDirectionality": 20
+        },
+        "RANGE_FADE": {
+          "nonTrend": 0,
+          "flatSlope": 0,
+          "nearEdge": 0,
+          "nearMean": 0,
+          "volatility": 0
+        }
+      },
+      "chosenScore": 71,
+      "minScore": 65,
+      "nearTie": false,
+      "runnerUp": null,
+      "reason_code": "VOLATILITY_SQUEEZE",
+      "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
+      "entryEvaluated": true,
+      "entryResult": "NO_SIGNAL",
+      "entryCheckStatus": "EVALUATED",
+      "blockedBy": null,
+      "key": "ETH@2027-01-02T04:00:00.000Z",
+      "firstSeenAt": "2027-01-02T04:01:07.134Z",
+      "processedInRun": true,
+      "signalState": "NO_SIGNAL",
+      "catchUp": false,
+      "side": null,
+      "marketChoice": {
+        "strategy": "SQUEEZE_BREAKOUT",
+        "outcome": "SELECTED",
+        "reason_code": "VOLATILITY_SQUEEZE"
+      }
     }
   ],
   "catchUp": {
-    "observations": 406,
-    "count": 10,
+    "observations": 408,
+    "count": 11,
     "note": "An observation or fill whose timestamp is older than the latest completed 4H close was reconstructed by the closed-bar replay after its close. Reconstructed fills are catch-up simulations, not live fills."
   },
   "runMeta": {},
@@ -53371,67 +53613,67 @@
   "symbols": {
     "BTC": {
       "sym": "BTC",
-      "status": "PENDING",
+      "status": "HELD",
       "lastCandle": {
-        "closeT": "2027-01-02T00:00:00.000Z",
-        "close": 47381.01,
-        "asOf": "2027-01-01T20:00:00.000Z",
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "close": 47291.41,
+        "asOf": "2027-01-02T00:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2027-01-02T00:00:00.000Z",
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
         "dailyAsOf": "2027-01-02T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 0,
+        "d1AgeHours": 4,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 47381.01,
-        "closeT": "2027-01-02T00:00:00.000Z",
-        "atrPct": 0.018209792966795098,
-        "atrRank100": 0.36,
-        "range20Pct": 0.0841757066807988,
-        "directionality20": 0.22044486954142098,
-        "ret20Pct": -0.018556102677805608,
-        "sma200Slope24Pct": -0.026501020393813968,
-        "closeOverSma200Pct": -0.0296791852934134,
-        "sma20_4h": 49197.51300000005,
-        "closeOverSma20Pct": -0.03692265907831649,
+        "close": 47291.41,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.018443109246250953,
+        "atrRank100": 0.39,
+        "range20Pct": 0.09875197208118758,
+        "directionality20": 0.11807919163400012,
+        "ret20Pct": -0.011660553035609977,
+        "sma200Slope24Pct": -0.02677226517909259,
+        "closeOverSma200Pct": -0.030206456891197164,
+        "sma20_4h": 49169.61550000006,
+        "closeOverSma20Pct": -0.038198498826985006,
         "dailyCloseOverSma200Pct": -0.30301929151903073,
         "dailySma50OverSma200Pct": -0.21891013513986823,
-        "rangePos20": -0.08080825809298661,
-        "edgeProximity20": -0.08080825809298661,
+        "rangePos20": 0.05779294750456128,
+        "edgeProximity20": 0.05779294750456128,
         "utcDay": "2027-01-02",
-        "utcHour": 0,
+        "utcHour": 4,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2027-01-02T00:00:00.000Z",
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
         "dailyAsOf": "2027-01-02T00:00:00.000Z"
       },
       "decision": {
-        "key": "BTC@2027-01-02T00:00:00.000Z",
-        "at": "2027-01-02T00:00:00.000Z",
+        "key": "BTC@2027-01-02T04:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 69, RANGE_FADE 0 (min 65)",
-        "entryResult": "SHORT",
-        "entryEvaluated": true,
-        "entryCheckStatus": "EVALUATED",
-        "blockedBy": null,
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
+        "entryResult": null,
+        "entryEvaluated": false,
+        "entryCheckStatus": "HELD_POSITION",
+        "blockedBy": "POSITION",
         "dataStatus": "OK",
-        "side": "SHORT",
-        "signalState": "PENDING",
+        "side": null,
+        "signalState": "HELD",
         "catchUp": false,
         "chooserVersion": "chooser@2026-12-07-v3",
         "scoringVersion": "chooser-scoring@2026-12-07-v2",
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 69,
+          "PULLBACK_TREND": 68,
           "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 69,
+          "SQUEEZE_BREAKOUT": 66,
           "RANGE_FADE": 0
         },
         "chosenScore": 85,
@@ -53439,18 +53681,18 @@
         "nearTie": false
       },
       "latestObservation": {
-        "at": "2027-01-02T00:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 69, RANGE_FADE 0 (min 65)",
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 69,
+          "PULLBACK_TREND": 68,
           "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 69,
+          "SQUEEZE_BREAKOUT": 66,
           "RANGE_FADE": 0
         },
         "scoreDetails": {
@@ -53475,9 +53717,9 @@
             "volatility": 0
           },
           "SQUEEZE_BREAKOUT": {
-            "compression": 29.3,
-            "bandwidth": 23.1,
-            "lowDirectionality": 16.5
+            "compression": 25.7,
+            "bandwidth": 20.8,
+            "lowDirectionality": 20
           },
           "RANGE_FADE": {
             "nonTrend": 0,
@@ -53494,18 +53736,18 @@
         "selectionMode": "scored"
       },
       "marketChoiceNow": {
-        "at": "2027-01-02T00:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "DONCHIAN_4H",
         "outcome": "SELECTED",
         "reason_code": "TREND_ALIGNED",
-        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 69, RANGE_FADE 0 (min 65)",
+        "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 85,
-          "PULLBACK_TREND": 69,
+          "PULLBACK_TREND": 68,
           "FAILED_BREAKOUT_REVERSAL": 0,
-          "SQUEEZE_BREAKOUT": 69,
+          "SQUEEZE_BREAKOUT": 66,
           "RANGE_FADE": 0
         },
         "scoreDetails": {
@@ -53530,9 +53772,9 @@
             "volatility": 0
           },
           "SQUEEZE_BREAKOUT": {
-            "compression": 29.3,
-            "bandwidth": 23.1,
-            "lowDirectionality": 16.5
+            "compression": 25.7,
+            "bandwidth": 20.8,
+            "lowDirectionality": 20
           },
           "RANGE_FADE": {
             "nonTrend": 0,
@@ -53549,47 +53791,38 @@
         "selectionMode": "scored"
       },
       "entryCheck": {
-        "status": "EVALUATED",
-        "evaluated": true,
-        "result": "SHORT",
-        "blockedBy": null,
-        "note": "Chosen strategy was checked against its own entry rules."
+        "status": "HELD_POSITION",
+        "evaluated": false,
+        "result": null,
+        "blockedBy": "POSITION",
+        "note": "No new entry evaluated: a position is already open."
       },
-      "position": null,
-      "openTradeManagedBy": null,
-      "pending": {
+      "position": {
         "sym": "BTC",
         "side": "SHORT",
+        "entry": 47371.53,
+        "stop": 49528.53,
+        "mark": 47291.41,
+        "markAt": "2027-01-02T00:00:00.000Z",
         "strategy": "DONCHIAN_4H",
-        "signalAt": "2027-01-01T20:00:00.000Z",
-        "fillsAt": "2027-01-02T00:00:00.000Z"
+        "qty": 0.03372419,
+        "notionalUsd": 1597.57,
+        "riskUsd": 72.74,
+        "riskPct": 0.75,
+        "stopDistPct": 4.55,
+        "pctToStop": 4.73,
+        "unrealUsd": 2.7,
+        "unrealR": 0.04,
+        "openedAt": "2027-01-02T00:00:00.000Z",
+        "barsHeld": 0,
+        "holdHours": 4.02,
+        "mfeR": 0.45,
+        "maeR": -0.02,
+        "catchUpSimulation": true
       },
+      "openTradeManagedBy": "DONCHIAN_4H",
+      "pending": null,
       "recent": [
-        {
-          "key": "BTC@2026-12-31T20:00:00.000Z",
-          "at": "2026-12-31T20:00:00.000Z",
-          "strategy": "PULLBACK_TREND",
-          "outcome": "SELECTED",
-          "reason_code": "PULLBACK_IN_TREND",
-          "entryResult": "NO_SIGNAL",
-          "entryEvaluated": true,
-          "entryCheckStatus": "EVALUATED",
-          "blockedBy": null,
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "NO_SIGNAL",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 71,
-            "PULLBACK_TREND": 89,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 71,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 89,
-          "minScore": 65,
-          "nearTie": false
-        },
         {
           "key": "BTC@2027-01-01T00:00:00.000Z",
           "at": "2027-01-01T00:00:00.000Z",
@@ -53752,13 +53985,38 @@
           "blockedBy": null,
           "dataStatus": "OK",
           "side": "SHORT",
-          "signalState": "PENDING",
-          "catchUp": false,
+          "signalState": "FILLED",
+          "catchUp": true,
           "scores": {
             "DONCHIAN_4H": 85,
             "PULLBACK_TREND": 69,
             "FAILED_BREAKOUT_REVERSAL": 0,
             "SQUEEZE_BREAKOUT": 69,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 85,
+          "minScore": 65,
+          "nearTie": false
+        },
+        {
+          "key": "BTC@2027-01-02T04:00:00.000Z",
+          "at": "2027-01-02T04:00:00.000Z",
+          "strategy": "DONCHIAN_4H",
+          "outcome": "SELECTED",
+          "reason_code": "TREND_ALIGNED",
+          "entryResult": null,
+          "entryEvaluated": false,
+          "entryCheckStatus": "HELD_POSITION",
+          "blockedBy": "POSITION",
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "HELD",
+          "catchUp": false,
+          "scores": {
+            "DONCHIAN_4H": 85,
+            "PULLBACK_TREND": 68,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 66,
             "RANGE_FADE": 0
           },
           "chosenScore": 85,
@@ -53771,50 +54029,50 @@
       "sym": "ETH",
       "status": "NO_SIGNAL",
       "lastCandle": {
-        "closeT": "2027-01-02T00:00:00.000Z",
-        "close": 1550.28,
-        "asOf": "2027-01-01T20:00:00.000Z",
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "close": 1544.48,
+        "asOf": "2027-01-02T00:00:00.000Z",
         "h4Bars": 1499,
         "dailyBars": 1499,
-        "h4AsOf": "2027-01-02T00:00:00.000Z",
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
         "dailyAsOf": "2027-01-02T00:00:00.000Z",
         "h4AgeHours": 0,
-        "d1AgeHours": 0,
+        "d1AgeHours": 4,
         "h4Stale": false,
         "dailyStale": false
       },
       "context": {
-        "close": 1550.28,
-        "closeT": "2027-01-02T00:00:00.000Z",
-        "atrPct": 0.019970956039934543,
+        "close": 1544.48,
+        "closeT": "2027-01-02T04:00:00.000Z",
+        "atrPct": 0.019905333763960604,
         "atrRank100": 0.38,
-        "range20Pct": 0.0874680702840778,
-        "directionality20": 0.04167050473100061,
-        "ret20Pct": 0.003644838636584158,
-        "sma200Slope24Pct": -0.007204962381923252,
-        "closeOverSma200Pct": 0.020899369751303576,
-        "sma20_4h": 1590.8829999999984,
-        "closeOverSma20Pct": -0.02552230428007496,
+        "range20Pct": 0.08779653993577136,
+        "directionality20": 0.09833431946860637,
+        "ret20Pct": 0.008633413006282398,
+        "sma200Slope24Pct": -0.0072832428386131465,
+        "closeOverSma200Pct": 0.017496689881308702,
+        "sma20_4h": 1591.5439999999985,
+        "closeOverSma20Pct": -0.029571284237192685,
         "dailyCloseOverSma200Pct": -0.23740129789057496,
         "dailySma50OverSma200Pct": -0.21908029547773133,
-        "rangePos20": 0.19159292035398223,
-        "edgeProximity20": 0.19159292035398223,
+        "rangePos20": 0.14882005899705048,
+        "edgeProximity20": 0.14882005899705048,
         "utcDay": "2027-01-02",
-        "utcHour": 0,
+        "utcHour": 4,
         "h4Bars": 1499,
         "dailyBars": 1499,
         "h4Stale": false,
         "dailyStale": false,
-        "h4AsOf": "2027-01-02T00:00:00.000Z",
+        "h4AsOf": "2027-01-02T04:00:00.000Z",
         "dailyAsOf": "2027-01-02T00:00:00.000Z"
       },
       "decision": {
-        "key": "ETH@2027-01-02T00:00:00.000Z",
-        "at": "2027-01-02T00:00:00.000Z",
+        "key": "ETH@2027-01-02T04:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "SQUEEZE_BREAKOUT",
         "outcome": "SELECTED",
         "reason_code": "VOLATILITY_SQUEEZE",
-        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65); near tie with PULLBACK_TREND 67",
+        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
         "entryResult": "NO_SIGNAL",
         "entryEvaluated": true,
         "entryCheckStatus": "EVALUATED",
@@ -53827,26 +54085,26 @@
         "scoringVersion": "chooser-scoring@2026-12-07-v2",
         "scores": {
           "DONCHIAN_4H": 61,
-          "PULLBACK_TREND": 67,
+          "PULLBACK_TREND": 63,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 71,
           "RANGE_FADE": 0
         },
         "chosenScore": 71,
         "minScore": 65,
-        "nearTie": true
+        "nearTie": false
       },
       "latestObservation": {
-        "at": "2027-01-02T00:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "SQUEEZE_BREAKOUT",
         "outcome": "SELECTED",
         "reason_code": "VOLATILITY_SQUEEZE",
-        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65); near tie with PULLBACK_TREND 67",
+        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 61,
-          "PULLBACK_TREND": 67,
+          "PULLBACK_TREND": 63,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 71,
           "RANGE_FADE": 0
@@ -53854,15 +54112,15 @@
         "scoreDetails": {
           "DONCHIAN_4H": {
             "alignment": 41.3,
-            "slope": 4.6,
+            "slope": 4.7,
             "directionality": 0,
             "dailyDistance": 10,
             "volatility": 5
           },
           "PULLBACK_TREND": {
             "alignment": 22.5,
-            "proximityToSma20": 4.8,
-            "trendIntegrity": 14.9,
+            "proximityToSma20": 0.5,
+            "trendIntegrity": 15,
             "volatility": 25
           },
           "FAILED_BREAKOUT_REVERSAL": {
@@ -53874,7 +54132,7 @@
           },
           "SQUEEZE_BREAKOUT": {
             "compression": 26.9,
-            "bandwidth": 23.8,
+            "bandwidth": 23.7,
             "lowDirectionality": 20
           },
           "RANGE_FADE": {
@@ -53887,24 +54145,21 @@
         },
         "chosenScore": 71,
         "minScore": 65,
-        "nearTie": true,
-        "runnerUp": {
-          "strategy": "PULLBACK_TREND",
-          "score": 67
-        },
+        "nearTie": false,
+        "runnerUp": null,
         "selectionMode": "scored"
       },
       "marketChoiceNow": {
-        "at": "2027-01-02T00:00:00.000Z",
+        "at": "2027-01-02T04:00:00.000Z",
         "strategy": "SQUEEZE_BREAKOUT",
         "outcome": "SELECTED",
         "reason_code": "VOLATILITY_SQUEEZE",
-        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65); near tie with PULLBACK_TREND 67",
+        "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
         "dataStatus": "OK",
         "catchUp": false,
         "scores": {
           "DONCHIAN_4H": 61,
-          "PULLBACK_TREND": 67,
+          "PULLBACK_TREND": 63,
           "FAILED_BREAKOUT_REVERSAL": 0,
           "SQUEEZE_BREAKOUT": 71,
           "RANGE_FADE": 0
@@ -53912,15 +54167,15 @@
         "scoreDetails": {
           "DONCHIAN_4H": {
             "alignment": 41.3,
-            "slope": 4.6,
+            "slope": 4.7,
             "directionality": 0,
             "dailyDistance": 10,
             "volatility": 5
           },
           "PULLBACK_TREND": {
             "alignment": 22.5,
-            "proximityToSma20": 4.8,
-            "trendIntegrity": 14.9,
+            "proximityToSma20": 0.5,
+            "trendIntegrity": 15,
             "volatility": 25
           },
           "FAILED_BREAKOUT_REVERSAL": {
@@ -53932,7 +54187,7 @@
           },
           "SQUEEZE_BREAKOUT": {
             "compression": 26.9,
-            "bandwidth": 23.8,
+            "bandwidth": 23.7,
             "lowDirectionality": 20
           },
           "RANGE_FADE": {
@@ -53945,11 +54200,8 @@
         },
         "chosenScore": 71,
         "minScore": 65,
-        "nearTie": true,
-        "runnerUp": {
-          "strategy": "PULLBACK_TREND",
-          "score": 67
-        },
+        "nearTie": false,
+        "runnerUp": null,
         "selectionMode": "scored"
       },
       "entryCheck": {
@@ -53963,31 +54215,6 @@
       "openTradeManagedBy": null,
       "pending": null,
       "recent": [
-        {
-          "key": "ETH@2026-12-31T20:00:00.000Z",
-          "at": "2026-12-31T20:00:00.000Z",
-          "strategy": "PULLBACK_TREND",
-          "outcome": "SELECTED",
-          "reason_code": "PULLBACK_IN_TREND",
-          "entryResult": "NO_SIGNAL",
-          "entryEvaluated": true,
-          "entryCheckStatus": "EVALUATED",
-          "blockedBy": null,
-          "dataStatus": "OK",
-          "side": null,
-          "signalState": "NO_SIGNAL",
-          "catchUp": true,
-          "scores": {
-            "DONCHIAN_4H": 70,
-            "PULLBACK_TREND": 80,
-            "FAILED_BREAKOUT_REVERSAL": 0,
-            "SQUEEZE_BREAKOUT": 62,
-            "RANGE_FADE": 0
-          },
-          "chosenScore": 80,
-          "minScore": 65,
-          "nearTie": false
-        },
         {
           "key": "ETH@2027-01-01T00:00:00.000Z",
           "at": "2027-01-01T00:00:00.000Z",
@@ -54151,7 +54378,7 @@
           "dataStatus": "OK",
           "side": null,
           "signalState": "NO_SIGNAL",
-          "catchUp": false,
+          "catchUp": true,
           "scores": {
             "DONCHIAN_4H": 61,
             "PULLBACK_TREND": 67,
@@ -54162,24 +54389,49 @@
           "chosenScore": 71,
           "minScore": 65,
           "nearTie": true
+        },
+        {
+          "key": "ETH@2027-01-02T04:00:00.000Z",
+          "at": "2027-01-02T04:00:00.000Z",
+          "strategy": "SQUEEZE_BREAKOUT",
+          "outcome": "SELECTED",
+          "reason_code": "VOLATILITY_SQUEEZE",
+          "entryResult": "NO_SIGNAL",
+          "entryEvaluated": true,
+          "entryCheckStatus": "EVALUATED",
+          "blockedBy": null,
+          "dataStatus": "OK",
+          "side": null,
+          "signalState": "NO_SIGNAL",
+          "catchUp": false,
+          "scores": {
+            "DONCHIAN_4H": 61,
+            "PULLBACK_TREND": 63,
+            "FAILED_BREAKOUT_REVERSAL": 0,
+            "SQUEEZE_BREAKOUT": 71,
+            "RANGE_FADE": 0
+          },
+          "chosenScore": 71,
+          "minScore": 65,
+          "nearTie": false
         }
       ]
     }
   },
   "lastObservations": {
     "BTC": {
-      "at": "2027-01-02T00:00:00.000Z",
+      "at": "2027-01-02T04:00:00.000Z",
       "strategy": "DONCHIAN_4H",
       "outcome": "SELECTED",
       "reason_code": "TREND_ALIGNED",
-      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 69, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 69, RANGE_FADE 0 (min 65)",
+      "reason": "trend-following breakout regime is the best match: DONCHIAN_4H 85, PULLBACK_TREND 68, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 66, RANGE_FADE 0 (min 65)",
       "dataStatus": "OK",
       "catchUp": false,
       "scores": {
         "DONCHIAN_4H": 85,
-        "PULLBACK_TREND": 69,
+        "PULLBACK_TREND": 68,
         "FAILED_BREAKOUT_REVERSAL": 0,
-        "SQUEEZE_BREAKOUT": 69,
+        "SQUEEZE_BREAKOUT": 66,
         "RANGE_FADE": 0
       },
       "scoreDetails": {
@@ -54204,9 +54456,9 @@
           "volatility": 0
         },
         "SQUEEZE_BREAKOUT": {
-          "compression": 29.3,
-          "bandwidth": 23.1,
-          "lowDirectionality": 16.5
+          "compression": 25.7,
+          "bandwidth": 20.8,
+          "lowDirectionality": 20
         },
         "RANGE_FADE": {
           "nonTrend": 0,
@@ -54223,16 +54475,16 @@
       "selectionMode": "scored"
     },
     "ETH": {
-      "at": "2027-01-02T00:00:00.000Z",
+      "at": "2027-01-02T04:00:00.000Z",
       "strategy": "SQUEEZE_BREAKOUT",
       "outcome": "SELECTED",
       "reason_code": "VOLATILITY_SQUEEZE",
-      "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 67, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65); near tie with PULLBACK_TREND 67",
+      "reason": "volatility compression before a breakout is the best match: DONCHIAN_4H 61, PULLBACK_TREND 63, FAILED_BREAKOUT_REVERSAL 0, SQUEEZE_BREAKOUT 71, RANGE_FADE 0 (min 65)",
       "dataStatus": "OK",
       "catchUp": false,
       "scores": {
         "DONCHIAN_4H": 61,
-        "PULLBACK_TREND": 67,
+        "PULLBACK_TREND": 63,
         "FAILED_BREAKOUT_REVERSAL": 0,
         "SQUEEZE_BREAKOUT": 71,
         "RANGE_FADE": 0
@@ -54240,15 +54492,15 @@
       "scoreDetails": {
         "DONCHIAN_4H": {
           "alignment": 41.3,
-          "slope": 4.6,
+          "slope": 4.7,
           "directionality": 0,
           "dailyDistance": 10,
           "volatility": 5
         },
         "PULLBACK_TREND": {
           "alignment": 22.5,
-          "proximityToSma20": 4.8,
-          "trendIntegrity": 14.9,
+          "proximityToSma20": 0.5,
+          "trendIntegrity": 15,
           "volatility": 25
         },
         "FAILED_BREAKOUT_REVERSAL": {
@@ -54260,7 +54512,7 @@
         },
         "SQUEEZE_BREAKOUT": {
           "compression": 26.9,
-          "bandwidth": 23.8,
+          "bandwidth": 23.7,
           "lowDirectionality": 20
         },
         "RANGE_FADE": {
@@ -54273,11 +54525,8 @@
       },
       "chosenScore": 71,
       "minScore": 65,
-      "nearTie": true,
-      "runnerUp": {
-        "strategy": "PULLBACK_TREND",
-        "score": 67
-      },
+      "nearTie": false,
+      "runnerUp": null,
       "selectionMode": "scored"
     }
   }

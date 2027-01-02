@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: PROSPECTIVE FORWARD PAPER COMPARISON - v3 frozen vs v4-runner-up experiment - NOT LIVE TRADING
-Generated: 2027-01-02T03:46:01.600Z
+Generated: 2027-01-02T04:01:08.162Z
 Pre-registration: `analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md`
 First eligible prospective decision close: **2026-12-21T00:00:00.000Z** (bar open 2026-12-20T20:00:00.000Z)
 Matched accounts: frozen v3 shadow comparison (not production) vs v4 runner-up experimental paper; both flat $10000.
@@ -23,15 +23,15 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | ETH signal days | 2 (16.67%) | 2 (16.67%) |
 | Both symbols same day | 1 (8.33%) | 1 (8.33%) |
 | Signals total (first-choice / runner-up) | 4 (4 / 0) | 4 (4 / 0) |
-| Fills total (first-choice / runner-up) | 3 (3 / 0) | 3 (3 / 0) |
-| Closed trades / open / pending | 3 / 0 / 1 | 3 / 0 / 1 |
+| Fills total (first-choice / runner-up) | 4 (4 / 0) | 4 (4 / 0) |
+| Closed trades / open / pending | 3 / 1 / 0 | 3 / 1 / 0 |
 | Longest dry spell (full days) | 5 days | 5 days |
 | 5-day dry windows | 1/8 (12.5%) | 1/8 (12.5%) |
 | 10-day dry windows | 0/3 (0%) | 0/3 (0%) |
 | Net realized P&L after costs | -$231.98 (-2.32%) | -$231.98 (-2.32%) |
-| Net MTM P&L after costs | -$231.98 (-2.32%) | -$231.98 (-2.32%) |
+| Net MTM P&L after costs | -$229.25 (-2.29%) | -$229.25 (-2.29%) |
 | Max drawdown | -2.32% | -2.32% |
-| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 4 / 108 / 0 / 34 / 0 | 4 / 108 / 0 / 34 / 0 |
+| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 4 / 109 / 0 / 35 / 0 | 4 / 109 / 0 / 35 / 0 |
 | Stale/missed-data run events | 0 | 0 |
 | Failed run events | 0 | 0 |
 | Incomplete expected UTC days | 0 | 0 |
@@ -44,7 +44,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 ## Data quality / missed data vs genuine no-signal
 
-- Run status counts: `{"OK":1115}`
+- Run status counts: `{"OK":1116}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - v3 incomplete expected full UTC days: none
