@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING
-Generated: 2027-01-02T15:46:02.753Z
+Generated: 2027-01-02T16:00:59.447Z
 Pre-registration: `analysis/STRATEGY_LAB.md`
 First eligible prospective decision close: **2026-12-29T16:00:00.000Z** (bar open 2026-12-29T12:00:00.000Z)
 Five separate accounts start flat at $10000.
@@ -14,7 +14,7 @@ Review checkpoints — observation: **2027-03-29T16:00:00.000Z**; primary: **202
 
 | Sleeve | Status | Fired signals (exec/blocked) | Closed/Open/Pending | Win % | Exp. R | Net realized P&L | Max DD | Sample |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| DONCHIAN_4H | OK | 1 (1/0) | 0/1/0 | — | — | +$0.00 | -0.13% | insufficient |
+| DONCHIAN_4H | OK | 2 (2/0) | 0/1/1 | — | — | +$0.00 | -0.13% | insufficient |
 | PULLBACK_TREND | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
 | FAILED_BREAKOUT_REVERSAL | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
 | SQUEEZE_BREAKOUT | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
@@ -42,7 +42,7 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 | Sleeve | Full UTC days | Fired day rate | Executable day rate | Exec signals | Blocked signals | Closed trades | Exp. R | Total R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| DONCHIAN_4H | 3 | 0% | 0% | 1 | 0 | 0 | — | 0 |
+| DONCHIAN_4H | 3 | 0% | 0% | 2 | 0 | 0 | — | 0 |
 | PULLBACK_TREND | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
 | FAILED_BREAKOUT_REVERSAL | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
 | SQUEEZE_BREAKOUT | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
@@ -50,7 +50,7 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 ## Data quality
 
-- Run status counts: `{"OK":399}`
+- Run status counts: `{"OK":400}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - Incomplete expected full UTC days are tracked per sleeve in `data/strategy_lab/lab.json`; missing/NO_DATA observations are never counted as market NO_SIGNAL.

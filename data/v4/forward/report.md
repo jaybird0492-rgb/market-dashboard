@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: PROSPECTIVE FORWARD PAPER COMPARISON - v3 frozen vs v4-runner-up experiment - NOT LIVE TRADING
-Generated: 2027-01-02T15:46:02.506Z
+Generated: 2027-01-02T16:00:59.213Z
 Pre-registration: `analysis/STRATEGY_CHOOSER_V4_RUNNER_UP.md`
 First eligible prospective decision close: **2026-12-21T00:00:00.000Z** (bar open 2026-12-20T20:00:00.000Z)
 Matched accounts: frozen v3 shadow comparison (not production) vs v4 runner-up experimental paper; both flat $10000.
@@ -22,16 +22,16 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 | BTC signal days | 1 (8.33%) | 1 (8.33%) |
 | ETH signal days | 2 (16.67%) | 2 (16.67%) |
 | Both symbols same day | 1 (8.33%) | 1 (8.33%) |
-| Signals total (first-choice / runner-up) | 4 (4 / 0) | 4 (4 / 0) |
+| Signals total (first-choice / runner-up) | 5 (5 / 0) | 5 (5 / 0) |
 | Fills total (first-choice / runner-up) | 4 (4 / 0) | 4 (4 / 0) |
-| Closed trades / open / pending | 3 / 1 / 0 | 3 / 1 / 0 |
+| Closed trades / open / pending | 3 / 1 / 1 | 3 / 1 / 1 |
 | Longest dry spell (full days) | 5 days | 5 days |
 | 5-day dry windows | 1/8 (12.5%) | 1/8 (12.5%) |
 | 10-day dry windows | 0/3 (0%) | 0/3 (0%) |
 | Net realized P&L after costs | -$231.98 (-2.32%) | -$231.98 (-2.32%) |
-| Net MTM P&L after costs | -$225.25 (-2.25%) | -$225.25 (-2.25%) |
+| Net MTM P&L after costs | -$216.95 (-2.17%) | -$216.95 (-2.17%) |
 | Max drawdown | -2.32% | -2.32% |
-| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 4 / 111 / 0 / 37 / 0 | 4 / 111 / 0 / 37 / 0 |
+| Observed: signals / evaluated NO_SIGNAL / NO_TRADE / held / NO_DATA | 5 / 111 / 0 / 38 / 0 | 5 / 111 / 0 / 38 / 0 |
 | Stale/missed-data run events | 0 | 0 |
 | Failed run events | 0 | 0 |
 | Incomplete expected UTC days | 0 | 0 |
@@ -44,7 +44,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 ## Data quality / missed data vs genuine no-signal
 
-- Run status counts: `{"OK":1166}`
+- Run status counts: `{"OK":1167}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - v3 incomplete expected full UTC days: none
@@ -73,7 +73,7 @@ Review checkpoints: 6 months **2027-06-21T00:00:00.000Z**; final 12 months **202
 
 ## Forward fallback entries and displacement
 
-- v4 runner-up signals: **0**; runner-up fills: **0**; first-choice signals: **4**.
+- v4 runner-up signals: **0**; runner-up fills: **0**; first-choice signals: **5**.
 - Fallback trades that displaced later v3 entries inside their holding windows: **0**; displaced v3 entries: **0** (v3 R 0, $0).
 
 ## Files
