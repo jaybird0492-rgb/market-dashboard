@@ -2,7 +2,7 @@
 
 Status: **OK**
 Label: STRATEGY LAB - FIVE INDEPENDENT PAPER SLEEVE ACCOUNTS - DIAGNOSTIC ONLY - NOT LIVE TRADING
-Generated: 2027-01-01T23:45:59.335Z
+Generated: 2027-01-02T00:01:01.446Z
 Pre-registration: `analysis/STRATEGY_LAB.md`
 First eligible prospective decision close: **2026-12-29T16:00:00.000Z** (bar open 2026-12-29T12:00:00.000Z)
 Five separate accounts start flat at $10000.
@@ -14,7 +14,7 @@ Review checkpoints — observation: **2027-03-29T16:00:00.000Z**; primary: **202
 
 | Sleeve | Status | Fired signals (exec/blocked) | Closed/Open/Pending | Win % | Exp. R | Net realized P&L | Max DD | Sample |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| DONCHIAN_4H | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
+| DONCHIAN_4H | OK | 1 (1/0) | 0/0/1 | — | — | +$0.00 | 0% | insufficient |
 | PULLBACK_TREND | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
 | FAILED_BREAKOUT_REVERSAL | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
 | SQUEEZE_BREAKOUT | OK | 0 (0/0) | 0/0/0 | — | — | +$0.00 | 0% | insufficient |
@@ -35,14 +35,14 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 ## Signal coverage (diagnostic)
 
 - Common full UTC days: **3**; days with any fired signal: **0** (0%); executable-only: **0** (0%).
-- Sleeves with any signal: none; with closed trades: none.
+- Sleeves with any signal: DONCHIAN_4H; with closed trades: none.
 - Diagnostic union across independent sleeve accounts only; not a combined portfolio, allocation recommendation, or claim that all five sleeves should trade simultaneously.
 
 ## Per-sleeve day coverage and samples
 
 | Sleeve | Full UTC days | Fired day rate | Executable day rate | Exec signals | Blocked signals | Closed trades | Exp. R | Total R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| DONCHIAN_4H | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
+| DONCHIAN_4H | 3 | 0% | 0% | 1 | 0 | 0 | — | 0 |
 | PULLBACK_TREND | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
 | FAILED_BREAKOUT_REVERSAL | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
 | SQUEEZE_BREAKOUT | 3 | 0% | 0% | 0 | 0 | 0 | — | 0 |
@@ -50,7 +50,7 @@ Blocked outcomes use the same frozen entry/exit/cost rules from the next open bu
 
 ## Data quality
 
-- Run status counts: `{"OK":331}`
+- Run status counts: `{"OK":332}`
 - Stale/missed-data run events: **0**; failed runs: **0**; combined non-market runs: **0**.
 - Last stale/missed-data run: none; last failed run: none.
 - Incomplete expected full UTC days are tracked per sleeve in `data/strategy_lab/lab.json`; missing/NO_DATA observations are never counted as market NO_SIGNAL.
