@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Signals &amp; P/L - paper dashboard</title>
+<link rel="stylesheet" href="styles.css?v=20270102signals">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <span class="badge paper">Paper only &middot; read-only</span>
+      <h1>Live Signals &amp; P/L</h1>
+      <div class="sub" id="built">Loading published paper signals&hellip;</div>
+    </div>
+    <div style="text-align:right">
+      <span class="badge" id="dataBadge">LOADING</span>
+      <div class="sub" id="refreshed"></div>
+      <div style="margin-top:7px">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <a class="btn alt" href="index.html">Dashboard</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="tabs" aria-label="Dashboard sections">
+    <a href="index.html">Dashboard</a>
+    <a class="active" href="live-signals.html" aria-current="page">Live Signals &amp; P/L</a>
+    <a href="history.html">Accounts &amp; history</a>
+    <a href="preview.html">Chart preview</a>
+  </nav>
+  <div class="note" id="topNote">
+    <b>Paper only &mdash; not live trading.</b> "Live" here means the latest published paper state, refreshed automatically every 60 seconds.
+    Open P/L uses the latest published mark; closed P/L is realized. The Strategy Lab sleeves, V4 comparison and production chooser are shown separately and are not a combined portfolio.
+  </div>
+  <div id="pageErrors"></div>
+  <section class="card signal-section" id="strategyLabSignals"></section>
+  <section class="card signal-section v4card" id="v4Signals"></section>
+  <section class="card signal-section" id="chooserSignals"></section>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const URLS = {
+    strategyLab: 'data/strategy_lab.json',
+    v4: 'data/v4_forward.json',
+    chooser: 'data/chooser.json',
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-');
+  const money = (v) => (Number.isFinite(v) ? '$' + fmt(v, 2) : '-');
+  const price = (v) => {
+    if (!Number.isFinite(v)) return '-';
+    return '$' + fmt(v, Math.abs(v) >= 1000 ? 2 : 4);
+  };
+  const signed = (v, d = 2) => (Number.isFinite(v) ? (v > 0 ? '+' : '') + fmt(v, d) : '-');
+  const signedR = (v) => (Number.isFinite(v) ? signed(v, 2) + 'R' : '-');
+  const signedMoney = (v) => {
+    if (!Number.isFinite(v)) return '-';
+    if (v > 0) return '+$' + fmt(Math.abs(v), 2);
+    if (v < 0) return '-$' + fmt(Math.abs(v), 2);
+    return '$0.00';
+  };
+  const pnlClass = (v) => (!Number.isFinite(v) || v === 0 ? 'muted' : v > 0 ? 'pnl-pos' : 'pnl-neg');
+  const pnlHtml = (v, d = 2) => '<span class="' + pnlClass(v) + '">' + esc(signedMoney(v)) + '</span>';
+  const rHtml = (v) => '<span class="' + pnlClass(v) + '">' + esc(signedR(v)) + '</span>';
+  const shortTime = (t) => {
+    const ms = Date.parse(t);
+    return Number.isFinite(ms) ? new Date(ms).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '-';
+  };
+  const timeAgo = (ms) => {
+    if (!Number.isFinite(ms)) return '-';
+    const min = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (min < 1) return 'just now';
+    if (min < 60) return min + ' min ago';
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    return h + 'h ' + m + 'm ago';
+  };
+  const statusClass = (s) => {
+    const v = String(s || '').toUpperCase();
+    if (v === 'OK' || v === 'FILLED' || v === 'OPEN' || v === 'EVALUATED') return 'ok';
+    if (v === 'WAITING_FOR_START' || v === 'PENDING') return 'stale';
+    if (v === 'FAILED' || v === 'STALE_DATA' || v === 'UNAVAILABLE') return 'bad';
+    return 'stale';
+  };
+  const statusLabel = (s) => String(s || 'UNAVAILABLE').replace(/_/g, ' ');
+  const sideTag = (side) => {
+    const v = String(side || '').toUpperCase();
+    const cls = v === 'LONG' ? 'LONG' : v === 'SHORT' ? 'SHORT' : 'NO_TRADE';
+    return '<span class="status ' + cls + '">' + esc(v || '-') + '</span>';
+  };
+  const dirLabel = (s) => {
+    const v = String(s || '').toUpperCase();
+    if (v === 'LONG' || v === 'SHORT') return sideTag(v);
+    if (v === 'NO_SIGNAL') return '<span class="muted">NO SIGNAL</span>';
+    if (!v) return '<span class="muted">-</span>';
+    return esc(v.replace(/_/g, ' '));
+  };
+  const word = (s) => String(s || '').replace(/_/g, ' ');
+  const table = (headers, rows, emptyText, extraClass = '') => {
+    if (!rows.length) return '<div class="empty">' + emptyText + '</div>';
+    return '<div class="scroll sigscroll"><table class="entrytable sigtable ' + extraClass + '"><thead><tr>' +
+      headers.map((h) => '<th>' + esc(h) + '</th>').join('') +
+      '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  };
+  const stats = (items) => '<div class="labstats sigstats">' + items.map((it) =>
+    '<div class="labstat"><div class="k">' + esc(it.k) + '</div><div class="v">' + (it.html || esc(it.v)) +
+    '</div><div class="s">' + (it.sHtml || esc(it.s || '')) + '</div></div>'
+  ).join('') + '</div>';
+  const sectionHead = (title, badgeHtml, status, meta) =>
+    '<div class="sighead"><div><h2>' + title + ' ' + badgeHtml + '</h2>' +
+    '<div class="fine">' + meta + '</div></div>' +
+    (status ? '<span class="status ' + statusClass(status) + '">' + esc(statusLabel(status)) + '</span>' : '') +
+    '</div>';
+
+  const state = {
+    data: {},
+    errors: {},
+    loading: true,
+    lastAttempt: null,
+    lastGood: null,
+  };
+
+  async function fetchJson(url) {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(url + ' -> HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function load() {
+    state.lastAttempt = Date.now();
+    const entries = Object.entries(URLS);
+    const results = await Promise.allSettled(entries.map(([, url]) => fetchJson(url)));
+    const errors = {};
+    let ok = 0;
+    results.forEach((r, i) => {
+      const key = entries[i][0];
+      if (r.status === 'fulfilled' && r.value) {
+        state.data[key] = r.value;
+        ok++;
+      } else {
+        errors[key] = r.reason && r.reason.message ? r.reason.message : 'unavailable';
+      }
+    });
+    state.errors = errors;
+    state.loading = false;
+    if (ok) state.lastGood = Date.now();
+    render();
+  }
+
+  function renderHeader() {
+    const lab = state.data.strategyLab;
+    const v4 = state.data.v4;
+    const ch = state.data.chooser;
+    const times = [
+      lab && Date.parse(lab.generatedAt),
+      v4 && Date.parse(v4.generatedAt),
+      ch && Date.parse(ch.updatedAt),
+    ].filter(Number.isFinite);
+    const latest = times.length ? Math.max(...times) : NaN;
+    $('built').textContent = Number.isFinite(latest)
+      ? 'Latest published data: ' + shortTime(latest) + ' (' + timeAgo(latest) + ')'
+      : 'Loading published paper signals...';
+
+    const errKeys = Object.keys(state.errors || {});
+    let badge = 'badge';
+    let text = 'UNAVAILABLE';
+    let cls = 'bad';
+    if (latest && !errKeys.length) {
+      const badStatus = [lab && lab.status, v4 && v4.status, ch && ch.status]
+        .some((s) => s && !['OK', 'WAITING_FOR_START'].includes(String(s).toUpperCase()));
+      badge = 'badge ' + (badStatus ? 'stale' : 'ok');
+      text = badStatus ? 'ATTENTION' : 'OK';
+      cls = badStatus ? 'stale' : 'ok';
+    } else if (latest) {
+      badge = 'badge stale';
+      text = 'PARTIAL';
+      cls = 'stale';
+    }
+    const el = $('dataBadge');
+    el.className = badge;
+    el.textContent = text;
+    $('refreshed').textContent = state.lastAttempt
+      ? (errKeys.length
+        ? 'Refresh problem at ' + shortTime(new Date(state.lastAttempt).toISOString()) + ' - showing last good data'
+        : 'Refreshed ' + shortTime(new Date(state.lastAttempt).toISOString()) + ' - auto-refresh 60 s')
+      : '';
+
+    const errBox = $('pageErrors');
+    if (errKeys.length) {
+      const detail = errKeys.map((k) => k + ': ' + state.errors[k]).join('; ');
+      errBox.innerHTML = '<div class="note warn"><b>Refresh problem:</b> ' + esc(detail) +
+        '. Showing the last good published data where available.</div>';
+    } else {
+      errBox.innerHTML = '';
+    }
+    return { latest, errKeys, cls };
+  }
+
+  function renderStrategyLab() {
+    const el = $('strategyLabSignals');
+    const data = state.data.strategyLab;
+    if (!data) {
+      el.innerHTML = sectionHead('Strategy Lab - five independent paper sleeves',
+        '<span class="badge labtest">DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING</span>', 'UNAVAILABLE',
+        'Five separate $10,000 diagnostic accounts on BTC/ETH.') +
+        '<div class="empty">Strategy Lab data has not been published yet. ' +
+        esc(state.errors.strategyLab || 'Waiting for the first workflow export.') + '</div>';
+      return;
+    }
+    const start = data.start || {};
+    const summary = data.summary || {};
+    const sleeves = Array.isArray(data.sleeves) ? data.sleeves : [];
+    const signals = (Array.isArray(data.recentSignals) ? data.recentSignals : [])
+      .slice()
+      .sort((a, b) => (Date.parse(b && b.at) || 0) - (Date.parse(a && a.at) || 0));
+    const status = data.status || 'UNAVAILABLE';
+    const n0 = (v) => (Number.isFinite(v) ? v : 0);
+
+    const openRows = [];
+    for (const a of sleeves) {
+      for (const p of (Array.isArray(a.open) ? a.open : [])) {
+        openRows.push({ a, p });
+      }
+    }
+    const openTable = table(
+      ['Sleeve', 'Symbol', 'Side', 'Opened', 'Entry', 'Stop', 'Current mark', 'P/L ($)', 'P/L (R)'],
+      openRows.map(({ a, p }) => '<tr>' +
+        '<td data-label="Sleeve"><b>' + esc(a.accountId || a.sleeve || '-') + '</b><div class="fine">' + esc(a.name || '') + '</div></td>' +
+        '<td data-label="Symbol"><b>' + esc(p.sym || '-') + '</b></td>' +
+        '<td data-label="Side">' + sideTag(p.side) + '</td>' +
+        '<td data-label="Opened" class="n">' + esc(shortTime(p.openedAt)) + '</td>' +
+        '<td data-label="Entry" class="n">' + esc(price(p.entry)) + '</td>' +
+        '<td data-label="Stop" class="n">' + esc(price(p.stop)) + '</td>' +
+        '<td data-label="Current mark" class="n">' + esc(price(p.mark)) + '</td>' +
+        '<td data-label="P/L ($)" class="n">' + pnlHtml(p.unrealPnlUsd) + '</td>' +
+        '<td data-label="P/L (R)" class="n">' + rHtml(p.unrealR) + '</td>' +
+        '</tr>'),
+      'No sleeve currently holds an open paper position. Open signals and their mark-to-market P/L appear here as soon as a sleeve fills.'
+    );
+
+    const signalTable = table(
+      ['Close', 'Sleeve', 'Symbol', 'Signal', 'Type / fill', 'Outcome', 'P/L ($)', 'P/L (R)'],
+      signals.map((sig) => {
+        const blocked = sig.hypothetical === true || !!sig.blockedBy;
+        const type = blocked
+          ? '<span class="labtag blocked">HYPOTHETICAL / BLOCKED</span>'
+          : '<span class="labtag exec">EXECUTABLE</span>';
+        const outcome = [
+          word(sig.outcomeStatus || ''),
+          sig.exitReason ? word(sig.exitReason) : '',
+        ].filter(Boolean).join(' / ') || '-';
+        return '<tr' + (blocked ? ' class="labblockedrow"' : '') + '>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(sig.at)) + '</td>' +
+          '<td data-label="Sleeve"><b>' + esc(sig.sleeve || sig.accountId || '-') + '</b></td>' +
+          '<td data-label="Symbol"><b>' + esc(sig.sym || '-') + '</b></td>' +
+          '<td data-label="Signal">' + dirLabel(sig.direction) + '</td>' +
+          '<td data-label="Type / fill">' + type + '<div class="fine">' + esc(word(sig.fillStatus || '-')) + '</div></td>' +
+          '<td data-label="Outcome">' + esc(outcome) + '</td>' +
+          '<td data-label="P/L ($)" class="n">' + pnlHtml(sig.outcomePnlUsd) + '</td>' +
+          '<td data-label="P/L (R)" class="n">' + rHtml(sig.outcomeR) + '</td>' +
+          '</tr>';
+      }),
+      'No sleeve signals have fired yet. A signal appears here at its closed 4H bar, with its current paper P/L after the next-open fill.',
+      'sigtable'
+    );
+
+    const sleeveRows = sleeves.map((a) => {
+      const ex = a.execution || {};
+      return '<tr>' +
+        '<td data-label="Sleeve"><b>' + esc(a.accountId || a.sleeve || '-') + '</b><div class="fine">' + esc(a.name || '') + '</div></td>' +
+        '<td data-label="Status"><span class="status ' + statusClass(a.lastStatus) + '">' + esc(statusLabel(a.lastStatus)) + '</span></td>' +
+        '<td data-label="Open / closed" class="n">' + esc(n0(a.openPositions) + ' / ' + n0(a.closedTrades)) + '</td>' +
+        '<td data-label="Open P/L ($)" class="n">' + pnlHtml(ex.openUnrealizedPnlUsd) + '</td>' +
+        '<td data-label="Realized P/L ($)" class="n">' + pnlHtml(ex.netRealizedPnlUsd) + '</td>' +
+        '<td data-label="MTM P/L ($)" class="n">' + pnlHtml(ex.netMtmPnlUsd) + '</td>' +
+        '<td data-label="MTM equity" class="n">' + esc(money(ex.mtmEquity)) + '</td>' +
+        '<td data-label="Last good" class="n">' + esc(shortTime(a.lastGoodAt)) + '</td>' +
+        '</tr>';
+    });
+    const sleeveTable = table(
+      ['Sleeve', 'Status', 'Open / closed', 'Open P/L ($)', 'Realized P/L ($)', 'MTM P/L ($)', 'MTM equity', 'Last good'],
+      sleeveRows,
+      'No sleeve accounts published yet.'
+    );
+
+    const latest = signals[0] || null;
+    const latestHyp = latest && (latest.hypothetical === true || !!latest.blockedBy);
+    const latestPnl = latest
+      ? (Number.isFinite(latest.outcomePnlUsd) ? pnlHtml(latest.outcomePnlUsd) : '<span class="muted">-</span>')
+      : '<span class="muted">-</span>';
+    const latestDesc = latest
+      ? esc(latest.sleeve || latest.accountId || '-') + ' ' + esc(latest.sym || '-') + ' ' +
+        esc(String(latest.direction || '-').toUpperCase()) + ' / ' + esc(word(latest.outcomeStatus || 'pending')) +
+        (latestHyp ? ' / HYPOTHETICAL' : '')
+      : 'No sleeve signal published yet';
+    const summaryStats = stats([
+      { k: 'Open positions', v: String(n0(summary.totalOpenPositionsAcrossAccounts)),
+        s: 'across separate diagnostic sleeves - not a portfolio' },
+      { k: 'Fired signals', v: String(n0(summary.totalFiredSignalsAcrossAccounts)),
+        s: n0(summary.totalExecutableSignalsAcrossAccounts) + ' executable / ' + n0(summary.totalBlockedSignalsAcrossAccounts) + ' blocked shadows' },
+      { k: 'Closed trades', v: String(n0(summary.totalClosedTradesAcrossAccounts)),
+        s: 'per-sleeve realized P/L below' },
+      { k: 'Latest signal P/L', html: latestPnl, sHtml: latestDesc },
+    ]);
+
+    el.innerHTML = sectionHead(
+      'Strategy Lab - five independent paper sleeves',
+      '<span class="badge labtest">DIAGNOSTIC PAPER ONLY - NOT LIVE TRADING</span>',
+      status,
+      'Separate $10,000 diagnostic accounts with frozen sleeve rules, FUT costs and next-open fills. Do not sum sleeve P/L as one portfolio; no automatic promotion or retuning.'
+    ) +
+      (state.errors.strategyLab ? '<div class="fine laberr">Strategy Lab refresh problem: ' + esc(state.errors.strategyLab) + ' - showing the last good view.</div>' : '') +
+      summaryStats +
+      '<div class="fine signote">Published ' + esc(shortTime(data.generatedAt)) +
+      ' / first eligible close ' + esc(shortTime(start.firstEligibleDecisionClose)) +
+      '. Latest signal P/L is open mark-to-market while the trade is open, or realized after it closes.</div>' +
+      '<h3>Open live positions &amp; P/L</h3>' + openTable +
+      '<div class="fine signote">Open P/L is mark-to-market from the latest published run. "Mark" is the latest published price used by the paper engine, not a live exchange quote.</div>' +
+      '<h3>Fired signals &amp; P/L</h3>' + signalTable +
+      '<div class="fine signote">Latest published fired signals across all five sleeves, newest first. Blocked shadow setups are hypothetical only and excluded from account P&amp;L.</div>' +
+      '<h3>Per-sleeve P/L summary</h3>' + sleeveTable;
+  }
+
+  function renderV4() {
+    const el = $('v4Signals');
+    const v4 = state.data.v4;
+    if (!v4) {
+      el.innerHTML = sectionHead('V4 comparison - paper only',
+        '<span class="badge v4test">PAPER TEST - NOT LIVE TRADING</span>', 'UNAVAILABLE',
+        'Separate frozen v4-runner-up forward comparison account.') +
+        '<div class="empty">V4 comparison data is not published yet. ' +
+        esc(state.errors.v4 || 'Waiting for the next workflow export.') + '</div>';
+      return;
+    }
+    const summary = v4.summary || {};
+    const ex = summary.execution || {};
+    const symbols = v4.symbols || {};
+    const open = [];
+    for (const [sym, row] of Object.entries(symbols)) {
+      if (row && row.position) open.push({ sym, p: row.position });
+    }
+    const recent = Array.isArray(v4.recentSignals) ? v4.recentSignals : [];
+    const findOpen = (sig) => {
+      const row = symbols[sig.sym];
+      const p = row && row.position;
+      if (p && p.openedAt === sig.at) return p;
+      return null;
+    };
+
+    const openTable = table(
+      ['Symbol', 'Side', 'Strategy', 'Opened', 'Entry', 'Stop', 'Current mark', 'P/L ($)', 'P/L (R)'],
+      open.map(({ sym, p }) => '<tr>' +
+        '<td data-label="Symbol"><b>' + esc(sym || p.sym || '-') + '</b></td>' +
+        '<td data-label="Side">' + sideTag(p.side) + '</td>' +
+        '<td data-label="Strategy"><b>' + esc(p.strategy || p.ownerStrategy || '-') + '</b></td>' +
+        '<td data-label="Opened" class="n">' + esc(shortTime(p.openedAt)) + '</td>' +
+        '<td data-label="Entry" class="n">' + esc(price(p.entry)) + '</td>' +
+        '<td data-label="Stop" class="n">' + esc(price(p.stop)) + '</td>' +
+        '<td data-label="Current mark" class="n">' + esc(price(p.mark)) + '</td>' +
+        '<td data-label="P/L ($)" class="n">' + pnlHtml(num(p.unrealPnl)) + '</td>' +
+        '<td data-label="P/L (R)" class="n">' + rHtml(num(p.unrealR)) + '</td>' +
+        '</tr>'),
+      'No open V4 comparison paper position.'
+    );
+
+    const signalTable = table(
+      ['Close', 'Symbol', 'Strategy', 'Signal', 'Entry check', 'Blocked by', 'Open P/L ($)', 'Open P/L (R)'],
+      recent.slice(0, 10).map((sig) => {
+        const pos = findOpen(sig);
+        return '<tr>' +
+          '<td data-label="Close" class="n">' + esc(shortTime(sig.at)) + '</td>' +
+          '<td data-label="Symbol"><b>' + esc(sig.sym || '-') + '</b></td>' +
+          '<td data-label="Strategy"><b>' + esc(sig.topChoice || sig.strategy || '-') + '</b></td>' +
+          '<td data-label="Signal">' + dirLabel(sig.entryResult) + '</td>' +
+          '<td data-label="Entry check">' + esc(word(sig.entryCheckStatus || '-')) + '</td>' +
+          '<td data-label="Blocked by">' + esc(word(sig.blockedBy || '-')) + '</td>' +
+          '<td data-label="Open P/L ($)" class="n">' + (pos ? pnlHtml(num(pos.unrealPnl)) : '<span class="muted">-</span>') + '</td>' +
+          '<td data-label="Open P/L (R)" class="n">' + (pos ? rHtml(num(pos.unrealR)) : '<span class="muted">-</span>') + '</td>' +
+          '</tr>';
+      }),
+      'No recent V4 entry signals.'
+    );
+
+    el.innerHTML = sectionHead(
+      'V4 comparison - paper account',
+      '<span class="badge v4test">PAPER TEST - NOT LIVE TRADING</span>',
+      v4.status || 'UNAVAILABLE',
+      'Frozen v4-runner-up forward comparison, separate from production v3 and Strategy Lab. P/L shown is for this paper comparison account only.'
+    ) +
+      (state.errors.v4 ? '<div class="fine laberr">V4 refresh problem: ' + esc(state.errors.v4) + ' - showing the last good view.</div>' : '') +
+      stats([
+        { k: 'Signals', v: String(summary.signalsTotal || 0),
+          s: (summary.firstChoiceSignals || 0) + ' first-choice / ' + (summary.runnerUpSignals || 0) + ' runner-up' },
+        { k: 'Open / closed', v: String(ex.openPositions || 0) + ' / ' + String(ex.closedTrades || 0),
+          s: (ex.pendingEntries || 0) + ' pending / ' + (ex.wins || 0) + 'W ' + (ex.losses || 0) + 'L' },
+        { k: 'Realized P/L', html: pnlHtml(num(ex.netRealizedPnlUsd)), s: 'closed trades only' },
+        { k: 'MTM P/L', html: pnlHtml(num(ex.netMtmPnlUsd)),
+          s: 'MTM equity ' + money(num(ex.mtmEquity)) + ' / max DD ' + (Number.isFinite(num(ex.maxDrawdownPct)) ? fmt(num(ex.maxDrawdownPct), 2) + '%' : '-') },
+      ]) +
+      '<h3>Open live positions &amp; P/L</h3>' + openTable +
+      '<h3>Recent V4 signals</h3>' + signalTable +
+      '<div class="fine signote">Open P/L is shown only while the matching V4 position is still open; closed-history P/L is summarized above.</div>';
+  }
+
+  function renderChooser() {
+    const el = $('chooserSignals');
+    const c = state.data.chooser;
+    if (!c) {
+      el.innerHTML = sectionHead('Production chooser - paper account',
+        '<span class="badge paper">PAPER ONLY - NOT LIVE TRADING</span>', 'UNAVAILABLE',
+        'The production v3 chooser paper account.') +
+        '<div class="empty">Production chooser data is not published yet. ' +
+        esc(state.errors.chooser || 'Waiting for the next workflow export.') + '</div>';
+      return;
+    }
+    const open = Array.isArray(c.open) ? c.open : [];
+    const closed = (Array.isArray(c.closed) ? c.closed : []).slice().sort(
+      (a, b) => (Date.parse(b.closedAt) || 0) - (Date.parse(a.closedAt) || 0)
+    );
+    const openPnl = open.reduce((total, p) => total + (Number.isFinite(p.unrealUsd) ? p.unrealUsd : 0), 0);
+
+    const openTable = table(
+      ['Symbol', 'Side', 'Strategy', 'Opened', 'Entry', 'Stop', 'Current mark', 'P/L ($)', 'P/L (R)'],
+      open.map((p) => '<tr>' +
+        '<td data-label="Symbol"><b>' + esc(p.sym || '-') + '</b></td>' +
+        '<td data-label="Side">' + sideTag(p.side) + '</td>' +
+        '<td data-label="Strategy"><b>' + esc(p.strategy || '-') + '</b></td>' +
+        '<td data-label="Opened" class="n">' + esc(shortTime(p.openedAt)) + '</td>' +
+        '<td data-label="Entry" class="n">' + esc(price(p.entry)) + '</td>' +
+        '<td data-label="Stop" class="n">' + esc(price(p.stop)) + '</td>' +
+        '<td data-label="Current mark" class="n">' + esc(price(p.mark)) + '</td>' +
+        '<td data-label="P/L ($)" class="n">' + pnlHtml(num(p.unrealUsd)) + '</td>' +
+        '<td data-label="P/L (R)" class="n">' + rHtml(num(p.unrealR)) + '</td>' +
+        '</tr>'),
+      'No open production chooser paper position.'
+    );
+
+    const closedTable = table(
+      ['Closed', 'Symbol', 'Side', 'Strategy', 'Entry', 'Exit', 'P/L ($)', 'P/L (R)', 'Reason'],
+      closed.slice(0, 15).map((t) => '<tr>' +
+        '<td data-label="Closed" class="n">' + esc(shortTime(t.closedAt)) + '</td>' +
+        '<td data-label="Symbol"><b>' + esc(t.sym || '-') + '</b></td>' +
+        '<td data-label="Side">' + sideTag(t.side) + '</td>' +
+        '<td data-label="Strategy"><b>' + esc(t.strategy || '-') + '</b></td>' +
+        '<td data-label="Entry" class="n">' + esc(price(t.entry)) + '</td>' +
+        '<td data-label="Exit" class="n">' + esc(price(t.exit)) + '</td>' +
+        '<td data-label="P/L ($)" class="n">' + pnlHtml(num(t.pnlUsd)) + '</td>' +
+        '<td data-label="P/L (R)" class="n">' + rHtml(num(t.r)) + '</td>' +
+        '<td data-label="Reason">' + esc(word(t.reason || '-')) + '</td>' +
+        '</tr>'),
+      'No closed production chooser paper trades yet.'
+    );
+
+    el.innerHTML = sectionHead(
+      'Production chooser - paper account',
+      '<span class="badge paper">PAPER ONLY - NOT LIVE TRADING</span>',
+      c.status || 'UNAVAILABLE',
+      'Production v3 chooser paper account. Open positions show mark-to-market P/L; closed trades show realized P/L. Separate from V4 and Strategy Lab.'
+    ) +
+      (state.errors.chooser ? '<div class="fine laberr">Chooser refresh problem: ' + esc(state.errors.chooser) + ' - showing the last good view.</div>' : '') +
+      stats([
+        { k: 'Account equity', html: esc(money(num(c.equity))),
+          s: 'realized equity ' + money(num(c.realizedEquity)) + ' / updated ' + shortTime(c.updatedAt) },
+        { k: 'Open positions', v: String(open.length),
+          s: (Array.isArray(c.pending) ? c.pending.length : 0) + ' pending / ' + closed.length + ' closed' },
+        { k: 'Open P/L', html: pnlHtml(openPnl), s: 'unrealized mark-to-market across open positions' },
+        { k: 'Latest 15 closed P/L', html: pnlHtml(closed.slice(0, 15).reduce((total, t) => total + (Number.isFinite(t.pnlUsd) ? t.pnlUsd : 0), 0)),
+          s: 'sum of displayed closed trades, including costs' },
+      ]) +
+      '<h3>Open live positions &amp; P/L</h3>' + openTable +
+      '<h3>Recent closed trades &amp; realized P/L</h3>' + closedTable;
+  }
+
+  function renderFoot() {
+    const lab = state.data.strategyLab;
+    const v4 = state.data.v4;
+    const ch = state.data.chooser;
+    $('foot').textContent = 'Paper only - read-only - no orders, no model calls. Strategy Lab ' + shortTime(lab && lab.generatedAt) +
+      ' / V4 ' + shortTime(v4 && v4.generatedAt) +
+      ' / Chooser ' + shortTime(ch && ch.updatedAt) +
+      '. Auto-refresh every 60 seconds. Separate systems are not a combined portfolio.';
+  }
+
+  function render() {
+    renderHeader();
+    renderStrategyLab();
+    renderV4();
+    renderChooser();
+    renderFoot();
+  }
+
+  $('refresh').addEventListener('click', () => { load(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') load();
+  });
+  render();
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+})();
+</script>
+</body>
+</html>

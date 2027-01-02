@@ -72,6 +72,10 @@
   .replay-note{border-left-color:var(--amber)}
   .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
   .kbd{font-family:var(--mono);background:#1a2130;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;font-size:10.5px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:8px}
+  .tabs a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px 8px 0 0;background:var(--panel);color:var(--faint);text-decoration:none;font-weight:600;font-size:12px}
+  .tabs a:hover{color:var(--text);border-color:var(--line2)}
+  .tabs a.active{background:#16213a;color:#cfe0ff;border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -81,6 +85,12 @@
   <div class="sub" id="built"></div>
 </header>
 <main>
+  <nav class="tabs" aria-label="Dashboard sections">
+    <a href="index.html">Dashboard</a>
+    <a href="live-signals.html">Live Signals &amp; P/L</a>
+    <a href="history.html">Accounts &amp; history</a>
+    <a class="active" href="preview.html" aria-current="page">Chart preview</a>
+  </nav>
   <div class="note">
     <b>Static snapshot.</b> This page embeds one published-data snapshot for chart review; it does not refresh itself,
     place orders, or change strategy logic. For current decisions use the live dashboard.
